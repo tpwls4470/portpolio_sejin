@@ -125,7 +125,7 @@ const cases=[2,3,0,1].map(i=>studies[i])
 const wine='https://tpwls4470.github.io/wine/assets/purpose-2.png',artist='https://tpwls4470.github.io/teamproject/assets/artists-singer.webp'
 const link=(href,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+title+' ↗</a>'
 const device=(url,name,w=390,h=820)=>'<div class="device" style="aspect-ratio:'+w+'/'+h+'"><iframe loading="lazy" width="'+w+'" height="'+h+'" src="'+url+'" title="'+name+'" tabindex="-1" referrerpolicy="no-referrer"></iframe></div>'
-const mini=['preview/seongsu.html?v=12#home','preview/subcheck.html']
+const mini=['preview/seongsu.html?v=13#welcome','preview/subcheck.html']
 const notes=d=>`<details><summary>설계 과정과 회고</summary><div>${['문제 발견','화면과 경험','사용 흐름','핵심 로직','해결 과정','회고'].map((key,i)=>'<h4>'+key+'</h4><p>'+d[i+8]+'</p>').join('')}</div></details>`
 const plans=[
  ['방문 전 팝업 체험','팝업을 찾는 모바일 사용자','기획 · UI/UX · 웹 구현','큐브 탐색 · 체험 여권','11.02 – 12.08','HTML · CSS · JS · WebP','큐브 탐색|브랜드 체험|스탬프|상품'],
@@ -160,7 +160,7 @@ const homeWatch=new IntersectionObserver(entries=>entries.forEach(({target,isInt
 frames.forEach(div=>{
  observer.observe(div)
  const f=div.firstElementChild
- if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>send(f)}
+ if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>{f.contentWindow.go?.('welcome');send(f)}}
 })
 all('.web').forEach((box,i)=>{
  const b=[...box.querySelectorAll('button')],d=cases[i+2],wrap=box.querySelector('.frame')
@@ -315,7 +315,7 @@ function flip(p){
  const old=page
  page=Math.max(0,Math.min(2,p))
  if(old!==page&&!calm){
-  const face=pages[Math.min(old,page)];turnPaper(face,old>page)
+  const face=pages[Math.min(old,page)];pages.forEach(el=>{if(el!==face){cancelAnimationFrame(el.bend);el.bend=0}});turnPaper(face,old>page)
 
 
 
@@ -326,7 +326,7 @@ function flip(p){
 
  }
  pages.forEach((el,i)=>{
-  if(!el.bend)bendSheet(el,i<page?1:0);el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-122deg) skewY(-6deg)':'rotateY(0deg)'
+  if(calm){cancelAnimationFrame(el.bend);el.bend=0}if(!el.bend)bendSheet(el,i<page?1:0);el.style.zIndex=3-i
   el.inert=i!==page
  })
  $('.turn span').textContent='0'+(page+1)+' / 03'
@@ -337,19 +337,19 @@ swipe(book,d=>flip(page+d));flip(0)
 function popFilm(mask){
  mask.innerHTML='<div class="film"><div class="handset">SEONGSU POP.</div><div class="cube">'+Array.from({length:6},(_,i)=>'<div style="--side:'+(i<4?'rotateY('+90*i+'deg)':'rotateX('+(i===4?90:-90)+'deg)')+'"><img src="folio/pop-'+i+'.webp" alt=""><b>SEONGSU<br>POP.</b></div>').join('')+'</div></div>'
  let anim=[]
- function play(el,frames,duration,delay){anim.push(el.animate(frames,{duration,delay,fill:'both',easing:'cubic-bezier(.38,.08,.2,1)'}))}
+ function play(el,frames,duration,delay){anim.push(el.animate(frames,{duration,delay,fill:'both',easing:el.classList.contains('cube')?'linear':'cubic-bezier(.38,.08,.2,1)'}))}
  const cube=mask.querySelector('.cube'),phone=mask.querySelector('.handset')
  ;[...cube.children].forEach((f,i)=>{
  const a=i*Math.PI/3
  play(f,[{transform:'translate3d('+Math.cos(a)*1.05*100+'%,'+Math.sin(a)*112+'%,0) scale(.75)'},{transform:'translate3d('+Math.cos(a)*100+'%,'+Math.sin(a)*104+'%,0) scale(.82)',offset:.45},{transform:'var(--side) translateZ(calc(var(--s)/2))'}],1980,i*60)
  f.lastChild.remove()
  })
- play(cube,[{transform:'none'},{transform:'none',offset:.23},{transform:'rotateX(-19deg) rotateY(-38deg)',offset:.45},{transform:'rotateX(-20deg) rotateY(316deg)',offset:.79},{transform:'rotateY(360deg) scale(.015)'}],5100,0)
+ play(cube,[{transform:'none'},{transform:'none',offset:1173/4457.4},{transform:'rotateX(-19deg) rotateY(-38deg)',offset:2295/4457.4},{transform:'rotateX(-20deg) rotateY(316deg)',easing:'cubic-bezier(.45,0,.8,.45)',offset:4029/4457.4},{transform:'rotateY(360deg) scale(.015)'}],4457.4,0)
  phone.remove()
  const app=mask.parentElement.querySelector('iframe')
  anim.at(-1).onfinish=()=>{
  mask.style.display='none'
- app.src='preview/seongsu.html?v=12#home'
+ if(app.contentWindow.go)app.contentWindow.go('welcome');else app.src=mini[0]
  send(app)
  }
  return anim
@@ -371,7 +371,7 @@ all('.spread').forEach(panel=>{
  const tabs=[...panel.querySelectorAll('button')],pair=[...panel.querySelector('.sheets').children]
  function toggle(n){
   tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);pair[i].inert=n!==i})
-  if(calm) bendSheet(pair[0],n);if(!calm&&panel.class.contains('second')!==!!n) turnPaper(pair[0],!n)
+  if(calm) bendSheet(pair[0],n);if(!calm&&panel.classList.contains('second')!==!!n) turnPaper(pair[0],!n)
   panel.classList.toggle('second',!!n)
  }
  tabs.forEach((b,i)=>b.onclick=()=>toggle(i))
@@ -502,26 +502,47 @@ setup()
 letterpress($('#letters'))
 document.fonts.ready.then(()=>{redraw();window.ScrollTrigger?.refresh();restore()})
 
-function curlShape(t){
- const edge=100-126*t
- return 'polygon(-5% -5%,'+(edge+26)+'% -5%,'+edge+'% 105%,-5% 105%)'
-}
+// Reflect the lifted corner across a moving crease, in physical pixels.
 function bendSheet(el,t){
- const x=100-140*t
- el.style.clipPath=t===0?'': 'polygon(0 0,'+(x+40)+'% 0,'+x+'% 100%,0 100%)'
- el.style.setProperty('--edge',x+'%')
- el.style.setProperty('--fold',Math.min(1,8*t,8*(1-t)))
+ if(el.foldProgress===t)return
+ el.foldProgress=t
+ el.style.setProperty('transform','none','important')
+ if(t<=0||t>=1){
+  el.style.clipPath=t?'inset(0 100% 0 0)':'none'
+  el.style.setProperty('--back','none')
+  el.style.removeProperty('filter')
+  return
+ }
+ const w=el.offsetWidth,h=el.offsetHeight
+ const a=.08+.32*(1-t),nx=Math.cos(a),ny=Math.sin(a)
+ const d=(w*nx+h*ny)*(1-t)
+ const corners=[[0,0],[w,0],[w,h],[0,h]]
+ const dist=([x,y])=>x*nx+y*ny-d
+ function polygon(back){
+  const pts=[]
+  corners.forEach((p,i)=>{
+   const q=corners[(i+1)%4],u=dist(p),v=dist(q)
+   if(back?u>=0:u<=0)pts.push(back?[p[0]-2*u*nx,p[1]-2*u*ny]:p)
+   if(u*v<0)pts.push(p.map((z,k)=>z+(q[k]-z)*u/(u-v)))
+  })
+  return 'polygon('+pts.map(([x,y])=>x+'px '+y+'px').join(',')+')'
+ }
+ el.style.clipPath=polygon(false)
+ el.style.setProperty('--back','block')
+ el.style.setProperty('--shape',polygon(true))
+ el.style.setProperty('--angle',90+a*180/Math.PI+'deg')
+ el.style.setProperty('--crease',d+'px')
+ el.style.setProperty('--radius',Math.min(88,w*.14)*Math.sin(Math.PI*t)**.55+'px')
 }
 function turnPaper(face,back){
  cancelAnimationFrame(face.bend)
- const start=performance.now()
- face.style.setProperty('transform','none','important')
+ const start=performance.now(),from=face.foldProgress??(back?1:0),end=back?0:1
  function tick(now){
- const f=clamp((now-start)/1280),t=f*f*(3-2*f)
- face.style.setProperty('transform','none','important')
- bendSheet(face,back?1-t:t)
+ const f=clamp((now-start)/Math.max(260,1080*Math.abs(end-from)))
+ const smooth=f*f*(3-2*f)
+ bendSheet(face,from+(end-from)*smooth)
  if(f<1)face.bend=requestAnimationFrame(tick)
- else face.style.transform=back?'none':'rotateY(-120deg)'
+ else face.bend=0
  }
  face.bend=requestAnimationFrame(tick)
 }
@@ -579,7 +600,7 @@ function icon(item){
  }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
  return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
 }
-$('#profile').insertAdjacentHTML('beforeend','<section class="kit wrap"><h2>Skills & Tools</h2><p>UI/UX 설계 · 로고 제작 · 웹 퍼블리싱 · FTP 관리<br>콘텐츠 기획 · 사진과 영상 편집 · SNS 운영 · 마케팅 · AI 활용</p>'+sets.map(([label,items])=>'<h3>'+label+'</h3><ul>'+items.split(' ').map(icon).join('')+'</ul>').join('')+'</section>')
+$('.miniTools').innerHTML=sets.flatMap(([,s],i)=>s.split(' ').slice(0,[4,3,1][i])).map(icon).join('')
 const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
 function arrows(){
  all('button,.strip small').forEach(el=>{
@@ -644,11 +665,12 @@ landing.after(preview)
 function selectSite(i){
  const url=sites[[1,3,4,0,2][i]]
  selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
- preview.innerHTML='<iframe data-lenis-prevent loading="lazy" title="'+groups[1][i][0]+' 랜딩페이지" src="'+url+'"></iframe>'+link(url,'새 창에서 보기')
+ preview.innerHTML='<div class="wideScreen"><iframe data-lenis-prevent loading="lazy" title="'+groups[1][i][0]+' 랜딩페이지" src="'+url+'"></iframe></div>'+link(url,'새 창에서 보기')
  if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:640,easing:'ease-out'})
 }
 selectors.forEach((b,i)=>{b.textContent=groups[1][i][0];b.onclick=()=>selectSite(i)})
 selectSite(0)
+new ResizeObserver(([e])=>preview.style.setProperty('--fit',e.contentRect.width/1920)).observe(preview)
 all('#news .strip button').forEach((b,i)=>{b.style.setProperty('--a',((i*5)%7-3)+'deg');b.style.animationDelay=-i*.37+'s'})
 })()
 function gameScroll(){
@@ -659,7 +681,27 @@ function gameScroll(){
  const q=clamp((header.offsetHeight-r.top)/Math.max(1,r.height-H+header.offsetHeight))
  const x=clamp((q-.38)/.47)
  el.style.setProperty('--x',calm?'0%':(-50*x*x*(3-2*x))+'%')
- el.style.setProperty('--sketch',calm?0:1-clamp((q+.04)/.35))
+ // Trace each individual contour from the moment the drawing enters.
+ const plate=el.querySelector('.plate')
+ const start=plate.getBoundingClientRect().top-r.top
+ const progress=calm?1:clamp((H-r.top-start)/Math.max(1,H-start-header.offsetHeight+(r.height-H)*.31))
+ if(!el.strokes){
+  el.strokes=[...plate.querySelectorAll('defs g[id] :is(path,circle,ellipse)')]
+  el.strokes.forEach(node=>{
+   node.setAttribute('pathLength','1')
+   node.style.strokeDasharray='1 1'
+   node.style.strokeLinecap='round'
+  })
+ }
+ el.strokes.forEach((node,i)=>{
+  const ink=clamp((progress*1.26-i/el.strokes.length)/.19)
+  if(node.ink===ink)return
+  node.ink=ink
+  node.style.strokeDashoffset=1-ink
+  node.style.fillOpacity=clamp((ink-.68)/.32)
+  node.style.visibility=ink?'visible':'hidden'
+ })
+ plate.lastElementChild.style.opacity=.52*progress
  })
 }
 

@@ -509,3 +509,41 @@ body #news .strip{grid-template-columns:repeat(2,1fr);gap:32px 16px}
 .gTrack .gameScene p{font-size:16px}
 .gNote figure{max-width:86vw}
 }
+body #results .stats :is(strong,b){filter:none;line-height:1.15;letter-spacing:.015em}
+body #results .stats strong{font:400 clamp(23px,2vw,38px) 'Gowun Dodum',var(--read);filter:none}
+body #results .stats strong b{font:400 clamp(65px,7vw,112px)/1.05 var(--hand);filter:none;letter-spacing:.015em;vertical-align:-.04em;margin-right:.085em}
+body #results .stats strong>svg{width:122%;height:139%;top:-17%;left:-11%;stroke-width:2.7}
+#profile .resume{grid-template-columns:min(23vw,30svh) 1fr;gap:6vw;padding:6svh 0;min-height:calc(100svh - var(--bar))}
+.resume h2{font-size:clamp(36px,4vw,64px)}
+.resume figcaption{font-size:32px}
+.resume .entries{gap:3svh 3vw;margin-top:3svh;grid-template-columns:1fr 1fr}
+.entries article{font:400 clamp(16px,1.16vw,20px)/1.65 var(--read);padding-top:1.3svh}
+.entries h3{font-size:clamp(20px,1.6vw,29px);margin-bottom:.6svh}
+.miniTools{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:9px 4px;text-align:center;max-width:360px}
+.miniTools li{font:500 12px var(--read);letter-spacing:0}
+.miniTools svg{width:clamp(30px,4.6svh,52px);display:block;margin:auto;fill:currentColor;transform:rotate(-3deg)}
+.miniTools li:nth-child(even) svg{transform:rotate(4deg)}
+body #landing .wrap{width:min(94vw,1920px,calc((100svh - var(--bar) - 24px)*16/9));max-width:1920px;margin:auto;padding:0}
+.wideScreen{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;box-shadow:0 6px 18px #291e1821}
+.wideScreen iframe{position:absolute;inset:0;width:1920px;height:1080px;max-width:none;border:0;transform-origin:0 0;transform:scale(var(--fit,1))}
+.motion .plate{clip-path:none}
+body .gameScene svg.plate{filter:none}
+body .sheets>div:first-child,body .book article{transform:none!important;border-radius:0!important;transition:none!important}
+body .cover>div:after,body .sheets>div:first-child:after,body .book article:after{
+ display:var(--back,none)!important;inset:0;width:100%;height:100%;opacity:1;clip-path:var(--shape);
+ background:linear-gradient(var(--angle),#efece2aa,transparent calc(var(--crease) - var(--radius)),#fffdf6 calc(var(--crease) - var(--radius)*.65),#e8e1d3 calc(var(--crease) - var(--radius)*.28),#b4a995 calc(var(--crease) - var(--radius)*.06),#fffbec var(--crease)),var(--paper) var(--grain);
+}
+body .cover>div:before,body .sheets>div:first-child:before,body .book article:before{content:'';display:var(--back,none);position:absolute;inset:0;pointer-events:none;z-index:10;background:linear-gradient(var(--angle),transparent calc(var(--crease) - var(--radius)*1.3),#38210944 var(--crease))}
+@media(max-width:900px){
+#profile .resume{grid-template-columns:1fr;gap:20px}
+.resume figure{width:150px;margin:auto;text-align:center}
+.resume figcaption{font-size:25px}
+.resume h2,.resume .label{display:none}
+.resume .entries{margin-top:0}
+}
+@media(max-width:650px){
+.resume .entries{grid-template-columns:1fr 1fr;gap:18px 14px}
+.entries article:first-child,.entries article:last-child{grid-column:1/-1}
+.entries article{font-size:15px}
+.resume figure{width:122px}
+}
