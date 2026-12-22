@@ -90,7 +90,7 @@ const studies=[
 '몸이 늘어나 보이는 문제를 줄이기 위해 발을 기준으로 자세와 타격 범위를 조정했습니다. 어두운 관중석과 밝은 경기장을 대비시켜 중앙의 두 선수에 시선을 모았습니다.',
 '시작 화면의 행동을 FIGHT 하나로 줄이고 타이어를 버튼과 로고에 반복해 첫 화면부터 경기 규칙을 떠올리게 했습니다.']]
 const artPath=k=>'folio/'+k+'.webp'
-const series=[['쿠팡 숨은 꿀템',[12,18,14,10,2]],['진짜 초콜릿 고르기',[26,8,6,20]],['일본 여행 전 꿀팁',[16]],['겨울 안국 데이트 코스',[22]],['크리스마스 데이트 코스',[24]],['겨울 국내 여행지',[28]],['모두의 AI 사용법',[30]],['모바일 게임 추천',[32]],['터치스크린 맥북 활용법',[34]]]
+const series=[['쿠팡 숨은 꿀템',[12,18,14,10,2]],['진짜 초콜릿 고르기',[26,8,6,20]],['일본 여행 전 꿀팁',[16]],['겨울 안국 데이트 코스',[22]],['크리스마스 데이트 코스',[24]],['겨울 국내 여행지',[28]],['모두의 AI 사용법',[30]],['터치스크린 맥북 활용법',[34]]]
 function showNews(n,i=0){
  request++
  const [title,list]=series[n],im=new Image()
@@ -146,7 +146,7 @@ function coverArt(i){
  return '<svg aria-hidden="true" class="studyArt" viewBox="0 0 400 410"><path d="M52 383Q195 364 353 375M90 391Q227 373 311 387"/>'+[0,1,2].map(k=>'<path pathLength="1" transform="translate('+k+' '+(-k)+')" d="'+drawings[i]+'"/>').join('')+'</svg>'
 }
 $('#cases').innerHTML=cases.map((d,i)=>`<div data-chapter class="project"><section class="cover c${i}" id="cover${i}"><div>${coverArt(i)}<aside><small>${i<2?'APP PROJECT':'WEB REDESIGN'}　0${i+1}</small><h2>${d[0]}</h2><p>${['SEONGSU POP','SUBCHECK','SEOUL WINES','ARTIST CAREER'][i]}</p><a href="#case${i}">설계 노트 ↓</a></aside></div></section><section id="case${i}" class="study"><div class="wrap dual">
-<div class="brief"><p class="label">0${[3,4,7,8][i]}　/　${d[1]}</p><h2>${d[0]}</h2><p class="line">${brief[i][0]}</p>
+<div class="brief"><p class="label">0${[4,5,7,8][i]}　/　${d[1]}</p><h2>${d[0]}</h2><p class="line">${brief[i][0]}</p>
 ${outline(d,i)}<p class="credits">${d[5]}</p>
 <div class="actions">${link(d[6],d[7])} ${i===2?link('https://seoul-wine-admin-preview.vercel.app/admin/','관리자'):i===1?link('https://github.com/tpwls4470/subcheck','GitHub'):''}
 ${i>=2?link(original[i-2],'기존 사이트'):''}</div>${notes(d)}</div>
@@ -202,7 +202,10 @@ const groups=[
  series.map(([n,ids],i)=>[n,pic(artPath('news'+ids[0])),()=>showNews(i)])
 ]
 
-const stories=["<small>01　사용자 정의</small><h3>누가 이 영상을 기다릴까?</h3><p>손주를 보고 싶어 하는 50대 이상 여성을 핵심 시청자로 정했습니다. 온 가족이 웃을 수 있도록 아이의 엉뚱한 대답에서 소재를 찾았습니다.</p>", "<small>02　첫 장면 설계</small><h3>치킨 한 조각의 반전</h3><p>아빠를 재우려는 줄 알았던 아이가 마지막에 치킨을 몰래 먹습니다. 첫 대사의 의미를 뒤집은 이 영상은 조회수 22만 회를 기록했습니다.</p><a target=\"_blank\" rel=\"noopener\" href=\"https://www.youtube.com/shorts/8mgIGZVVTJM\">치킨 편 보기 ↗</a>", "<small>03　반응 분석과 개선</small><h3>매일 한 편, 다음 영상의 기준</h3><p>플랫폼별로 어떤 장면에 반응이 모이는지 비교했습니다. 다음 영상에서는 첫 3초 안에 상황을 보여주고, 대답 직전에 표정을 먼저 담았습니다.</p><button onclick=\"openArt('reel','천방지축 이슬이 · 과자 편')\">과자 편 재생 ▷</button>"]
+const stories=[
+'<small>01　콘텐츠 기획 · AI 영상 제작</small><h3>가족이 함께 웃는 짧은 이야기</h3><p>50대 이상 여성 시청자가 공감할 가족 이야기를 기획했습니다. AI로 장면을 만들고 표정과 대사의 타이밍을 편집해 세 채널에 올렸습니다.</p>',
+'<small>02　시청자 분석 · 계정 운영</small><h3>어떤 장면을 기다릴까?</h3><p>영상마다 조회수와 구독자 변화를 비교했습니다. 반전이 있는 이야기에 반응이 좋아 첫 3초에 상황을 보여주고 마지막에 반전을 넣었습니다. 치킨 편은 22만 조회를 기록했습니다.</p><a href="https://www.youtube.com/shorts/8mgIGZVVTJM" target="_blank" rel="noopener">치킨 편 보기</a>',
+"<small>03　채널 성장</small><h3>매일 한 편씩, 누적 약 465.2만 회</h3><p>시청자 반응을 다음 편에 반영하며 매일 영상을 올렸습니다. 유튜브 구독자는 약 4,180명으로 늘었고, 세 채널의 추정 누적 조회수는 465.2만 회에 이르렀습니다.</p><button onclick=\"openArt('reel','과자 편')\">과자 편 재생 ▷</button>"]
 const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.max(0,Math.min(1,x))
 paperGrain()
 const pen=pencilCursor()
@@ -323,7 +326,7 @@ function flip(p){
 
  }
  pages.forEach((el,i)=>{
-  el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-122deg) skewY(-6deg)':'rotateY(0deg)'
+  if(!el.bend)bendSheet(el,i<page?1:0);el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-122deg) skewY(-6deg)':'rotateY(0deg)'
   el.inert=i!==page
  })
  $('.turn span').textContent='0'+(page+1)+' / 03'
@@ -339,21 +342,16 @@ function popFilm(mask){
  ;[...cube.children].forEach((f,i)=>{
  const a=i*Math.PI/3
  play(f,[{transform:'translate3d('+Math.cos(a)*1.05*100+'%,'+Math.sin(a)*112+'%,0) scale(.75)'},{transform:'translate3d('+Math.cos(a)*100+'%,'+Math.sin(a)*104+'%,0) scale(.82)',offset:.45},{transform:'var(--side) translateZ(calc(var(--s)/2))'}],1980,i*60)
- play(f.lastChild,[{opacity:0},{opacity:1}],510,3080+i*43)
+ f.lastChild.remove()
  })
  play(cube,[{transform:'none'},{transform:'none',offset:.23},{transform:'rotateX(-19deg) rotateY(-38deg)',offset:.45},{transform:'rotateX(-20deg) rotateY(316deg)',offset:.79},{transform:'rotateY(360deg) scale(.015)'}],5100,0)
- play(phone,[{opacity:0,transform:'scale(.67)'},{opacity:1,transform:'scale(1)'}],900,4050)
- anim.at(-2).effect.updateTiming({easing:'linear'})
+ phone.remove()
  const app=mask.parentElement.querySelector('iframe')
- const end=anim[anim.length-2]
- end.onfinish=()=>{if(mask.style.display==='none')return
- app.onload=()=>{mask.style.display='none';send(app)}
- app.src='https://seongsu-pop.vercel.app/'
- play(mask,[{opacity:1},{opacity:0}],380,1750)
- anim.at(-1).onfinish=()=>mask.style.display='none'
+ anim.at(-1).onfinish=()=>{
+ mask.style.display='none'
+ app.src='preview/seongsu.html?v=12#home'
+ send(app)
  }
-
-
  return anim
 }
 const icons=['<rect x="1" y="5" width="22" height="15" rx="5" fill="currentColor"/><path fill="white" d="M10 9v7l6-3.5z"/>','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".7"/></g>','<path fill="currentColor" d="M13 2h4c0 3 2 5 6 5v4c-3 0-5-1-6-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3z"/>']
@@ -364,7 +362,7 @@ const refreshArt=()=>{hydrate();rail.refresh()}
 ;[1,2,4,0].forEach((k,i)=>{
  const section=document.createElement('section'),rows=groups[k]
  section.className='collection type'+k;section.dataset.chapter='';section.id=['landing','detail','news','games'][i]
- section.innerHTML='<div class="wrap"><p class="label">'+two(i+10)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
+ section.innerHTML='<div class="wrap"><p class="label">'+two(i+11)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
  $('#extra').append(section)
  headers.observe(section.firstChild)
  section.querySelectorAll('button').forEach((btn,j)=>btn.onclick=rows[j][2])
@@ -373,7 +371,7 @@ all('.spread').forEach(panel=>{
  const tabs=[...panel.querySelectorAll('button')],pair=[...panel.querySelector('.sheets').children]
  function toggle(n){
   tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);pair[i].inert=n!==i})
-  if(!calm&&panel.classList.contains('second')!==!!n) turnPaper(pair[0],!n)
+  if(calm) bendSheet(pair[0],n);if(!calm&&panel.class.contains('second')!==!!n) turnPaper(pair[0],!n)
   panel.classList.toggle('second',!!n)
  }
  tabs.forEach((b,i)=>b.onclick=()=>toggle(i))
@@ -383,28 +381,9 @@ all('#metrics a,.net a').forEach((a,i)=>{
  a.title=social[i%3][0];a.setAttribute('aria-label',a.title)
  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i%3]+'</svg>'
 })
-const news=$('#news'),stack=news.querySelector('.strip'),cards=[...stack.children]
-let front=0
-stack.insertAdjacentHTML('afterend','<div class="stackNav"><button aria-label="이전 카드뉴스">←</button><output></output><button aria-label="다음 카드뉴스">→</button></div>')
-function slideCard(delta){
- front=(front+cards.length+delta)%cards.length
- cards.forEach((c,i)=>{
-  const k=(i-front+cards.length)%cards.length
-  c.inert=!!k;c.style.zIndex=cards.length-k
-  c.style.transform='translate('+Math.min(3,k)*2+'%,'+(-Math.min(k,3)*1.7)+'%) rotate('+Math.min(k,3)*2.6+'deg)'
-  c.style.visibility=k>2?'hidden':'visible'
-  if(k<=2)c.querySelector('img').loading='eager'
-  c.getAnimations().forEach(a=>a.cancel())
-  if(!k&&delta&&!calm)c.animate([{transform:'translate(60%,-45%) rotate(22deg) rotateX(48deg)',borderRadius:'0 0 75% 0',boxShadow:'-25px 42px 35px #33261144'},{transform:'translate(5%,-9%) rotate(4deg) rotateX(13deg)',borderRadius:'0 0 30% 0'},{transform:'none',borderRadius:'0'}],{duration:870,easing:'cubic-bezier(.2,.65,.22,1)',direction:'normal'})
- })
- news.querySelector('output').textContent=two(front+1)+' / '+two(cards.length)+'　'+series[front][0]
-}
-news.querySelectorAll('.stackNav button').forEach((b,i)=>b.onclick=()=>slideCard(i?1:-1))
-stack.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slideCard(e.key==='ArrowLeft'?-1:1);cards[front].focus({preventScroll:true})}}
-swipe(stack,slideCard);slideCard(0)
 const gamesSection=$('#games')
-$('#story').after(gamesSection)
-gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene">'+scene(i)+'<div class="wrap seen"><p class="label">06　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
+$('#cases').append(gamesSection)
+gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene">'+scene(i)+'<div class="wrap seen"><p class="label">09　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
 function refreshGames(){}
 
 
@@ -448,9 +427,7 @@ function transitions(){
   const stage=el.nextElementSibling.querySelector('.visual')
   if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
-  el.firstChild.style.transform=calm?'':'perspective(2400px) rotateY('+(-108*p)+'deg)'
-  el.firstChild.style.setProperty('--bend',Math.sin(p*Math.PI))
-  el.firstChild.style.setProperty('--foldX',(100-126*p)+'%')
+  bendSheet(el.firstChild,calm?0:p)
 
   el.nextElementSibling.style.transform=calm||p>=1?'':'translateX('+(1-p)*9+'%)'
  })
@@ -478,7 +455,7 @@ function sync(){
  const y=scrollY,h=innerHeight,ratio=clamp(y/Math.max(1,document.documentElement.scrollHeight-h))
  progress.style.transform='scaleX('+ratio+')'
  const part=chapters.reduce((a,el,i)=>el.getBoundingClientRect().top<=h*.45?i:a,0)
-  transitions();pen(ratio,part!==chapter&&y>0);chapter=part
+  transitions();gameScroll();pen(ratio,part!==chapter&&y>0);chapter=part
  const current=ratio>.985?'contact':(chapters[chapter].id==='top'?'':chapters[chapter].id==='results'?'results':chapters[chapter].id==='profile'?'profile':'cases')
  nav.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+current))
 }
@@ -529,14 +506,24 @@ function curlShape(t){
  const edge=100-126*t
  return 'polygon(-5% -5%,'+(edge+26)+'% -5%,'+edge+'% 105%,-5% 105%)'
 }
+function bendSheet(el,t){
+ const x=100-140*t
+ el.style.clipPath=t===0?'': 'polygon(0 0,'+(x+40)+'% 0,'+x+'% 100%,0 100%)'
+ el.style.setProperty('--edge',x+'%')
+ el.style.setProperty('--fold',Math.min(1,8*t,8*(1-t)))
+}
 function turnPaper(face,back){
- face.getAnimations().forEach(a=>a.cancel())
- const frames=[0,12,42,73,91,119].map((a,i)=>({
- transform:'perspective(1650px) rotateY(-'+a+'deg) skewY(-'+[0,1,3,4,2,0][i]+'deg)',
- borderRadius:'0 '+[0,3,8,13,5,0][i]+'% '+[0,11,22,34,14,0][i]+'% 0',
- filter:'brightness('+[1,1.03,.98,.83,.74,.8][i]+')'
- }))
- face.animate(frames,{duration:1240,direction:back?'reverse':'normal',easing:'cubic-bezier(.33,.04,.24,1)'})
+ cancelAnimationFrame(face.bend)
+ const start=performance.now()
+ face.style.setProperty('transform','none','important')
+ function tick(now){
+ const f=clamp((now-start)/1280),t=f*f*(3-2*f)
+ face.style.setProperty('transform','none','important')
+ bendSheet(face,back?1-t:t)
+ if(f<1)face.bend=requestAnimationFrame(tick)
+ else face.style.transform=back?'none':'rotateY(-120deg)'
+ }
+ face.bend=requestAnimationFrame(tick)
 }
 ;(()=>{
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -592,7 +579,7 @@ function icon(item){
  }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
  return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
 }
-$('#bio').insertAdjacentHTML('afterend','<section class="kit wrap"><h2>Skills & Tools</h2><p>UI/UX 설계 · 로고 제작 · 웹 퍼블리싱 · FTP 관리<br>콘텐츠 기획 · 사진과 영상 편집 · SNS 운영 · 마케팅 · AI 활용</p>'+sets.map(([label,items])=>'<h3>'+label+'</h3><ul>'+items.split(' ').map(icon).join('')+'</ul>').join('')+'</section>')
+$('#profile').insertAdjacentHTML('beforeend','<section class="kit wrap"><h2>Skills & Tools</h2><p>UI/UX 설계 · 로고 제작 · 웹 퍼블리싱 · FTP 관리<br>콘텐츠 기획 · 사진과 영상 편집 · SNS 운영 · 마케팅 · AI 활용</p>'+sets.map(([label,items])=>'<h3>'+label+'</h3><ul>'+items.split(' ').map(icon).join('')+'</ul>').join('')+'</section>')
 const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
 function arrows(){
  all('button,.strip small').forEach(el=>{
@@ -628,3 +615,52 @@ return '<svg class="plate" viewBox="0 0 600 430" aria-hidden="true"><defs><patte
  '<path fill="#edbd78" d="M265 305l110 -196 24 13 -114 196 -34 24Z"/><path fill="#b6d0e4" d="M9 30L158 7 165 80 19 97Z"/><text x="30" y="66" transform="rotate(-9 30 66)">Artist ID</text><path d="M51 189Q-25 182 24 134L68 122"/>']
  all('.studyArt').forEach((s,i)=>s.insertAdjacentHTML('beforeend','<g class="extras" style="stroke-width:2">'+extras[i]+'</g>'))
 })()
+
+;(()=>{
+const revisions=[
+['바닷속에서 직접 찾아 잡는 재미','집게와 채집망, 작살의 조작을 구분하고 물고기가 눈앞에 갑자기 나타나는 현상을 다듬었습니다.'],
+['물건을 부수는 순간의 손맛','사무실 소품을 바꾸고 타격음과 파편이 튀는 순간을 맞춰 충격이 느껴지도록 했습니다.'],
+['한 발을 고정하면 복싱은 어떻게 달라질까?','선수가 서로 바라보도록 자세를 고치고 주먹이 닿는 순간과 타격 판정을 맞췄습니다.']]
+all('.gameScene').forEach((el,i)=>{
+ const sheet=document.createElement('div')
+ sheet.className='gChapter'
+ el.before(sheet)
+ sheet.innerHTML='<div class="gPin"><div class="gTrack"><section class="gNote"><div><p class="label">'+groups[0][i][0]+'　/　작업 노트</p><h3>'+revisions[i][0]+'</h3><p>'+revisions[i][1]+'</p>'+link(studies[4+i][6],'게임 시작')+'</div><figure></figure></section></div></div>'
+ sheet.querySelector('.gTrack').prepend(el)
+ const slot=sheet.querySelector('figure')
+ const src=i?'preview/'+(i===1?'s':'t')+'.webm':'https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15'
+ slot.innerHTML=i?'<video muted playsinline loop controls preload="none" poster="'+games[i]+'" src="'+src+'"></video>':'<img src="'+games[i]+'" alt="심해 해루질">'
+ new IntersectionObserver(([e])=>{
+ if(i){const video=slot.firstChild;if(!calm&&e.isIntersecting)video.play().catch(()=>{});else video.pause()}
+ else if(e.isIntersecting&&!calm)slot.innerHTML='<iframe title="심해 해루질 플레이" src="'+src+'"></iframe>'
+ else slot.innerHTML='<img src="'+games[i]+'" alt="심해 해루질">'
+ },{threshold:.38}).observe(slot)
+})
+const landing=$('#landing .strip')
+landing.className='liveLanding'
+const selectors=[...landing.children]
+const preview=document.createElement('div');preview.className='sitePaper'
+landing.after(preview)
+function selectSite(i){
+ const url=sites[[1,3,4,0,2][i]]
+ selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+ preview.innerHTML='<iframe data-lenis-prevent loading="lazy" title="'+groups[1][i][0]+' 랜딩페이지" src="'+url+'"></iframe>'+link(url,'새 창에서 보기')
+ if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:640,easing:'ease-out'})
+}
+selectors.forEach((b,i)=>{b.textContent=groups[1][i][0];b.onclick=()=>selectSite(i)})
+selectSite(0)
+all('#news .strip button').forEach((b,i)=>{b.style.setProperty('--a',((i*5)%7-3)+'deg');b.style.animationDelay=-i*.37+'s'})
+})()
+function gameScroll(){
+ const H=innerHeight
+ all('.gChapter').forEach(el=>{
+ const r=el.getBoundingClientRect()
+ if(r.top>H||r.bottom<0)return
+ const q=clamp((header.offsetHeight-r.top)/Math.max(1,r.height-H+header.offsetHeight))
+ const x=clamp((q-.38)/.47)
+ el.style.setProperty('--x',calm?'0%':(-50*x*x*(3-2*x))+'%')
+ el.style.setProperty('--sketch',calm?0:1-clamp((q+.04)/.35))
+ })
+}
+
+gameScroll();window.ScrollTrigger?.refresh()
