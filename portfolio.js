@@ -280,16 +280,9 @@ function choose(i){
  bin.setAttribute('aria-labelledby','tab'+i)
  rail.set(gallery[i]);setSlide(0,true)
 }
-choices.forEach((b,i)=>{
- b.onclick=()=>choose(i)
- b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const j=(i+(e.key==='ArrowLeft'?4:1))%5;choose(j);choices[j].focus()}}
-})
 choose(0)
-new IntersectionObserver(([e],io)=>{
- if(!e.isIntersecting)return
- io.disconnect()
- for(const i of [1,2])fetch(mediaRoot+'covers'+i+'.json').then(r=>r.json()).then(data=>{Object.assign(covers,data);refreshArt()}).catch(()=>{})
-},{rootMargin:'1200px'}).observe(bin)
+// Load the small contact sheets even when a deep link skips the archive.
+for(const i of [1,2])fetch(mediaRoot+'covers'+i+'.json').then(r=>r.json()).then(data=>{Object.assign(covers,data);refreshArt()}).catch(()=>{})
 function swipe(el,cb){
  let x,y,suppress=false
  el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;suppress=false},{passive:true})
@@ -364,12 +357,20 @@ function transitions(){
  all('.strip').forEach(el=>{
   const box=el.closest('section'),y=box.getBoundingClientRect().top
   if(y>H||y< -box.offsetHeight)return
-  const horizontal=box.matches('.type1,.type4')&&!calm&&innerWidth>740&&H>=660&&window.ScrollTrigger
+  const horizontal=box.matches('.type1,.type4')&&!calm&&innerWidth>740&&H>=520&&window.ScrollTrigger
   el.style.transform=horizontal?'translate3d('+(-Math.max(0,el.scrollWidth-el.clientWidth)*clamp((bar-y)/(box.offsetHeight-H+bar)))+'px,0,0)':''
  })
 }
 addEventListener('resize',requestSync)
 
+all('.strip button').forEach(btn=>btn.onfocus=()=>{
+ if(!btn.matches(':focus-visible'))return
+ const el=btn.parentElement,box=el.closest('section')
+ if(el.style.transform&&el.scrollWidth>el.clientWidth){
+  const p=clamp((btn.offsetLeft+btn.offsetWidth/2-el.clientWidth/2)/(el.scrollWidth-el.clientWidth))
+  move(box.offsetTop-header.offsetHeight+p*(box.offsetHeight-innerHeight+header.offsetHeight),true)
+ }
+})
 const chapters=all('[data-chapter]')
 let chapter=0,anim,oldPage
 function sync(){
@@ -392,13 +393,13 @@ function setup(){
   stats.forEach(b=>{b.anim?.kill();b.textContent=b.dataset.total;b.style.minWidth=''})
  }else{
   if(window.Lenis&&window.gsap){lenis=new Lenis({lerp:.115,autoRaf:false});if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update)}
-  document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=660){
+  document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
    oldRail=oldPage=0
    triggers.push(ScrollTrigger.create({trigger:archive,start:'top top+='+header.offsetHeight,end:()=>'+='+(archive.offsetHeight-pin.offsetHeight),onUpdate:t=>{
     const step=Math.round(t.progress*(gallery[category].length-1))
     if(step!==oldRail){const jump=step-oldRail;oldRail=step;setSlide(absolute+jump,Math.abs(jump)>2)}
    }}))
-   triggers.push(ScrollTrigger.create({trigger:$('#story'),start:'top top+='+header.offsetHeight,end:()=>'+='+Math.max(1,$('.pages-pin').offsetHeight-journal.offsetHeight),onUpdate:t=>{
+   if(innerHeight>=660)triggers.push(ScrollTrigger.create({trigger:$('#story'),start:'top top+='+header.offsetHeight,end:()=>'+='+Math.max(1,$('.pages-pin').offsetHeight-journal.offsetHeight),onUpdate:t=>{
     const step=Math.round(t.progress*2);if(step!==oldPage){oldPage=step;flip(step)}
    }}))
   }
@@ -418,7 +419,7 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash)
  move(a.hash,a.hash==='#cases'||Math.abs($(a.hash).getBoundingClientRect().top)>innerHeight*3)
 }))
-function restore(){if(/^#(top|cases|results|case[0-3]|cover[0-3]|story|profile|archive|contact)$/.test(location.hash))move(location.hash,true)}
+function restore(){if(/^#(top|cases|results|case[0-3]|cover[0-3]|landing|detail|news|games|story|profile|archive|contact)$/.test(location.hash))move(location.hash,true)}
 addEventListener('popstate',restore)
 addEventListener('scroll',requestSync,{passive:true})
 addEventListener('resize',()=>closing($('#scraps')))
