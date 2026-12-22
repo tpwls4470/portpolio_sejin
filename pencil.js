@@ -54,7 +54,7 @@ function letterpress(el){
  'M853 84Q832 130 815 170L859 158',
  'M910 96L957 100','M935 98L903 176','M881 177L929 174',
  'M1013 95C977 70 956 141 985 158C1032 180 1043 111 1011 92')
- add(7,blue,'M45 91L74 156','M17 128L96 112','M30 153L85 87','M1084 65L1123 168','M1057 129L1150 93','M1069 166L1134 62','M1054 85L1154 146')
+ add(4,blue,'M74 69 Q39 120 46 172 L85 176 M72 70 L104 69','M1090 75 L1124 78 Q1130 125 1109 164 L1074 166')
  add(3.5,blue,'M713 195Q880 175 1044 187Q902 186 837 203')
  let index=0,offset=0,used=0,frame
  const total=strokes.reduce((a,b)=>a+b.length,0)
@@ -75,14 +75,25 @@ function letterpress(el){
   }
   ctx.globalAlpha=1
  }
- const start=performance.now()
+ let last=0
+ const guide=document.createElement('canvas')
+ guide.width=el.width;guide.height=el.height
+ const sk=guide.getContext('2d')
+ sk.scale(2,2);sk.strokeStyle='#57617b25';sk.setLineDash([5,3])
+ for(const s of strokes){sk.lineWidth=Math.min(5,s.w*.35);sk.stroke(new Path2D(s.path.getAttribute('d')))}
+ ctx.drawImage(guide,0,0,1180,250)
  function write(now){
-  const t=calm?1:Math.min(1,(now-start)/1680)
+  const t=calm?1:clamp(scrollY/Math.max(210,innerHeight*.57))
+  if(t<last){ctx.clearRect(0,0,1180,250);ctx.drawImage(guide,0,0,1180,250);index=offset=used=0}
+  if(last===1&&t===1)return
+  last=t
   draw(total*(t*.63+.37*(1-(1-t)**2))+1)
-  if(t<1)frame=requestAnimationFrame(write)
-  else{draw(Infinity);pencil(ctx,1047,188,117,9,.36);shaving(ctx,1024,203,.5,.61);shaving(ctx,1036,193,1,.27,true)}
+  if(t<1){const path=strokes[index];if(path){const pt=path.path.getPointAtLength(offset);tip.style.left=pt.x/11.8+'%';tip.style.top=pt.y/2.5+'%'}tip.hidden=false}
+  else{tip.hidden=true;draw(Infinity);pencil(ctx,1047,188,117,9,.36);shaving(ctx,1024,203,.5,.61);shaving(ctx,1036,193,1,.27,true)}
  }
- frame=requestAnimationFrame(write)
+ const tip=document.createElement('i');tip.className='writing';el.parentNode.append(tip)
+ const redraw=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(write)}
+ addEventListener('scroll',redraw,{passive:true});addEventListener('resize',redraw);new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['class']});redraw()
 }
 function closing(el){
  const small=true,W=650,H=310

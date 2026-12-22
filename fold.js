@@ -57,7 +57,7 @@ function paperRail(canvas,items){
   }
  }
  function sheet(i,d,W,H){
-  const t=texture(wrap(i)),f=Math.min(1,Math.abs(d)*1.09),k=.87*f*f*(3-2*f)
+  const t=texture(wrap(i)),f=Math.min(1,Math.abs(d)*1.09),k=.68*f*f*(3-2*f)
   const R=Math.min(H*.87,W*(W/H<1.7?.63:.52)),x=W*(.5+d*.348),y=H*(.5+.051*k-.042*Math.sin(f*Math.PI))
   const w=Math.min(R*Math.max(1,Math.min(t.a,1.55)),W*.57),h=w/t.a
   const dw=Math.min(w,R*t.a),dh=Math.min(h,R)

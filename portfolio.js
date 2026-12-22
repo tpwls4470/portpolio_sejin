@@ -95,7 +95,7 @@ function showNews(n,i=0){
  request++
  const [title,list]=series[n],im=new Image()
  $('#title').textContent=title
- im.alt=title+' '+(i+1)+'장';im.src=artPath('news'+list[i])
+ im.className='newsFull';im.alt=title+' '+(i+1)+'장';im.onclick=()=>im.classList.toggle('actual');im.src=artPath('news'+list[i])
  $('#media').replaceChildren(im);$('#pager').replaceChildren()
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
@@ -127,19 +127,27 @@ const link=(href,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+h
 const device=(url,name,w=390,h=820)=>'<div class="device" style="aspect-ratio:'+w+'/'+h+'"><iframe loading="lazy" width="'+w+'" height="'+h+'" src="'+url+'" title="'+name+'" tabindex="-1" referrerpolicy="no-referrer"></iframe></div>'
 const mini=['preview/seongsu.html?v=12#home','preview/subcheck.html']
 const notes=d=>`<details><summary>설계 과정과 회고</summary><div>${['문제 발견','화면과 경험','사용 흐름','핵심 로직','해결 과정','회고'].map((key,i)=>'<h4>'+key+'</h4><p>'+d[i+8]+'</p>').join('')}</div></details>`
-const profiles=[
- ['성수 팝업의 체험을 매장 방문 전에도 제공하고자 했습니다.','새 브랜드와 팝업을 찾는 모바일 사용자','큐브 탐색과 체험 여권, 스탬프 지급 조건 구현','HTML · CSS · JavaScript · WebP','손끝으로 돌아보는 성수 골목'],
- ['여러 서비스의 구독료와 잔량을 한 번에 확인하도록 했습니다.','AI 도구를 여러 개 구독하는 사용자','구독 관리 화면과 브라우저 확장 연동, 최신성 검증','JavaScript · 브라우저 확장 · Web Push','비용과 사용량을 분리한 대시보드'],
- ['품종을 몰라도 상황에 맞는 와인을 고르게 하고 싶었습니다.','선물 구매자와 행사 담당자','목적별 탐색과 복합 필터 구현, 관리자 화면 설계','HTML · CSS · JavaScript','선물하는 상황에서 시작하는 와인 숍'],
- ['신청과 증명서 발급을 첫 화면에서 구분했습니다.','첫 신청자와 확인서가 필요한 예술인','팀 내 정보 구조 재설계와 반응형 화면 구현','HTML · CSS · JavaScript · GitHub','업무를 바로 선택하는 민원 창구']
+const plans=[
+ ['방문 전 팝업 체험','팝업을 찾는 모바일 사용자','기획 · UI/UX · 웹 구현','큐브 탐색 · 체험 여권','11.02 – 12.08','HTML · CSS · JS · WebP','큐브 탐색|브랜드 체험|스탬프|상품'],
+ ['구독료와 잔량 비교','AI 도구 다중 구독자','기획 · UI/UX · 웹앱','조회 연동 · 최신성 검증','10.29 – 11.13','JavaScript · Web Push','서비스 선택|사용량 조회|시점 확인'],
+ ['용도별 와인 추천','선물 구매자 · 행사 담당자','기획 · UI/UX · 프런트엔드','복합 필터 · 관리자 설계','12.01 – 03 / 12.16 – 17','HTML · CSS · JavaScript','용도|가격대|상품 비교|장바구니'],
+ ['신청과 발급 경로 분리','첫 신청자 · 등록 예술인','팀 · UX/UI 재설계','정보 구조 · 반응형 구현','11.25 – 27','HTML · CSS · JS · GitHub','업무 선택|신청·조회|출력']
 ]
 function outline(d,i){
- const [goal,target,part,tools,concept]=profiles[i]
- return [['기획의도',goal],['타겟층',target],['역할',d[3]],['기여도',part],['기간',d[4]],['사용툴',tools],['문제점',brief[i][1]],['개선사항',brief[i][2]],['컨셉',concept],['구조 및 흐름',d[10]],['경험',d[9]],['결과',brief[i][3]]].map(([key,value],n)=>'<dt>'+key+'</dt><dd><span class="mark m'+n+'">'+value+'</span></dd>').join('')
+ const row=(labels,values)=>'<dl class="facts">'+labels.map((key,n)=>'<dt>'+key+'</dt><dd><span class="mark '+(key==='문제점'?'m6':key==='기획의도'||key==='결과'?'m0':'')+'">'+values[n]+'</span></dd>').join('')+'</dl>'
+ return '<div class="spread"><div class="chooser"><button aria-pressed="true">01　기획과 역할</button><button aria-pressed="false">02　문제와 개선</button></div><div class="sheets"><div>'+row(['기획의도','타겟층','역할','기여도','기간','사용툴'],plans[i])+'</div><div inert>'+row(['문제점','개선사항','결과'],brief[i].slice(1))+'<div class="route">'+plans[i][6].split('|').map(s=>'<b>'+s+'</b>').join('<i>→</i>')+'</div></div></div></div>'
 }
-$('#cases').innerHTML=cases.map((d,i)=>`<div data-chapter class="project"><section class="cover c${i}" id="cover${i}"><div><small>${i<2?'APP PROJECT':'WEB REDESIGN'}　0${i+1}</small><h2>${d[0]}</h2><p>${['SEONGSU POP','SUBCHECK','SEOUL WINES','ARTIST CAREER'][i]}</p><a href="#case${i}">설계 노트 ↓</a></div></section><section id="case${i}" class="study"><div class="wrap dual">
-<div class="brief"><p class="label">0${[3,4,6,7][i]}　/　${d[1]}</p><h2>${d[0]}</h2><p class="line">${brief[i][0]}</p>
-<dl class="facts">${outline(d,i)}</dl><p class="credits">${d[5]}</p>
+const drawings=[
+'M60 113L201 39 346 106 210 188 60 113 67 283 208 369 210 188 M346 106L341 287 208 369M105 91L253 163 252 341M151 66L302 135 300 310M113 144L252 61M162 164L301 82M69 166L208 249 345 164M68 224L210 309 342 223M110 142L115 312M161 164L163 340M38 305Q117 406 315 359l-31 23M315 359l-37 -5',
+'M121 35L284 34Q310 33 311 60L308 341Q308 368 282 367L122 370Q91 371 91 342L93 61Q94 33 121 35M172 50h55M174 351h57M201 100A79 79 0 1 0 281 179L201 180Z M216 84Q282 85 296 164L216 165Z M128 288h138M127 302h94M128 315h111M150 205l30 -30 19 19 48 -67',
+'M134 36L185 33 187 54 180 59 190 144Q235 162 236 214L245 351Q236 372 112 374Q94 372 94 357L87 215Q85 175 132 148L140 60 133 57Z M137 60L182 58M91 228L236 218M96 318L241 309M165 243Q107 276 163 295Q211 279 165 243M270 169Q248 283 321 284Q391 278 362 169Z M266 218Q315 209 370 218M319 282L324 354M284 362Q325 349 365 358 M115 194L112 214',
+'M51 81L308 48 352 327 96 366Z M86 47L343 69 318 363 61 342Z M121 106L248 118M119 129L285 142M119 190l13 15 33 -42M180 190l97 9M111 246l14 14 36 -40M175 247l94 8M115 304Q146 258 142 302T183 300M288 307A32 32 0 1 1 287 306M237 279l14 14 22 -26']
+function coverArt(i){
+ return '<svg aria-hidden="true" class="studyArt" viewBox="0 0 400 410"><path d="M52 383Q195 364 353 375M90 391Q227 373 311 387"/>'+[0,1,2].map(k=>'<path pathLength="1" transform="translate('+k+' '+(-k)+')" d="'+drawings[i]+'"/>').join('')+'</svg>'
+}
+$('#cases').innerHTML=cases.map((d,i)=>`<div data-chapter class="project"><section class="cover c${i}" id="cover${i}"><div>${coverArt(i)}<aside><small>${i<2?'APP PROJECT':'WEB REDESIGN'}　0${i+1}</small><h2>${d[0]}</h2><p>${['SEONGSU POP','SUBCHECK','SEOUL WINES','ARTIST CAREER'][i]}</p><a href="#case${i}">설계 노트 ↓</a></aside></div></section><section id="case${i}" class="study"><div class="wrap dual">
+<div class="brief"><p class="label">0${[3,4,7,8][i]}　/　${d[1]}</p><h2>${d[0]}</h2><p class="line">${brief[i][0]}</p>
+${outline(d,i)}<p class="credits">${d[5]}</p>
 <div class="actions">${link(d[6],d[7])} ${i===2?link('https://seoul-wine-admin-preview.vercel.app/admin/','관리자'):i===1?link('https://github.com/tpwls4470/subcheck','GitHub'):''}
 ${i>=2?link(original[i-2],'기존 사이트'):''}</div>${notes(d)}</div>
 <div class="visual ${i<2?'apps':'web'}"><div class="drawing"></div>
@@ -205,7 +213,7 @@ const move=(id,instant=false)=>{
 }
 const sketches=[
  ['바로 구매','큐브로 브랜드 체험','M78 144l72 -39 72 39 -74 41z M78 144v69l70 40 74 -40v-69M148 185v68'],
- ['마지막으로 본 잔액','확인 시점 + 남은 사용량','M67 122h166v120H67z M91 205v-29h22v29z M132 205v-52h22v52z M173 205v-40h22v40z'],
+ ['마지막으로 본 잔액','확인 시점 + 남은 사용량','M68 102h166v159H68z M90 127h95M90 146h64M90 188h120v15H90z M90 196h83M90 232h37M185 231a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M201 220v11l8 5'],
  ['국가 선택 후 종류 초기화','용도와 예산 선택 · 필터 유지','M64 135h180M64 167h180M64 199h180M110 123v26M183 154v26M93 187v26'],
  ['안내 메뉴에서 업무 찾기','신청 → 조회 → 출력','M42 133h60v72H42z M121 133h60v72h-60z M200 133h60v72h-60z']
 ]
@@ -227,11 +235,11 @@ const replays=all('.visual').map((el,i)=>{
   tween(mask.querySelector('.rubber'),[{opacity:0,left:'-10%'},{opacity:1,left:'16%',transform:'rotate(12deg) translateY(8px)'},{opacity:1,left:'40%',transform:'rotate(24deg) translateY(-9px)'},{opacity:1,left:'68%',transform:'rotate(13deg) translateY(6px)'},{opacity:0,left:'95%'}],680,1320)
   tween(mask.querySelector('.smudge'),[{opacity:0},{opacity:1},{opacity:.43}],740,1480)
   tween(mask.querySelector('b'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],440,1930)
-  tween(mask,[{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],660,2730)
+  tween(mask,[{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],820,3180)
   animations.at(-1).onfinish=()=>mask.style.display='none'
  }
  repeat.onclick=()=>run(true)
- const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();run(!calm)}},{threshold:.28})
+ const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();if(calm)run(false);else {el.dataset.ready='1';requestSync()}}},{threshold:.28})
  io.observe(el)
  el.addEventListener('click',e=>{if(e.target.closest('.drawing'))run(false)})
  return run
@@ -265,7 +273,7 @@ const two=n=>String(n).padStart(2,'0')
 let category=0,num=0,absolute=0,triggers=[],oldRail
 function setSlide(n,instant=false){
  const rows=gallery[category],L=rows.length
- num=(n%L+L)%L;absolute=n
+ num=(n%L+L)%L;absolute=n;all('.jump button').forEach((b,i)=>b.toggleAttribute('aria-current',i===num))
  rail.go(n,instant||calm)
  $('#position').textContent=two(num+1)+' / '+two(L)
  $('#caption').textContent=rows[num][0]+' ↗'
@@ -337,20 +345,72 @@ const refreshArt=()=>{hydrate();rail.refresh()}
 ;[1,2,4,0].forEach((k,i)=>{
  const section=document.createElement('section'),rows=groups[k]
  section.className='collection type'+k;section.dataset.chapter='';section.id=['landing','detail','news','games'][i]
- section.innerHTML='<div class="wrap"><p class="label">'+two(i+9)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
+ section.innerHTML='<div class="wrap"><p class="label">'+two(i+10)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
  $('#extra').append(section)
  headers.observe(section.firstChild)
  section.querySelectorAll('button').forEach((btn,j)=>btn.onclick=rows[j][2])
 })
+all('.spread').forEach(panel=>{
+ const tabs=[...panel.querySelectorAll('button')],pair=[...panel.querySelector('.sheets').children]
+ function toggle(n){
+  tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);pair[i].inert=n!==i})
+  panel.classList.toggle('second',!!n)
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>toggle(i))
+ swipe(panel,d=>toggle(d>0?1:0))
+})
+all('#metrics a,.net a').forEach((a,i)=>{
+ a.title=social[i%3][0];a.setAttribute('aria-label',a.title)
+ a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i%3]+'</svg>'
+})
+const gamesSection=$('#games')
+$('#story').after(gamesSection)
+gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene"><div class="filmback" aria-hidden="true" inert><img loading="lazy" alt="" src="'+games[i]+'"></div><div class="wrap seen"><p class="label">06　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
+function playScene(el){
+ let bg=el.querySelector('.filmback'),i=+el.dataset.idx,media=bg.lastElementChild
+ if(calm||!el.classList.contains('playing')||document.hidden||modal.open){
+  if(media.tagName==='VIDEO')media.pause()
+  if(media.tagName==='IFRAME')media.remove()
+  return
+ }
+ if(media.tagName==='IMG'){
+  media=document.createElement(i?'video':'iframe')
+  if(i){media.loop=media.muted=media.playsInline=true;media.src='preview/'+(i===1?'s':'t')+'.webm'}
+  else{media.title='심해 해루질';media.src='https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15';media.setAttribute('allow','autoplay')}
+  bg.append(media)
+ }
+ if(i)media.play().catch(()=>{})
+}
+const watchGames=new IntersectionObserver(entries=>entries.forEach(e=>{
+ e.target.classList.toggle('playing',e.isIntersecting)
+ playScene(e.target)
+}),{threshold:0,rootMargin:'-15% 0px'})
+all('.gameScene').forEach((el,i)=>{
+ el.dataset.idx=i;el.querySelector('button').onclick=groups[0][i][2];watchGames.observe(el)
+})
+function refreshGames(){all('.gameScene').forEach(playScene)}
+document.addEventListener('visibilitychange',refreshGames)
+new MutationObserver(refreshGames).observe(modal,{attributes:true,attributeFilter:['open']})
+const dots=document.createElement('div')
+dots.className='jump'
+dots.innerHTML=gallery[0].map(([name],i)=>'<button title="'+name+'" aria-label="'+name+'">'+two(i+1)+'</button>').join('')
+$('.controls').after(dots)
+;[...dots.children].forEach((b,i)=>b.onclick=()=>setSlide(i))
+dots.firstChild.setAttribute('aria-current','true')
+
 const effects=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>target.classList.toggle('active',isIntersecting)),{rootMargin:'0px 0px -8% 0px'})
 all('.cover,.mark,.strip button').forEach(el=>effects.observe(el))
 function transitions(){
  const H=innerHeight,bar=header.offsetHeight
  all('.cover').forEach(el=>{
   const y=el.getBoundingClientRect().top
-  if(y>H||y< -H*1.7)return
-  const p=clamp((bar-y)/(.68*H))
-  el.firstChild.style.transform=calm?'':'perspective(1700px) rotateY('+(-98*p)+'deg)'
+  if(y>H)return
+  const raw=clamp((bar-y)/(.68*H)),p=raw*raw*(3-2*raw)
+  const stage=el.nextElementSibling.querySelector('.visual')
+  if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
+  el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
+  el.style.setProperty('--turn',calm?0:Math.sin(Math.PI*p))
+  el.firstChild.style.transform=calm?'':'perspective(2400px) rotateY('+(-99*p)+'deg) skewY('+(-4*Math.sin(Math.PI*p))+'deg)'
   el.firstChild.style.opacity=calm?1:1-p**4
   el.nextElementSibling.style.transform=calm||p>=1?'':'translateX('+(1-p)*9+'%)'
  })
@@ -385,7 +445,7 @@ function sync(){
 function requestSync(){if(!anim)anim=requestAnimationFrame(sync)}
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.ticker.add(t=>lenis?.raf(t*1000))}
 function setup(){
- lenis?.destroy();lenis=null;triggers.forEach(t=>t.kill());triggers=[]
+ refreshGames();lenis?.destroy();lenis=null;triggers.forEach(t=>t.kill());triggers=[]
  document.body.classList.toggle('motion',!calm)
  $('#motion').setAttribute('aria-pressed',calm)
  if(calm){
@@ -395,10 +455,6 @@ function setup(){
   if(window.Lenis&&window.gsap){lenis=new Lenis({lerp:.115,autoRaf:false});if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update)}
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
    oldRail=oldPage=0
-   triggers.push(ScrollTrigger.create({trigger:archive,start:'top top+='+header.offsetHeight,end:()=>'+='+(archive.offsetHeight-pin.offsetHeight),onUpdate:t=>{
-    const step=Math.round(t.progress*(gallery[category].length-1))
-    if(step!==oldRail){const jump=step-oldRail;oldRail=step;setSlide(absolute+jump,Math.abs(jump)>2)}
-   }}))
    if(innerHeight>=660)triggers.push(ScrollTrigger.create({trigger:$('#story'),start:'top top+='+header.offsetHeight,end:()=>'+='+Math.max(1,$('.pages-pin').offsetHeight-journal.offsetHeight),onUpdate:t=>{
     const step=Math.round(t.progress*2);if(step!==oldPage){oldPage=step;flip(step)}
    }}))
