@@ -218,7 +218,7 @@ const sketches=[
  ['안내 메뉴에서 업무 찾기','신청 → 조회 → 출력','M42 133h60v72H42z M121 133h60v72h-60z M200 133h60v72h-60z']
 ]
 const replays=all('.visual').map((el,i)=>{
- const [before,after,d]=sketches[i],mask=el.querySelector('.drawing')
+ const [before,after,d]=sketches[i],mask=el.querySelector('.drawing');if(i>=2){mask.remove();return ()=>{}}
  const frame=i<2?'M41 63Q41 32 72 32L229 33Q260 33 260 61L259 310Q259 336 229 336L68 335Q41 335 42 309L41 62M128 48h44M65 79l170 2M74 287l154 1M127 319h46':'M5 83l288 2 1 183 -290 -2z M6 111h287M22 98h7m10 0h7m10 0h7M151 270v25m-49 0h97M30 238h230'
  mask.setAttribute('aria-hidden','true')
  mask.innerHTML='<svg viewBox="0 0 300 360"><path pathLength="1" d="'+frame+'"/><path pathLength="1" stroke="'+blue+'" d="'+d+'"/></svg><div class="revision"><i class="smudge"></i><span>'+before+'</span><b>'+after+'</b><i class="rubber"></i></div>'
@@ -338,15 +338,22 @@ function popFilm(mask){
  const cube=mask.querySelector('.cube'),phone=mask.querySelector('.handset')
  ;[...cube.children].forEach((f,i)=>{
  const a=i*Math.PI/3
- play(f,[{translate:Math.cos(a)*205+'px '+Math.sin(a)*221+'px',rotate:(i*41-100)+'deg',opacity:0},{opacity:1,offset:.23},{translate:'0px 0px',rotate:'0deg',opacity:1}],1020,i*93)
- play(f.lastChild,[{opacity:0},{opacity:1}],510,1920+i*43)
+ play(f,[{transform:'translate3d('+Math.cos(a)*1.05*100+'%,'+Math.sin(a)*112+'%,0) scale(.75)'},{transform:'translate3d('+Math.cos(a)*100+'%,'+Math.sin(a)*104+'%,0) scale(.82)',offset:.45},{transform:'var(--side) translateZ(calc(var(--s)/2))'}],1980,i*60)
+ play(f.lastChild,[{opacity:0},{opacity:1}],510,3080+i*43)
  })
- play(cube,[{transform:'rotateX(-18deg) rotateY(-35deg)'},{transform:'rotateX(-24deg) rotateY(288deg)',offset:.77},{transform:'rotateX(0deg) rotateY(360deg) scale(.001)'}],3850,0)
- play(phone,[{opacity:0,transform:'scale(.67)'},{opacity:1,transform:'scale(1)'}],900,2640)
+ play(cube,[{transform:'none'},{transform:'none',offset:.23},{transform:'rotateX(-19deg) rotateY(-38deg)',offset:.45},{transform:'rotateX(-20deg) rotateY(316deg)',offset:.79},{transform:'rotateY(360deg) scale(.015)'}],5100,0)
+ play(phone,[{opacity:0,transform:'scale(.67)'},{opacity:1,transform:'scale(1)'}],900,4050)
  anim.at(-2).effect.updateTiming({easing:'linear'})
- play(phone,[{color:'transparent'},{color:'#e1ffb9'}],310,3810)
- play(mask,[{opacity:1},{opacity:0}],520,4520)
+ const app=mask.parentElement.querySelector('iframe')
+ const end=anim[anim.length-2]
+ end.onfinish=()=>{if(mask.style.display==='none')return
+ app.onload=()=>{mask.style.display='none';send(app)}
+ app.src='https://seongsu-pop.vercel.app/'
+ play(mask,[{opacity:1},{opacity:0}],380,1750)
  anim.at(-1).onfinish=()=>mask.style.display='none'
+ }
+
+
  return anim
 }
 const icons=['<rect x="1" y="5" width="22" height="15" rx="5" fill="currentColor"/><path fill="white" d="M10 9v7l6-3.5z"/>','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".7"/></g>','<path fill="currentColor" d="M13 2h4c0 3 2 5 6 5v4c-3 0-5-1-6-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3z"/>']
@@ -397,32 +404,32 @@ stack.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefa
 swipe(stack,slideCard);slideCard(0)
 const gamesSection=$('#games')
 $('#story').after(gamesSection)
-gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene"><div class="filmback" aria-hidden="true" inert><img loading="lazy" alt="" src="'+games[i]+'"></div><div class="wrap seen"><p class="label">06　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
-function playScene(el){
- let bg=el.querySelector('.filmback'),i=+el.dataset.idx,media=bg.lastElementChild
- if(calm||!el.classList.contains('playing')||document.hidden||modal.open){
-  if(media.tagName==='VIDEO')media.pause()
-  if(media.tagName==='IFRAME')media.remove()
-  return
- }
- if(media.tagName==='IMG'){
-  media=document.createElement(i?'video':'iframe')
-  if(i){media.loop=media.muted=media.playsInline=true;media.src='preview/'+(i===1?'s':'t')+'.webm'}
-  else{media.title='심해 해루질';media.src='https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15';media.setAttribute('allow','autoplay')}
-  bg.append(media)
- }
- if(i)media.play().catch(()=>{})
-}
-const watchGames=new IntersectionObserver(entries=>entries.forEach(e=>{
- e.target.classList.toggle('playing',e.isIntersecting)
- playScene(e.target)
-}),{threshold:0,rootMargin:'-15% 0px'})
+gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene">'+scene(i)+'<div class="wrap seen"><p class="label">06　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
+function refreshGames(){}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 all('.gameScene').forEach((el,i)=>{
- el.dataset.idx=i;el.querySelector('button').onclick=groups[0][i][2];watchGames.observe(el)
+ el.dataset.idx=i;el.querySelector('button').onclick=groups[0][i][2];
 })
-function refreshGames(){all('.gameScene').forEach(playScene)}
-document.addEventListener('visibilitychange',refreshGames)
-new MutationObserver(refreshGames).observe(modal,{attributes:true,attributeFilter:['open']})
+
+
+
 const dots=document.createElement('div')
 dots.className='jump'
 dots.innerHTML=gallery[0].map(([name],i)=>'<button title="'+name+'" aria-label="'+name+'">'+two(i+1)+'</button>').join('')
@@ -441,8 +448,8 @@ function transitions(){
   const stage=el.nextElementSibling.querySelector('.visual')
   if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
-  el.style.setProperty('--turn',calm?0:Math.sin(Math.PI*p))
-  el.firstChild.style.clipPath=calm?'':curlShape(p)
+  el.firstChild.style.transform=calm?'':'perspective(2400px) rotateY('+(-108*p)+'deg)'
+  el.firstChild.style.setProperty('--bend',Math.sin(p*Math.PI))
   el.firstChild.style.setProperty('--foldX',(100-126*p)+'%')
 
   el.nextElementSibling.style.transform=calm||p>=1?'':'translateX('+(1-p)*9+'%)'
@@ -524,12 +531,12 @@ function curlShape(t){
 }
 function turnPaper(face,back){
  face.getAnimations().forEach(a=>a.cancel())
- const opt={duration:1350,direction:back?'reverse':'normal',easing:'cubic-bezier(.35,.02,.16,1)'}
- const flap=document.createElement('i')
- flap.className='flap';face.append(flap)
- face.animate([0,.14,.48,.78,1].map(t=>({transform:'none',clipPath:curlShape(t),offset:t})),opt)
- const a=flap.animate([{left:'100%'},{left:'-26%'}],opt)
- a.onfinish=a.oncancel=()=>flap.remove()
+ const frames=[0,12,42,73,91,119].map((a,i)=>({
+ transform:'perspective(1650px) rotateY(-'+a+'deg) skewY(-'+[0,1,3,4,2,0][i]+'deg)',
+ borderRadius:'0 '+[0,3,8,13,5,0][i]+'% '+[0,11,22,34,14,0][i]+'% 0',
+ filter:'brightness('+[1,1.03,.98,.83,.74,.8][i]+')'
+ }))
+ face.animate(frames,{duration:1240,direction:back?'reverse':'normal',easing:'cubic-bezier(.33,.04,.24,1)'})
 }
 ;(()=>{
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -572,8 +579,8 @@ all('.stats strong,.cover aside p,#metrics strong,.book h3,.opening em,.facts dd
 ;(()=>{
 const sets=[
 ['디자인 · 영상','Figma|f47051|◒ Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr CapCut|343237|⋈'],
-['웹 퍼블리싱','HTML|da5128|5 CSS|276bb5|3 JavaScript|967018|JS GSAP|348244|GS VS_Code|237cc4|❯ GitHub|393644|git Git|c35538|⑂ Cafe24|384cbb|24 FileZilla|bc3c31|Fz PowerShell|366ab7|❯_'],
-['AI · 콘텐츠','Claude|d16c48|✳ ChatGPT|217968|◎ Gemini|5863bd|✦ Google_Flow_영상|465da3|▶ Midjourney|363745|◿']]
+['웹 퍼블리싱','HTML|da5128|5 CSS|276bb5|3 JavaScript|967018|JS GSAP|348244|GS VS_Code|237cc4|❯ GitHub|393644|git Git|c35538|⑂ FileZilla|bc3c31|Fz PowerShell|366ab7|❯_'],
+['AI · 콘텐츠','Claude|d16c48|✳ ChatGPT|217968|◎ Gemini|5863bd|✦ Google_Flow_영상|465da3|▶ 뮤즈AI|934881|M 구글_에이전트|3869aa|G']]
 function icon(item){
  const [name,color,txt]=item.split('|')
  const glyph={
@@ -588,7 +595,7 @@ function icon(item){
 $('#bio').insertAdjacentHTML('afterend','<section class="kit wrap"><h2>Skills & Tools</h2><p>UI/UX 설계 · 로고 제작 · 웹 퍼블리싱 · FTP 관리<br>콘텐츠 기획 · 사진과 영상 편집 · SNS 운영 · 마케팅 · AI 활용</p>'+sets.map(([label,items])=>'<h3>'+label+'</h3><ul>'+items.split(' ').map(icon).join('')+'</ul>').join('')+'</section>')
 const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
 function arrows(){
- all('a,button,.strip small,.strip span,.margin span').forEach(el=>{
+ all('button,.strip small').forEach(el=>{
  for(const n of [...el.childNodes])if(n.nodeType===3&&/[↗↘↓←→↑↻]/.test(n.data)){
  const span=document.createElement('i')
  span.style.fontStyle='normal';span.innerHTML=n.data.replace(/[↗↘↓←→↑↻]/g,x=>'<svg aria-hidden="true" class="inkArrow" style="transform:rotate('+arrow[x]+'deg)" viewBox="0 0 42 32"><path d="M3 17Q21 14 38 16M24 4L39 16 25 28M5 18L38 15 26 26"/></svg>')
@@ -599,4 +606,25 @@ function arrows(){
 arrows();new MutationObserver(arrows).observe($('#news .strip'),{childList:true,subtree:true})
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><filter id="sketched"><feColorMatrix type="saturate" values="1.5"/><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" divisor="1" preserveAlpha="true"/><feComponentTransfer>'+['R','G','B'].map(x=>'<feFunc'+x+' type="discrete" tableValues=".16 .28 .47 .63 .76 .87 .94 1"/>').join('')+'</feComponentTransfer></filter></defs></svg>')
 all('.gameScene').forEach(el=>effects.observe(el))
+})()
+
+function scene(i){
+const repeatArt=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('')
+const paths=[
+'<path fill="#a3d9d4" d="M12 120Q95 10 284 49T589 117L563 383Q374 434 36 371Z"/>'+repeatArt(9,k=>'<path fill="none" opacity=".26" d="M45 '+(92+k*32)+'q74 -26 154 0t176 0t177 0"/>')+
+'<path fill="#527890" d="M54 182Q119 117 250 118L213 47Q276 59 311 120Q403 134 467 176L543 95 517 189 551 237 467 206Q367 219 281 229L300 283 211 234Q115 234 54 182Z"/><path fill="#fffbed" d="M56 183Q117 214 155 190Q275 224 467 204L278 231 236 206 210 233Q102 225 56 183"/><circle cx="127" cy="163" r="6"/><path fill="none" d="M179 159q-9 14 0 29m11-30q-9 14 0 29m11-30q-9 14 0 29"/>'+
+repeatArt(11,k=>'<path transform="translate('+(k<5?27+k*20:355+k*18)+' 388) scale(1 '+(.55+k%3*.27)+')" fill="#37887c" d="M0 0C-46-84 27-70 4-157C56-88-17-79 24 0Z"/>')+
+repeatArt(4,k=>'<g transform="translate('+(151+k*72)+' '+(298+k%2*39)+')"><path fill="#f4aa59" d="M0 0Q26-31 55 0Q25 28 0 0L-14 15V-15Z"/><circle cx="43" r="3"/></g>'),
+'<path fill="#dfebec" d="M35 64L563 34 571 341 26 361Z"/><path fill="#97c6df" d="M56 89L305 77V226H59Z"/><path d="M140 85V222M220 82V222M60 143H300" fill="none"/><path fill="#deb68d" d="M46 264L482 234 567 286 107 323Z M107 324V405H128V320M527 290V374H545V289"/><path fill="#354660" d="M238 116L417 102 422 220 246 230Z M320 225V261H344V225"/><path fill="#faf4df" d="M251 128L405 117 408 209 258 218Z"/><path fill="#f38b70" d="M265 138H299V171H265Z M469 83L519 90 514 141 462 131Z"/><path fill="#6984a2" d="M74 216Q52 154 149 168Q205 165 200 240L188 324H78Z M76 318Q242 281 259 322L246 348 86 354Z M142 350V391L85 405H213L162 390V350"/><path fill="#fff" d="M441 204H489V263H445Z M489 213Q530 211 490 247Z"/><path d="M320 150L380 191M380 145L325 190M450 191q-16-16 0-29M474 191q-16-16 0-29" fill="none"/>',
+'<path fill="#f5dfd0" d="M22 74L570 34 584 342 46 383Z"/><path fill="none" stroke-width="6" stroke="#aa5041" d="M29 133H571M30 195H570M31 263H578"/><ellipse cx="300" cy="356" rx="100" ry="34" fill="#333848"/><ellipse cx="300" cy="348" rx="74" ry="20" fill="#d4bfaa"/>'+
+repeatArt(2,k=>'<g transform="'+(k?'translate(600 0) scale(-1 1)':'')+'"><path fill="#cb8766" d="M146 218L160 164 129 129Q110 93 163 81L183 92 196 74 184 45Q204 1 241 43L250 78 231 94 215 85 207 111 186 215Z M125 253L101 309 66 366 100 367 140 320 162 274 M196 252L238 289 256 351H285L267 274 228 234"/><path fill="#302d38" d="M188 68Q157 8 221 21L251 41 210 48 205 72Z M62 356L101 354 119 383H53Z M247 331L282 330 302 352H251Z"/><path fill="'+(k?'#477ab3':'#d64e43')+'" d="M137 190L193 201 237 245 199 269 174 242 159 287 105 254Z M210 107Q197 71 230 76Q265 90 232 124Z M248 121Q242 87 274 94Q304 106 279 137Z"/><path fill="#dd9977" d="M143 118Q144 88 165 109L183 141 211 99 230 121 184 177Q159 170 143 118 M201 146L251 116 269 137 191 172"/></g>')]
+return '<svg class="plate" viewBox="0 0 600 430" aria-hidden="true"><defs><pattern id="hatch'+i+'" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M1 0L2 7" stroke="#fff" stroke-width="1.5"/></pattern><g id="scene'+i+'" stroke="#29374a" stroke-linejoin="round" stroke-width="3">'+paths[i]+'</g></defs><use href="#scene'+i+'"/><use href="#scene'+i+'" transform="translate(2 -1)" opacity=".21"/><rect width="600" height="420" fill="url(#hatch'+i+')" opacity=".52"/></svg>'
+}
+;(()=>{
+ const extras=[
+ '<path fill="#f2bc65" d="M10 40Q-7 -10 37 -8Q81 -3 46 41L27 69Z"/><circle cx="30" cy="16" r="9" fill="white"/><path fill="#c3e8d6" d="M298 288l94 -24 10 57 -95 23Z"/><text x="312" y="317" transform="rotate(-14 312 317)">POP UP</text><text x="278" y="34">Seongsu</text>',
+ '<path fill="#f6cf87" d="M18 195l116 -15 11 96 -110 12Z"/><text x="42" y="237">D – 3</text><path fill="#b9d9ee" d="M286 46H388V126H286Z"/><path d="M286 68H387M310 36V57M362 36V57M312 93l14 13 30 -28"/><text x="312" y="300">Renewal</text>',
+ '<path fill="#89a669" d="M266 78Q274 15 330 29Q297 87 266 78M260 78Q198 65 212 26Q257 41 260 78"/>'+[0,1,2,3,4,5].map((k)=>'<circle cx="'+[229,257,285,242,271,257][k]+'" cy="'+[93,91,93,116,117,139][k]+'" r="15" fill="#b46f87"/>').join('')+'<text x="12" y="178">Vintage</text>',
+ '<path fill="#edbd78" d="M265 305l110 -196 24 13 -114 196 -34 24Z"/><path fill="#b6d0e4" d="M9 30L158 7 165 80 19 97Z"/><text x="30" y="66" transform="rotate(-9 30 66)">Artist ID</text><path d="M51 189Q-25 182 24 134L68 122"/>']
+ all('.studyArt').forEach((s,i)=>s.insertAdjacentHTML('beforeend','<g class="extras" style="stroke-width:2">'+extras[i]+'</g>'))
 })()
