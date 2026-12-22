@@ -252,14 +252,14 @@ stats.forEach(b=>{
 const headers=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return
  headers.unobserve(e.target);e.target.classList.add('seen')
- if(e.target.querySelector('.stats')&&!calm&&window.gsap){
-  stats.forEach(b=>{
-   const n=Number(b.dataset.total),count={v:0}
-   b.style.display='inline-block';b.style.minWidth=b.getBoundingClientRect().width+'px'
-   b.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:430})
-   b.anim=gsap.to(count,{v:n,duration:1.3,ease:'power3.out',onUpdate:()=>b.textContent=count.v.toFixed(n%1?1:0),onComplete:()=>b.style.minWidth=''})
-  })
- }
+
+
+
+
+
+
+
+
 }),{rootMargin:'0px 0px -12% 0px'})
 all('.wrap>h2,.brief>h2').forEach(el=>{
  el.insertAdjacentHTML('beforeend','<svg class="flourish" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 11Q153 -1 297 5Q218 5 153 12"/></svg>')
@@ -312,15 +312,15 @@ function flip(p){
  const old=page
  page=Math.max(0,Math.min(2,p))
  if(old!==page&&!calm){
-  const face=pages[Math.min(old,page)]
-  face.getAnimations().forEach(a=>a.cancel())
-  face.animate([
-   {transform:'rotateY(0deg)',borderRadius:'0',filter:'brightness(1)'},
-   {transform:'rotateY(-9deg) skewY(-1deg)',borderRadius:'0 3% 13% 0',offset:.25,filter:'brightness(1.04)'},
-   {transform:'rotateY(-46deg) skewY(-4deg)',borderRadius:'0 12% 42% 0',offset:.59,filter:'brightness(.9)'},
-   {transform:'rotateY(-90deg) skewY(-6deg)',borderRadius:'0 28% 55% 0',offset:.81,filter:'brightness(.74)'},
-   {transform:'rotateY(-122deg) skewY(-6deg)',borderRadius:'0 6% 12% 0',filter:'brightness(1)'}
-  ],{duration:1120,direction:old<page?'normal':'reverse',easing:'cubic-bezier(.26,.03,.19,1)'})
+  const face=pages[Math.min(old,page)];turnPaper(face,old>page)
+
+
+
+
+
+
+
+
  }
  pages.forEach((el,i)=>{
   el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-122deg) skewY(-6deg)':'rotateY(0deg)'
@@ -366,6 +366,7 @@ all('.spread').forEach(panel=>{
  const tabs=[...panel.querySelectorAll('button')],pair=[...panel.querySelector('.sheets').children]
  function toggle(n){
   tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);pair[i].inert=n!==i})
+  if(!calm&&panel.classList.contains('second')!==!!n) turnPaper(pair[0],!n)
   panel.classList.toggle('second',!!n)
  }
  tabs.forEach((b,i)=>b.onclick=()=>toggle(i))
@@ -387,7 +388,7 @@ function slideCard(delta){
   c.style.visibility=k>2?'hidden':'visible'
   if(k<=2)c.querySelector('img').loading='eager'
   c.getAnimations().forEach(a=>a.cancel())
-  if(!k&&delta&&!calm)c.animate([{transform:'translateX('+(delta*60)+'%) rotate('+delta*10+'deg)',opacity:.15},{transform:'translateX(0) rotate(0)',opacity:1}],{duration:680,easing:'cubic-bezier(.22,.72,.14,1)'})
+  if(!k&&delta&&!calm)c.animate([{transform:'translate(60%,-45%) rotate(22deg) rotateX(48deg)',borderRadius:'0 0 75% 0',boxShadow:'-25px 42px 35px #33261144'},{transform:'translate(5%,-9%) rotate(4deg) rotateX(13deg)',borderRadius:'0 0 30% 0'},{transform:'none',borderRadius:'0'}],{duration:870,easing:'cubic-bezier(.2,.65,.22,1)',direction:'normal'})
  })
  news.querySelector('output').textContent=two(front+1)+' / '+two(cards.length)+'　'+series[front][0]
 }
@@ -441,8 +442,9 @@ function transitions(){
   if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
   el.style.setProperty('--turn',calm?0:Math.sin(Math.PI*p))
-  el.firstChild.style.transform=calm?'':'perspective(2400px) rotateY('+(-99*p)+'deg) skewY('+(-4*Math.sin(Math.PI*p))+'deg)'
-  el.firstChild.style.opacity=calm?1:1-p**4
+  el.firstChild.style.clipPath=calm?'':curlShape(p)
+  el.firstChild.style.setProperty('--foldX',(100-126*p)+'%')
+
   el.nextElementSibling.style.transform=calm||p>=1?'':'translateX('+(1-p)*9+'%)'
  })
  all('.strip').forEach(el=>{
@@ -487,7 +489,7 @@ function setup(){
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
    oldRail=oldPage=0
    if(innerHeight>=660)triggers.push(ScrollTrigger.create({trigger:$('#story'),start:'top top+='+header.offsetHeight,end:()=>'+='+Math.max(1,$('.pages-pin').offsetHeight-journal.offsetHeight),onUpdate:t=>{
-    const step=Math.round(t.progress*2);if(step!==oldPage){oldPage=step;flip(step)}
+    const step=t.progress<.43?0:t.progress<.81?1:2;if(step!==oldPage){oldPage=step;flip(step)}
    }}))
   }
  }
@@ -515,3 +517,86 @@ matchMedia('(max-width:669px)').onchange=redraw
 setup()
 letterpress($('#letters'))
 document.fonts.ready.then(()=>{redraw();window.ScrollTrigger?.refresh();restore()})
+
+function curlShape(t){
+ const edge=100-126*t
+ return 'polygon(-5% -5%,'+(edge+26)+'% -5%,'+edge+'% 105%,-5% 105%)'
+}
+function turnPaper(face,back){
+ face.getAnimations().forEach(a=>a.cancel())
+ const opt={duration:1350,direction:back?'reverse':'normal',easing:'cubic-bezier(.35,.02,.16,1)'}
+ const flap=document.createElement('i')
+ flap.className='flap';face.append(flap)
+ face.animate([0,.14,.48,.78,1].map(t=>({transform:'none',clipPath:curlShape(t),offset:t})),opt)
+ const a=flap.animate([{left:'100%'},{left:'-26%'}],opt)
+ a.onfinish=a.oncancel=()=>flap.remove()
+}
+;(()=>{
+const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(!e.isIntersecting)return
+ const b=e.target,n=+b.dataset.total
+ cancelAnimationFrame(b.tick)
+ const start=performance.now()
+ function frame(now){
+ const p=calm?1:Math.max(0,Math.min(1,(now-start)/1850))
+ b.textContent=(n*(1-(1-p)**2)).toFixed(n%1?1:0)
+ if(p<1)b.tick=requestAnimationFrame(frame)
+ }
+ frame(start)
+}),{threshold:.75})
+stats.forEach(b=>{b.style.minWidth=b.getBoundingClientRect().width+'px';countView.observe(b)})
+const paint=[
+['#267961','M60 113L201 39 346 106 210 188Z M60 113L210 188 208 369 67 283Z','M210 188L346 106 341 287 208 369Z'],
+['#167978','M201 100A79 79 0 1 0 281 179L201 180Z','M216 84Q282 85 296 164L216 165Z'],
+['#963956',drawings[2].split(' M')[0],'M266 218Q315 209 370 218Q316 354 266 218'],
+['#455bad','M51 81L308 48 352 327 96 366Z','M288 307A32 32 0 1 1 287 306']]
+all('.studyArt').forEach((svg,i)=>{
+ let [tone,a,b]=paint[i]
+ svg.closest('.cover').style.setProperty('--tone',tone)
+ svg.insertAdjacentHTML('afterbegin','<defs><pattern id="shade'+i+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><rect width="6" height="6" fill="'+tone+'" opacity=".32"/><line x1="2" y1="0" x2="2.7" y2="6" stroke="'+tone+'" stroke-width="3"/></pattern></defs><g stroke="none"><path style="fill:url(#shade'+i+');opacity:.72" d="'+a+'"/><path style="fill:#fa996f;opacity:.68" d="'+b+'"/></g>')
+})
+const toggle=document.createElement('button')
+toggle.textContent='자동 넘김 멈춤'
+$('#caption').after(toggle);toggle.className='autoBtn'
+let stopped=false
+toggle.onclick=()=>{stopped=!stopped;toggle.textContent=stopped?'자동 넘김 시작':'자동 넘김 멈춤'}
+setInterval(()=>{
+ if(calm||stopped||modal.open||document.hidden||$('.leaf.center').matches(':hover')||archive.matches(':focus-visible'))return
+ const r=pin.getBoundingClientRect()
+ if(r.top<innerHeight*.45&&r.bottom>innerHeight*.55)setSlide(absolute+1)
+},5000)
+const glow=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('marked',e.isIntersecting)),{threshold:.5})
+all('.stats strong,.cover aside p,#metrics strong,.book h3,.opening em,.facts dd:last-child,.brief h2').forEach(el=>{el.classList.add('marker');glow.observe(el)})
+})()
+
+;(()=>{
+const sets=[
+['디자인 · 영상','Figma|f47051|◒ Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr CapCut|343237|⋈'],
+['웹 퍼블리싱','HTML|da5128|5 CSS|276bb5|3 JavaScript|967018|JS GSAP|348244|GS VS_Code|237cc4|❯ GitHub|393644|git Git|c35538|⑂ Cafe24|384cbb|24 FileZilla|bc3c31|Fz PowerShell|366ab7|❯_'],
+['AI · 콘텐츠','Claude|d16c48|✳ ChatGPT|217968|◎ Gemini|5863bd|✦ Google_Flow_영상|465da3|▶ Midjourney|363745|◿']]
+function icon(item){
+ const [name,color,txt]=item.split('|')
+ const glyph={
+ Figma:'<circle cx="30" cy="30" r="7" fill="#25a6d0"/><rect x="16" y="9" width="28" height="14" rx="7" fill="#e55c44"/><circle cx="23" cy="30" r="7" fill="#9862bd"/><circle cx="23" cy="44" r="7" fill="#329878"/>'.replace('30','37'),
+ Gemini:'<path d="M30 6Q33 27 54 30Q33 33 30 54Q27 33 6 30Q27 27 30 6"/>',
+ Midjourney:'<path d="M12 40L48 38 38 46H20ZM17 36Q29 28 20 12L38 35ZM32 15L46 34H41Z"/>',
+ ChatGPT:Array.from({length:6},(_,i)=>'<rect transform="rotate('+60*i+' 30 30)" x="21" y="10" width="18" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>').join(''),
+ CapCut:'<path d="M11 15L49 40V44H11V40L49 15M11 20H49" stroke="currentColor" stroke-width="4" fill="none"/>'
+ }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
+ return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
+}
+$('#bio').insertAdjacentHTML('afterend','<section class="kit wrap"><h2>Skills & Tools</h2><p>UI/UX 설계 · 로고 제작 · 웹 퍼블리싱 · FTP 관리<br>콘텐츠 기획 · 사진과 영상 편집 · SNS 운영 · 마케팅 · AI 활용</p>'+sets.map(([label,items])=>'<h3>'+label+'</h3><ul>'+items.split(' ').map(icon).join('')+'</ul>').join('')+'</section>')
+const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
+function arrows(){
+ all('a,button,.strip small,.strip span,.margin span').forEach(el=>{
+ for(const n of [...el.childNodes])if(n.nodeType===3&&/[↗↘↓←→↑↻]/.test(n.data)){
+ const span=document.createElement('i')
+ span.style.fontStyle='normal';span.innerHTML=n.data.replace(/[↗↘↓←→↑↻]/g,x=>'<svg aria-hidden="true" class="inkArrow" style="transform:rotate('+arrow[x]+'deg)" viewBox="0 0 42 32"><path d="M3 17Q21 14 38 16M24 4L39 16 25 28M5 18L38 15 26 26"/></svg>')
+ n.replaceWith(span)
+ }
+ })
+}
+arrows();new MutationObserver(arrows).observe($('#news .strip'),{childList:true,subtree:true})
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><filter id="sketched"><feColorMatrix type="saturate" values="1.5"/><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0" divisor="1" preserveAlpha="true"/><feComponentTransfer>'+['R','G','B'].map(x=>'<feFunc'+x+' type="discrete" tableValues=".16 .28 .47 .63 .76 .87 .94 1"/>').join('')+'</feComponentTransfer></filter></defs></svg>')
+all('.gameScene').forEach(el=>effects.observe(el))
+})()
