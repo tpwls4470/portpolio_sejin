@@ -309,9 +309,21 @@ book.innerHTML=stories.map((s,i)=>'<article>'+(i===1?'<figure class="cue"><span>
 let page=0
 const pages=all('.book article'),turn=all('.turn button')
 function flip(p){
+ const old=page
  page=Math.max(0,Math.min(2,p))
+ if(old!==page&&!calm){
+  const face=pages[Math.min(old,page)]
+  face.getAnimations().forEach(a=>a.cancel())
+  face.animate([
+   {transform:'rotateY(0deg)',borderRadius:'0',filter:'brightness(1)'},
+   {transform:'rotateY(-9deg) skewY(-1deg)',borderRadius:'0 3% 13% 0',offset:.25,filter:'brightness(1.04)'},
+   {transform:'rotateY(-46deg) skewY(-4deg)',borderRadius:'0 12% 42% 0',offset:.59,filter:'brightness(.9)'},
+   {transform:'rotateY(-90deg) skewY(-6deg)',borderRadius:'0 28% 55% 0',offset:.81,filter:'brightness(.74)'},
+   {transform:'rotateY(-122deg) skewY(-6deg)',borderRadius:'0 6% 12% 0',filter:'brightness(1)'}
+  ],{duration:1120,direction:old<page?'normal':'reverse',easing:'cubic-bezier(.26,.03,.19,1)'})
+ }
  pages.forEach((el,i)=>{
-  el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-114deg)':'rotateY(0deg)'
+  el.style.zIndex=3-i;el.style.transform=i<page?'rotateY(-122deg) skewY(-6deg)':'rotateY(0deg)'
   el.inert=i!==page
  })
  $('.turn span').textContent='0'+(page+1)+' / 03'
@@ -363,6 +375,25 @@ all('#metrics a,.net a').forEach((a,i)=>{
  a.title=social[i%3][0];a.setAttribute('aria-label',a.title)
  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i%3]+'</svg>'
 })
+const news=$('#news'),stack=news.querySelector('.strip'),cards=[...stack.children]
+let front=0
+stack.insertAdjacentHTML('afterend','<div class="stackNav"><button aria-label="이전 카드뉴스">←</button><output></output><button aria-label="다음 카드뉴스">→</button></div>')
+function slideCard(delta){
+ front=(front+cards.length+delta)%cards.length
+ cards.forEach((c,i)=>{
+  const k=(i-front+cards.length)%cards.length
+  c.inert=!!k;c.style.zIndex=cards.length-k
+  c.style.transform='translate('+Math.min(3,k)*2+'%,'+(-Math.min(k,3)*1.7)+'%) rotate('+Math.min(k,3)*2.6+'deg)'
+  c.style.visibility=k>2?'hidden':'visible'
+  if(k<=2)c.querySelector('img').loading='eager'
+  c.getAnimations().forEach(a=>a.cancel())
+  if(!k&&delta&&!calm)c.animate([{transform:'translateX('+(delta*60)+'%) rotate('+delta*10+'deg)',opacity:.15},{transform:'translateX(0) rotate(0)',opacity:1}],{duration:680,easing:'cubic-bezier(.22,.72,.14,1)'})
+ })
+ news.querySelector('output').textContent=two(front+1)+' / '+two(cards.length)+'　'+series[front][0]
+}
+news.querySelectorAll('.stackNav button').forEach((b,i)=>b.onclick=()=>slideCard(i?1:-1))
+stack.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slideCard(e.key==='ArrowLeft'?-1:1);cards[front].focus({preventScroll:true})}}
+swipe(stack,slideCard);slideCard(0)
 const gamesSection=$('#games')
 $('#story').after(gamesSection)
 gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene"><div class="filmback" aria-hidden="true" inert><img loading="lazy" alt="" src="'+games[i]+'"></div><div class="wrap seen"><p class="label">06　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
@@ -417,7 +448,7 @@ function transitions(){
  all('.strip').forEach(el=>{
   const box=el.closest('section'),y=box.getBoundingClientRect().top
   if(y>H||y< -box.offsetHeight)return
-  const horizontal=box.matches('.type1,.type4')&&!calm&&innerWidth>740&&H>=520&&window.ScrollTrigger
+  const horizontal=box.matches('.type1')&&!calm&&innerWidth>740&&H>=520&&window.ScrollTrigger
   el.style.transform=horizontal?'translate3d('+(-Math.max(0,el.scrollWidth-el.clientWidth)*clamp((bar-y)/(box.offsetHeight-H+bar)))+'px,0,0)':''
  })
 }

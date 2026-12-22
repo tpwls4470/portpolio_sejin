@@ -76,15 +76,9 @@ function letterpress(el){
   ctx.globalAlpha=1
  }
  let last=0
- const guide=document.createElement('canvas')
- guide.width=el.width;guide.height=el.height
- const sk=guide.getContext('2d')
- sk.scale(2,2);sk.strokeStyle='#57617b25';sk.setLineDash([5,3])
- for(const s of strokes){sk.lineWidth=Math.min(5,s.w*.35);sk.stroke(new Path2D(s.path.getAttribute('d')))}
- ctx.drawImage(guide,0,0,1180,250)
  function write(now){
   const t=calm?1:clamp(scrollY/Math.max(210,innerHeight*.57))
-  if(t<last){ctx.clearRect(0,0,1180,250);ctx.drawImage(guide,0,0,1180,250);index=offset=used=0}
+  if(t<last){ctx.clearRect(0,0,1180,250);index=offset=used=0}
   if(last===1&&t===1)return
   last=t
   draw(total*(t*.63+.37*(1-(1-t)**2))+1)
