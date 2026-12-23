@@ -160,7 +160,7 @@ const homeWatch=new IntersectionObserver(entries=>entries.forEach(({target,isInt
 frames.forEach(div=>{
  observer.observe(div)
  const f=div.firstElementChild
- if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>{f.contentWindow.go?.('welcome');send(f)}}
+ if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>{f.contentDocument?.defaultView?.go?.('welcome');send(f)}}
 })
 all('.web').forEach((box,i)=>{
  const b=[...box.querySelectorAll('button')],d=cases[i+2],wrap=box.querySelector('.frame')
@@ -210,7 +210,12 @@ const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.
 paperGrain()
 const pen=pencilCursor()
 const move=(id,instant=false)=>{
- const dest=typeof id==='number'?id:$(id).getBoundingClientRect().top+scrollY-header.offsetHeight
+ const target=typeof id==='number'?null:$(id)
+ let dest=target?target.getBoundingClientRect().top+scrollY-header.offsetHeight:id
+ if(target?.matches('.study')&&!calm){
+  const cover=target.previousElementSibling
+  dest=cover.getBoundingClientRect().bottom+scrollY-cover.firstChild.offsetHeight-header.offsetHeight+1
+ }
  if(lenis)lenis.scrollTo(dest,{immediate:instant,force:true,duration:.82})
  else scrollTo(0,dest)
 }
@@ -349,7 +354,7 @@ function popFilm(mask){
  const app=mask.parentElement.querySelector('iframe')
  anim.at(-1).onfinish=()=>{
  mask.style.display='none'
- if(app.contentWindow.go)app.contentWindow.go('welcome');else app.src=mini[0]
+ if(app.contentDocument?.defaultView?.go)app.contentWindow.go('welcome');else app.src=mini[0]
  send(app)
  }
  return anim
@@ -423,13 +428,14 @@ function transitions(){
  all('.cover').forEach(el=>{
   const y=el.getBoundingClientRect().top
   if(y>H)return
-  const raw=clamp((bar-y)/(.68*H)),p=raw*raw*(3-2*raw)
+  const travel=el.offsetHeight-el.firstChild.offsetHeight
+  const raw=bar-y>=travel-1?1:clamp((bar-y)/Math.max(1,travel)),p=raw*raw*(3-2*raw)
   const stage=el.nextElementSibling.querySelector('.visual')
   if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
   bendSheet(el.firstChild,calm?0:p)
 
-  el.nextElementSibling.style.transform=calm||p>=1?'':'translateX('+(1-p)*9+'%)'
+
  })
  all('.strip').forEach(el=>{
   const box=el.closest('section'),y=box.getBoundingClientRect().top
@@ -514,7 +520,7 @@ function bendSheet(el,t){
   return
  }
  const w=el.offsetWidth,h=el.offsetHeight
- const a=.08+.32*(1-t),nx=Math.cos(a),ny=Math.sin(a)
+ const a=.055+.40*Math.pow(1-t,2),nx=Math.cos(a),ny=Math.sin(a)
  const d=(w*nx+h*ny)*(1-t)
  const corners=[[0,0],[w,0],[w,h],[0,h]]
  const dist=([x,y])=>x*nx+y*ny-d
@@ -586,21 +592,24 @@ all('.stats strong,.cover aside p,#metrics strong,.book h3,.opening em,.facts dd
 
 ;(()=>{
 const sets=[
-['디자인 · 영상','Figma|f47051|◒ Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr CapCut|343237|⋈'],
-['웹 퍼블리싱','HTML|da5128|5 CSS|276bb5|3 JavaScript|967018|JS GSAP|348244|GS VS_Code|237cc4|❯ GitHub|393644|git Git|c35538|⑂ FileZilla|bc3c31|Fz PowerShell|366ab7|❯_'],
-['AI · 콘텐츠','Claude|d16c48|✳ ChatGPT|217968|◎ Gemini|5863bd|✦ Google_Flow_영상|465da3|▶ 뮤즈AI|934881|M 구글_에이전트|3869aa|G']]
+ ['스킬','Figma|e45742|F Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr HTML|da5128|5 CSS|276bb5|3 JavaScript|91710a|JS'],
+ ['Tools','GSAP|348244|GS Git|c35538|git GitHub|393644|GH VS_Code|237cc4|<>'],
+ ['AI','Gemini|5263bf|✦ GPT|217968|◎ Claude|c55a39|✳ 뮤즈AI|934881|M 구글에이전트|3869aa|G']]
 function icon(item){
  const [name,color,txt]=item.split('|')
  const glyph={
  Figma:'<circle cx="30" cy="30" r="7" fill="#25a6d0"/><rect x="16" y="9" width="28" height="14" rx="7" fill="#e55c44"/><circle cx="23" cy="30" r="7" fill="#9862bd"/><circle cx="23" cy="44" r="7" fill="#329878"/>'.replace('30','37'),
  Gemini:'<path d="M30 6Q33 27 54 30Q33 33 30 54Q27 33 6 30Q27 27 30 6"/>',
- Midjourney:'<path d="M12 40L48 38 38 46H20ZM17 36Q29 28 20 12L38 35ZM32 15L46 34H41Z"/>',
- ChatGPT:Array.from({length:6},(_,i)=>'<rect transform="rotate('+60*i+' 30 30)" x="21" y="10" width="18" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>').join(''),
- CapCut:'<path d="M11 15L49 40V44H11V40L49 15M11 20H49" stroke="currentColor" stroke-width="4" fill="none"/>'
+ Git:'<path d="M30 8L52 29 30 52 8 30Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 17L39 35M29 25V40" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="25" r="4"/><circle cx="39" cy="35" r="4"/><circle cx="29" cy="40" r="4"/>',
+ GitHub:'<path d="M20 46Q10 42 11 29Q11 13 29 10Q46 10 49 27Q51 42 37 47V40L35 36Q46 33 42 23L41 16 34 19Q30 18 25 19L18 16 19 23Q14 34 26 36L24 40Q19 42 16 37L14 37Q18 45 24 43V48Z"/>',
+ VS_Code:'<path d="M9 21L15 17 26 25 41 10 50 14V46L41 50 26 35 15 43 9 39 21 30ZM32 30L41 37V23Z" fill-rule="evenodd"/>',
+ Claude:Array.from({length:12},(_,k)=>'<path transform="rotate('+30*k+' 30 30)" d="M28 30L27 12L31 10L32 31Z"/>').join(''),
+ GPT:Array.from({length:6},(_,i)=>'<rect transform="rotate('+60*i+' 30 30)" x="21" y="10" width="18" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>').join(''),
+ 구글에이전트:'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 12V20M14 24Q14 19 20 20L42 21Q47 21 46 27L45 40Q44 45 39 44L17 43Q13 43 14 37Z M24 28V35M36 28V35"/></g><circle cx="30" cy="12" r="3"/>'
  }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
  return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
 }
-$('.miniTools').innerHTML=sets.flatMap(([,s],i)=>s.split(' ').slice(0,[4,3,1][i])).map(icon).join('')
+$('.toolRows').innerHTML=sets.map(([label,items])=>'<div><h4>'+label+'</h4><ul class="miniTools">'+items.split(' ').map(icon).join('')+'</ul></div>').join('')
 const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
 function arrows(){
  all('button,.strip small').forEach(el=>{

@@ -547,3 +547,43 @@ body .cover>div:before,body .sheets>div:first-child:before,body .book article:be
 .entries article{font-size:15px}
 .resume figure{width:122px}
 }
+
+/* Both sheets start at the same origin. Reserve scroll travel after the stack. */
+.motion .project{display:flow-root;--turn-distance:68svh}
+.motion .project:after{content:"";display:block;height:var(--turn-distance)}
+.motion .project .study{position:sticky;top:var(--bar);margin-top:calc(var(--bar) - 100svh - var(--turn-distance));min-height:calc(100svh - var(--bar));overflow-anchor:none}
+.motion .project .cover{height:calc(100svh - var(--bar) + var(--turn-distance))}
+.motion .cover>div,.sheets,.book{overflow-anchor:none}
+body .sheets>div,body .book article{align-self:stretch}
+body .book article>div{align-self:center}
+#profile .resume{padding-block:clamp(20px,4svh,64px);gap:5vw}
+#profile .entries{grid-template-columns:1.45fr 1fr 1fr;gap:2.2svh 2vw;margin-top:2svh}
+.toolRows{grid-column:1/-1;display:grid;gap:clamp(9px,1.7svh,22px)}
+.toolRows>div{display:grid;grid-template-columns:clamp(54px,6vw,88px) 1fr;align-items:center}
+.toolRows h4{font:400 clamp(27px,2.3vw,38px)/1 var(--hand);color:var(--blue)}
+.toolRows .miniTools{max-width:680px;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.toolRows .miniTools li{color:var(--ink);font-size:clamp(12px,.93vw,15px);line-height:1.18;letter-spacing:-.025em}
+.toolRows .miniTools svg{display:block;width:clamp(32px,5.4svh,53px);margin:0 auto 4px}
+.toolRows .miniTools svg>path:first-child{stroke-dasharray:43 1 70 1 65 1;stroke-linecap:round}
+.toolRows .miniTools svg text{font-family:var(--read);font-weight:700}
+@media(max-width:1050px){
+ #profile .resume{width:92%;gap:3vw}
+ .toolRows .miniTools li{font-size:12px}
+}
+@media(max-width:900px){
+ #profile .resume figure{width:112px}
+ #profile .resume{gap:12px}
+ #profile .entries{margin-top:0}
+}
+@media(max-width:650px){
+ #profile .entries{grid-template-columns:1fr 1fr;gap:12px 16px}
+ #profile .entries article:first-child{text-align:center}
+ .toolRows>div{grid-template-columns:1fr;gap:5px}
+ .toolRows h4{font-size:23px}
+ .toolRows .miniTools{display:flex;flex-wrap:wrap;gap:8px 0}
+ .toolRows .miniTools li{width:20%}
+ .toolRows>div:first-child li{width:25%}
+ .toolRows .miniTools svg{width:30px}
+ #profile .resume figure{width:95px}
+ #profile .resume figcaption{display:none}
+}
