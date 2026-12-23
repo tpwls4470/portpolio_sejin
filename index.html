@@ -7,16 +7,15 @@
 <meta name="description" content="박세진의 서비스 기획, UI/UX 디자인과 웹 퍼블리싱 작업. 성수팝부터 천방지축 이슬이 채널의 성과까지.">
 <link rel="preload" href="pen/script.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="pen/body.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="paper.css?v=51">
+<link rel="stylesheet" href="paper.css?v=52">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script defer src="pencil.js?v=51"></script>
+<script defer src="pencil.js?v=52"></script>
 <script defer src="fold.js?v=46"></script>
-<script defer src="portfolio.js?v=51"></script>
+<script defer src="portfolio.js?v=52"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap"></head><body><svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="dry" x="-25%" width="150%" y="-30%" height="160%"><feTurbulence baseFrequency=".17 .36" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <header>
-<a class="logo" href="#top" aria-label="박세진 처음으로"><i aria-hidden="true"><svg width=".9em" height=".9em" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" fill="none"><path d="M2 18L16 3l5 5L7 22H2zM13 6l5 5M3 17l5 5"/></svg></i> Sejin Park</a>
 <nav aria-label="메뉴"><a href="#profile">소개</a><a href="#results">성과</a><a href="#cases">작품</a><a href="#contact">연락</a></nav>
 <button id="motion" aria-pressed="false" aria-label="모션 줄이기"><span>모션 줄이기</span><i></i></button>
 <div id="progress"></div></header>
@@ -24,7 +23,7 @@
 <section id="top" data-chapter>
 <div class="folioPin"><div class="opening">
 <h1><span class="sr">PORTFOLIO</span><canvas id="letters" aria-hidden="true" width="2360" height="500"></canvas></h1>
-<div class="intro"><h2>박세진 <span>Sejin Park</span><small>UI/UX 디자인　·　서비스 기획　·　웹 퍼블리싱</small></h2>
+<div class="intro"><h2><span class="namePair"><span lang="ko">박세진</span><span lang="en">Sejin Park</span></span><small>UI/UX 디자인　·　서비스 기획　·　웹 퍼블리싱</small></h2>
 <p>처음 쓴 기획을 고집하지 않습니다.<br>사람들의 반응을 살피고, <em>더 나은 안을 다시 씁니다.</em></p>
 <a class="cta" href="#cases">대표작 바로 보기 
 <svg viewBox="0 0 236 68" preserveAspectRatio="none" aria-hidden="true"><path d="M170 6 C83 -4 -12 14 6 42 S221 75 231 33 Q237 4 114 4 M21 50 Q84 78 196 55"/></svg></a></div>
@@ -39,7 +38,7 @@
 
 </div></div></section>
 <section id="profile" data-chapter><div class="wrap resume">
-<figure><img src="sejin.webp" alt="박세진" width="413" height="531"><figcaption>박세진 <small>Sejin Park</small></figcaption></figure>
+<figure><img src="sejin.webp" alt="박세진" width="413" height="531"><figcaption><span class="namePair"><span lang="ko">박세진</span><span lang="en">Sejin Park</span></span></figcaption></figure>
 <div><p class="label">03　/　About</p><h2>박세진의 작업 노트</h2>
 <div class="entries">
 <article class="personal"><h3>기본정보</h3><p>박세진 · Sejin Park</p><p>UI/UX 디자인 · 웹 퍼블리싱</p><a href="mailto:tpwls4146@naver.com">tpwls4146@naver.com</a></article>
@@ -64,15 +63,13 @@
 <div class="book"></div><div class="turn"><button aria-label="이전 기록">←</button><span></span><button aria-label="다음 기록">→</button></div></div>
 </div><div class="wrap" id="metrics"></div></section>
 <div id="extra"></div></main>
-<footer data-chapter id="finish"><div class="closing"><h2 class="sr">짧아진 만큼, 선명해졌습니다.</h2>
-<canvas id="scraps" aria-hidden="true"></canvas></div>
-<section id="bio" class="wrap"><div><p class="label">14　/　Contact</p><h2>박세진 <span>Sejin Park</span></h2><p>매일 콘텐츠를 만들면서 사람들이 어디서 멈추고<br>어떤 장면에 반응하는지 살폈습니다.<br>그 관찰을 웹과 앱의 첫 화면, 버튼의 순서,<br>사용자가 다음에 할 행동을 설계하는 데 씁니다.</p></div>
+<footer data-chapter id="finish"><div class="closing"><h2><span>쓰고, 지우고, 다시 쓰며</span><span>더 나은 경험을 설계합니다.</span></h2></div>
+<section id="bio" class="wrap"><div><p class="label">14　/　Contact</p><h2><span class="namePair"><span lang="ko">박세진</span><span lang="en">Sejin Park</span></span></h2><p class="contactStatement">매일 콘텐츠를 만들면서 사람들이 어디서 멈추고 어떤 장면에 반응하는지 살폈습니다. <span class="statementLine">그 관찰을 웹과 앱의 첫 화면, 버튼의 순서, 사용자가 다음에 할 행동을 설계하는 데 씁니다.</span></p></div>
 <div class="skills"><dl><dt>디자인</dt><dd>정보 구조 · 화면 설계 · 반응형 웹</dd><dt>퍼블리싱</dt><dd>HTML · CSS · JavaScript</dd><dt>협업</dt><dd>Git · GitHub</dd></dl>
-<div id="contact"><div class="mailLine"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com<svg viewBox="0 0 250 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7Q99 0 248 5L168 7"/></svg><canvas width="144" height="120" aria-hidden="true"></canvas></button><output aria-live="polite"></output></div><a href="https://github.com/tpwls4470" rel="noopener" target="_blank">GitHub ↗</a></div>
+<div id="contact"><div class="mailLine"><button id="copyMail" aria-label="이메일 주소 복사">tpwls4146@naver.com<svg viewBox="0 0 250 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7Q99 0 248 5L168 7"/></svg><canvas width="144" height="120" aria-hidden="true"></canvas></button><output aria-live="polite"></output></div><a class="contactPhone" href="tel:01044756264">010-4475-6264</a><a href="https://github.com/tpwls4470" rel="noopener" target="_blank">GitHub ↗</a></div>
 </div></section>
 
-<canvas id="pile" aria-hidden="true"></canvas></footer>
-<div class="endBook"><div class="endStage"><div class="endCover"><div class="bookplate"><small>SEJIN PARK　 /　 UI·UX</small><strong>PORTFOLIO</strong><a class="back" href="#top">처음으로 ↑</a></div></div></div></div>
+<a class="back" href="#top">처음으로 ↑</a></footer>
 <canvas id="tip" width="236" height="236" aria-hidden="true"></canvas>
 <canvas id="dust" aria-hidden="true"></canvas>
 <canvas id="sketchpad" aria-hidden="true"></canvas>

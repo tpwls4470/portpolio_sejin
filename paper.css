@@ -1056,3 +1056,70 @@ html.freehand-active,html.freehand-active *{-webkit-user-select:none!important;u
  #profile .toolRows .miniTools svg{width:34px}
  body #results .stats strong>.achievementCheck{width:42px;height:42px;left:calc(100% + 8px)}
 }
+
+/* Clean notebook grid: equal columns, shared axes and consistent paper margins. */
+:root{--pencil-letter:'Nanum Pen Script',Script,'Gowun Dodum',sans-serif}
+header{justify-content:flex-end}
+#motion{margin-left:auto}
+@media(max-width:740px){
+ header{justify-content:space-between;gap:12px}
+ nav{position:static;transform:none;gap:clamp(12px,3.5vw,24px)}
+ #motion span{display:inline!important}
+}
+:where(.pageNote,.gameMemo){--fix-gap:clamp(7px,.8vw,13px);--fix-arrow:clamp(19px,2vw,30px);--fix-inset:clamp(9px,1vw,14px)}
+body :is(.fixHead,.fixRow){grid-template-columns:minmax(0,1fr) var(--fix-arrow,26px) minmax(0,1fr);gap:var(--fix-gap,10px)}
+body .fixHead,body .gameMemo .fixHead{padding:0;align-items:end;line-height:1.35}
+.fixHead>span:first-child,.fixHead>span:last-child{padding-inline:var(--fix-inset,10px)}
+body :is(.pageNote,.gameMemo) .fixList{gap:clamp(7px,1svh,11px)}
+body :is(.pageNote,.gameMemo) .fixRow>div{grid-template-columns:clamp(18px,1.65vw,25px) minmax(0,1fr);gap:2px 9px;padding:clamp(8px,1.1svh,13px) var(--fix-inset,10px);min-height:clamp(39px,4.6svh,55px);align-content:center;align-items:center}
+body .fixRow>div .inkIcon{grid-column:1;grid-row:1/3;width:100%;height:auto;max-width:24px;align-self:center}
+.fixRow>div b,.fixRow>div small{grid-column:2;word-break:keep-all;overflow-wrap:break-word}
+.fixRow>div small{margin-top:0}
+body .fixRow>.inkIcon{justify-self:center;align-self:center;width:100%;max-width:25px;height:auto}
+body .gNote>div.gameMemo{padding:clamp(19px,2.15vw,38px);gap:clamp(9px,1.35svh,16px);align-content:start}
+body .gNote .gameMemo .label{margin:0;font-size:clamp(12px,1vw,16px);line-height:1.4}
+body .gNote .gameMemo h3{line-height:1.3}
+body .gNote .gameMemo .gameMeta{gap:6px 8px;margin-bottom:2px}
+.gameMeta span{line-height:1.5;padding:4px 9px;display:flex;align-items:center}
+.gameLoop{padding-top:clamp(8px,1.2svh,13px);gap:9px}
+.motion .gNote.stuck>div.gameMemo,.motion .gNote:focus-within>div.gameMemo{transform:none}
+body .gNote .gameMemo>a{padding-top:3px}
+@media(max-width:760px){
+ body .gNote>div.gameMemo{padding:14px;gap:9px}
+ :where(.pageNote,.gameMemo){--fix-gap:5px;--fix-arrow:18px;--fix-inset:7px}
+ body :is(.pageNote,.gameMemo) .fixRow>div{grid-template-columns:17px minmax(0,1fr);gap:2px 6px;padding:7px var(--fix-inset);min-height:36px}
+ body .gameMemo .fixRow>div b{font-size:12px}
+ .gameMeta span{padding:3px 7px}
+}
+
+/* One readable pencil hand for both scripts and a simple, open final page. */
+body .namePair,body .namePair>span,body #bio .namePair,body #bio .namePair>span{
+ font-family:var(--pencil-letter)!important;font-size:inherit;font-weight:400!important;line-height:1.25;letter-spacing:.018em;
+}
+body .namePair{display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.16em .72em;max-width:100%;color:var(--ink)}
+body .namePair>span,body #finish .closing h2>span{
+ background:repeating-linear-gradient(157deg,#343541 0 1.2px,#343541d6 1.2px 1.7px,#4b4b57 1.7px 2.2px);
+ color:transparent;background-clip:text;-webkit-background-clip:text;
+}
+body .resume figcaption .namePair{justify-content:flex-start}
+#finish{padding:clamp(45px,8svh,105px) 0 clamp(24px,4svh,52px);min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;align-items:center;justify-content:center}
+#finish .closing{width:min(92%,920px);margin:0 auto clamp(32px,5.5svh,68px);text-align:center}
+body #finish .closing h2{font-family:var(--pencil-letter)!important;font-size:clamp(42px,5.1vw,86px);line-height:1.28;font-weight:400!important;letter-spacing:.008em;color:#3d4e84;background:none}
+body #finish .closing h2>span{display:block;background-image:repeating-linear-gradient(155deg,#3c4d82 0 1.15px,#3c4d82c7 1.15px 1.65px,#435688 1.65px 2.15px)}
+body #bio h2{font-size:clamp(38px,4.4vw,74px);margin:0 auto clamp(12px,2svh,24px)}
+body #bio p.contactStatement{max-width:min(100%,79em);font-size:clamp(15px,1.22vw,21px);line-height:1.8;text-wrap:pretty;word-spacing:normal;letter-spacing:0}
+body #bio .statementLine{display:block;font:inherit;letter-spacing:inherit;margin-top:.18em}
+#bio{gap:clamp(18px,2.7svh,36px)}
+#bio .skills{width:fit-content;max-width:100%;text-align:center}
+#contact{display:flex;justify-content:center;align-items:baseline;gap:14px clamp(20px,2.5vw,38px);margin-top:clamp(10px,2svh,22px)}
+body #contact a{margin:0;font-size:clamp(16px,1.4vw,23px);font-weight:600}
+#contact .contactPhone{white-space:nowrap}
+body #finish .back{display:inline-block;margin:clamp(30px,5svh,54px) auto 0;padding:5px 0;opacity:1;pointer-events:auto;color:var(--blue);border:0;border-bottom:1px solid var(--blue);border-radius:0;font:500 clamp(14px,1.08vw,19px) var(--read)}
+@media(max-width:740px){
+ #finish{min-height:0;padding:50px 0 32px}
+ #finish .closing{margin-bottom:36px}
+ body #finish .closing h2{font-size:clamp(34px,7.2vw,52px)}
+ body #bio h2{font-size:clamp(33px,7.8vw,48px)}
+ #contact{gap:10px 20px}
+ .resume figcaption .namePair{justify-content:center}
+}

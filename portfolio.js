@@ -601,7 +601,7 @@ function sync(){
  const y=scrollY,h=innerHeight,ratio=clamp(y/Math.max(1,document.documentElement.scrollHeight-h))
  progress.style.transform='scaleX('+ratio+')'
  const part=chapters.reduce((a,el,i)=>el.getBoundingClientRect().top<=h*.45?i:a,0)
-  transitions();gameScroll();closeBook();pen(ratio,part!==chapter&&y>0);chapter=part
+  transitions();gameScroll();pen(ratio,part!==chapter&&y>0);chapter=part
  const current=(ratio>.985||chapters[chapter].id==='finish')?'contact':(chapters[chapter].id==='top'?'':chapters[chapter].id==='results'?'results':chapters[chapter].id==='profile'?'profile':'cases')
  nav.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+current))
 }
@@ -613,7 +613,7 @@ function setup(){
  $('#motion').setAttribute('aria-pressed',calm)
  if(calm){
   replays.forEach(run=>run(false))
-  stats.forEach(b=>{cancelAnimationFrame(b.tick);b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked')})
+  stats.forEach(b=>{cancelAnimationFrame(b.tick);clearTimeout(b.checkTimer);b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked')})
  }else{
   if(window.Lenis&&window.gsap){lenis=new Lenis({lerp:.115,autoRaf:false});if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update)}
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
@@ -648,12 +648,9 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
 function restore(){if(/^#(top|cases|results|case[0-3]|cover[0-3]|landing|detail|news|games|story|profile|archive|contact)$/.test(location.hash))move(location.hash,true)}
 addEventListener('popstate',restore)
 addEventListener('scroll',requestSync,{passive:true})
-addEventListener('resize',()=>closing($('#scraps')))
-const redraw=()=>closing($('#scraps'))
-matchMedia('(max-width:669px)').onchange=redraw
 setup()
 letterpress($('#letters'))
-document.fonts.ready.then(()=>{redraw();window.ScrollTrigger?.refresh();restore()})
+document.fonts.ready.then(()=>{window.ScrollTrigger?.refresh();restore()})
 
 // A moving crease keeps the printed face intact until the narrow curled edge reaches it.
 function bendSheet(el,t){
@@ -706,28 +703,31 @@ function turnPaper(face,back){
 ;(()=>{
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
  const b=e.target,n=+b.dataset.total
- if(calm){b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked');b.started=false;return}
+ if(calm){cancelAnimationFrame(b.tick);clearTimeout(b.checkTimer);b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked');b.started=false;return}
  if(!e.isIntersecting){
-  cancelAnimationFrame(b.tick);b.started=false
+  cancelAnimationFrame(b.tick);clearTimeout(b.checkTimer);b.started=false
   b.parentElement.classList.remove('checked','marked')
   b.textContent=n%1?'0.0':'0'
   return
  }
  if(e.intersectionRatio<.55||b.started)return
  b.started=true
- cancelAnimationFrame(b.tick)
+ cancelAnimationFrame(b.tick);clearTimeout(b.checkTimer)
  b.parentElement.classList.remove('checked','marked')
  const start=performance.now()
  function frame(now){
  const p=calm?1:Math.max(0,Math.min(1,(now-start)/1250))
  b.textContent=(n*(1-(1-p)**2)).toFixed(n%1?1:0)
  if(p<1)b.tick=requestAnimationFrame(frame)
- else b.parentElement.classList.add('checked','marked')
+ else {
+  b.parentElement.classList.add('marked')
+  b.checkTimer=setTimeout(()=>{if(b.started&&!calm)b.parentElement.classList.add('checked')},720)
+ }
  }
  frame(start)
 }),{threshold:[0,.55]})
 document.addEventListener('playbackchange',()=>{
- stats.forEach(b=>{b.started=false;cancelAnimationFrame(b.tick);countView.unobserve(b);countView.observe(b)})
+ stats.forEach(b=>{b.started=false;cancelAnimationFrame(b.tick);clearTimeout(b.checkTimer);countView.unobserve(b);countView.observe(b)})
 })
 stats.forEach(b=>{b.style.setProperty('min-width',b.getBoundingClientRect().width+'px','important');countView.observe(b)})
 const paint=[
@@ -964,14 +964,6 @@ function gameScroll(){
 }
 
 gameScroll();window.ScrollTrigger?.refresh()
-function closeBook(){
- const stage=$('.endStage'),wrap=$('.endBook')
- const p=calm?1:clamp((header.offsetHeight-wrap.getBoundingClientRect().top)/Math.max(1,wrap.offsetHeight-stage.offsetHeight))
- stage.style.setProperty('--closed',p*p*(3-2*p))
- stage.classList.toggle('closingNow',p>.001)
- stage.classList.toggle('shut',p>.91)
- stage.inert=p<.91
-}
 ;(()=>{
  const button=$('#copyMail'),note=$('.mailLine output'),canvas=button.querySelector('canvas')
  pencil(canvas.getContext('2d'),5,112,149,16,-.69)

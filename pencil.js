@@ -89,27 +89,6 @@ function letterpress(el){
  const redraw=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(write)}
  addEventListener('scroll',redraw,{passive:true});addEventListener('resize',redraw);new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['class']});redraw()
 }
-function closing(el){
- const small=true,W=650,H=310
- el.width=W*1.5;el.height=H*1.5
- const c=el.getContext('2d',{willReadFrequently:true}),rand=randomStream(927)
- c.scale(1.5,1.5);c.textAlign='center';c.fillStyle='#383239';c.lineWidth=3;c.strokeStyle='#383239';c.font=(small?95:120)+'px Script'
- function text(s,x,y){c.strokeText(s,x,y);c.fillText(s,x,y)}
- if(small){text('짧아진 만큼,',W/2,126);text('선명해졌습니다.',W/2,232)}
- else text('짧아진 만큼, 선명해졌습니다.',W/2-34,168)
- const alpha=c.getImageData(0,0,el.width,el.height).data
- for(let i=0;i<alpha.length;i+=4)if(alpha[i+3]>180&&rand()<.092){
-  shaving(c,((i/4)%el.width)/1.5,Math.floor(i/4/el.width)/1.5,rand()*6.28,.18+rand()*.23,rand()<.63)
- }
- 
- pencil(c,W*.5+ (small?135:538),small?282:190,98,21,-.48)
- const pile=$('#pile'),pc=pile.getContext('2d');pile.width=innerWidth*2;pile.height=210;pc.scale(2,2)
- for(let i=0;i<innerWidth*.52;i++){
-  const x=rand()*innerWidth,mass=.52+.34*Math.cos(x*.02)+.14*Math.sin(x*.047)
-  const y=102-rand()**2*75*mass
-  shaving(pc,x,y,rand()*6.3,.23+rand()*1.43,rand()<.18)
- }
-}
 function pencilCursor(){
  const tip=$('#tip'),tc=tip.getContext('2d'),dust=$('#dust'),dc=dust.getContext('2d')
  const fine=matchMedia('(pointer:fine) and (hover:hover) and (min-width:741px)')
