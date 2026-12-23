@@ -146,7 +146,7 @@ function pencilCursor(){
  addEventListener('pointermove',e=>{
   if(!fine.matches||calm||e.pointerType==='touch')return
   x=e.clientX;y=e.clientY;seen=true;over=!!e.target.closest('a,button,summary')
-  if(lastX!=null&&!modal.open&&Math.hypot(x-lastX,y-lastY)<115){
+  if(lastX!=null&&!modal.open&&!document.documentElement.classList.contains('freehand-active')&&Math.hypot(x-lastX,y-lastY)<115){
    parts.push({x:lastX,y:lastY,a:x,b:y,t:performance.now(),life:270});start()
   }
   lastX=x;lastY=y;render()
@@ -164,4 +164,121 @@ function pencilCursor(){
   for(let i=0;i<9;i++)parts.push({chip:true,x:sx,y:Math.min(innerHeight-60,sy),s:.24+Math.random()*.65,r:i,life:700+Math.random()*250,dx:Math.random()*85-58,dy:Math.random()*80,t:performance.now()})
   start()
  }
+}
+
+
+// A temporary layer of indigo pigment, anchored to the paper rather than the screen.
+// Mouse and pen can draw on ordinary content; controls, mouse gestures and touch
+// scrolling keep their normal behavior.
+function freehandPencil(){
+ const canvas=document.getElementById('sketchpad')
+ if(!canvas)return
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ const HOLD=5000,FADE=850,MAX_STROKES=100,MAX_POINTS=10000
+ const exclusions='header,dialog,a,button,summary,input,textarea,select,label,iframe,video,audio,[contenteditable],[role="button"],[role="slider"],#items,.drawing,.device,.frame,.wideScreen,[data-lenis-prevent]'
+ let strokes=[],active=null,pointer=null,raf=0,timer=0,scale=1,moved=false
+ let skipClickUntil=0,downTarget=null
+ function schedule(){
+  if(timer){clearTimeout(timer);timer=0}
+  if(!raf)raf=requestAnimationFrame(render)
+ }
+ function resize(){
+  scale=Math.min(2,devicePixelRatio||1)
+  canvas.width=Math.round(innerWidth*scale);canvas.height=Math.round(innerHeight*scale)
+  ctx.setTransform(scale,0,0,scale,0,0)
+  schedule()
+ }
+ resize();addEventListener('resize',resize,{passive:true})
+ function point(e){return {x:e.clientX+scrollX,y:e.clientY+scrollY}}
+ function append(e){
+  if(!active)return
+  const p=point(e),last=active.points.at(-1)
+  if(Math.hypot(p.x-last.x,p.y-last.y)<.8)return
+  active.points.push(p)
+  // Keep a deliberately long drawing bounded without breaking normal handwriting.
+  if(active.points.length>MAX_POINTS)active.points.splice(0,1)
+ }
+ function trace(points,offsetX=0,offsetY=0){
+  ctx.beginPath()
+  const first=points[0];ctx.moveTo(first.x+offsetX,first.y+offsetY)
+  if(points.length===1){ctx.lineTo(first.x+offsetX+.08,first.y+offsetY+.08);return}
+  for(let i=1;i<points.length-1;i++){
+   const p=points[i],q=points[i+1]
+   ctx.quadraticCurveTo(p.x+offsetX,p.y+offsetY,(p.x+q.x)/2+offsetX,(p.y+q.y)/2+offsetY)
+  }
+  const last=points.at(-1);ctx.lineTo(last.x+offsetX,last.y+offsetY)
+ }
+ function paint(stroke,alpha){
+  const pts=stroke.points
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#4c5f9e'
+  // Multiple dry pigment passes make a softly textured, approximately 4 px stroke.
+  ctx.globalAlpha=alpha*.20;ctx.lineWidth=5.4;trace(pts,.35,-.2);ctx.stroke()
+  ctx.globalAlpha=alpha*.80;ctx.lineWidth=3.4;trace(pts);ctx.stroke()
+  ctx.globalAlpha=alpha*.30;ctx.lineWidth=.8;trace(pts,-1.55,.8);ctx.stroke()
+  ctx.globalAlpha=alpha*.22;ctx.lineWidth=.65;trace(pts,1.55,-.85);ctx.stroke()
+ }
+ function render(now){
+  raf=0;ctx.clearRect(0,0,innerWidth,innerHeight)
+  let next=Infinity,fading=false
+  const quiet=document.body.classList.contains('motion')===false
+  strokes=strokes.filter(s=>s.end===null||now-s.end<HOLD+(quiet?0:FADE))
+  ctx.save();ctx.translate(-scrollX,-scrollY)
+  for(const s of strokes){
+   const age=s.end===null?0:now-s.end
+   if(s.end!==null&&age<HOLD)next=Math.min(next,HOLD-age)
+   if(s.end!==null&&age>=HOLD&&!quiet)fading=true
+   const f=s.end===null||age<=HOLD?1:Math.max(0,1-(age-HOLD)/FADE)
+   paint(s,f*f*(3-2*f))
+  }
+  ctx.restore();ctx.globalAlpha=1
+  if(fading)raf=requestAnimationFrame(render)
+  else if(next<Infinity)timer=setTimeout(()=>{timer=0;schedule()},Math.max(1,next+1))
+ }
+ function finish(e){
+  if(!active||e&&e.pointerId!==pointer)return
+  if(e?.type==='pointerup')append(e)
+  active.end=performance.now();active=null
+  if(moved)skipClickUntil=performance.now()+350
+  const old=pointer;pointer=null
+  document.documentElement.classList.remove('freehand-active')
+  if(old!==null&&document.documentElement.hasPointerCapture?.(old))document.documentElement.releasePointerCapture(old)
+  schedule()
+ }
+ document.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||e.pointerType==='touch'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||active||modal.open)return
+  const target=e.target
+  if(!(target instanceof Element)||target.closest(exclusions)||!target.closest('main,footer'))return
+  pointer=e.pointerId;moved=false;downTarget=target
+  active={points:[point(e)],end:null}
+  strokes.push(active);if(strokes.length>MAX_STROKES)strokes.splice(0,strokes.length-MAX_STROKES)
+  document.documentElement.classList.add('freehand-active')
+  e.preventDefault();schedule()
+ },{capture:true,passive:false})
+ document.addEventListener('pointermove',e=>{
+  if(!active||e.pointerId!==pointer)return
+  if(e.pointerType==='mouse'&&!(e.buttons&1)){finish();return}
+  const p=point(e),first=active.points[0]
+  if(!moved&&Math.hypot(p.x-first.x,p.y-first.y)>3){
+   moved=true
+   try{document.documentElement.setPointerCapture(e.pointerId)}catch{}
+  }
+  const batch=e.getCoalescedEvents?.()||[]
+  if(batch.length)batch.forEach(append)
+  append(e);e.preventDefault();schedule()
+ },{capture:true,passive:false})
+ document.addEventListener('pointerup',finish,true)
+ document.addEventListener('pointercancel',finish,true)
+ document.addEventListener('lostpointercapture',finish,true)
+ document.addEventListener('dragstart',e=>{if(active)e.preventDefault()},true)
+ document.addEventListener('selectstart',e=>{if(active)e.preventDefault()},true)
+ document.addEventListener('click',e=>{
+  if(e.detail&&performance.now()<skipClickUntil&&(e.target===document.documentElement||e.target===downTarget||downTarget?.contains(e.target))){
+   e.preventDefault();e.stopImmediatePropagation();skipClickUntil=0
+  }
+ },true)
+ addEventListener('blur',()=>finish())
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();else schedule()})
+ addEventListener('scroll',()=>{if(strokes.length)schedule()},{passive:true})
+ document.addEventListener('playbackchange',schedule)
 }

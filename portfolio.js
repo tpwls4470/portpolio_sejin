@@ -295,6 +295,7 @@ const stories=[
 const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.max(0,Math.min(1,x))
 paperGrain()
 const pen=pencilCursor()
+freehandPencil()
 const move=(id,instant=false)=>{
  const target=typeof id==='number'?null:$(id)
  let dest=target?target.getBoundingClientRect().top+scrollY-header.offsetHeight:id
@@ -341,7 +342,7 @@ const replays=all('.visual').map((el,i)=>{
 const stats=all('.stats b')
 stats.forEach(b=>{
  b.dataset.total=b.textContent
- b.parentElement.classList.add('marker');b.parentElement.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M252 19C179 -6 53 2 16 56S60 131 133 132Q292 137 292 71C292 17 189 -4 95 17M24 101Q60 144 210 126"/></svg>')
+ b.parentElement.classList.add('marker');b.parentElement.insertAdjacentHTML('beforeend','<svg class="achievementCheck" viewBox="0 0 90 90" aria-hidden="true"><path pathLength="1" d="M10 46Q20 53 32 71Q54 43 80 16"/><path class="checkGrain" pathLength="1" d="M11 44Q23 57 32 69Q55 42 79 14"/></svg>')
 })
 const headers=new IntersectionObserver(entries=>entries.forEach(e=>{
  e.target.classList.toggle('seen',e.isIntersecting)
@@ -612,7 +613,7 @@ function setup(){
  $('#motion').setAttribute('aria-pressed',calm)
  if(calm){
   replays.forEach(run=>run(false))
-  stats.forEach(b=>{cancelAnimationFrame(b.tick);b.textContent=b.dataset.total;b.parentElement.classList.add('circled','marked')})
+  stats.forEach(b=>{cancelAnimationFrame(b.tick);b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked')})
  }else{
   if(window.Lenis&&window.gsap){lenis=new Lenis({lerp:.115,autoRaf:false});if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update)}
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
@@ -705,23 +706,23 @@ function turnPaper(face,back){
 ;(()=>{
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
  const b=e.target,n=+b.dataset.total
- if(calm){b.textContent=b.dataset.total;b.parentElement.classList.add('circled','marked');b.started=false;return}
+ if(calm){b.textContent=b.dataset.total;b.parentElement.classList.add('checked','marked');b.started=false;return}
  if(!e.isIntersecting){
   cancelAnimationFrame(b.tick);b.started=false
-  b.parentElement.classList.remove('circled','marked')
+  b.parentElement.classList.remove('checked','marked')
   b.textContent=n%1?'0.0':'0'
   return
  }
  if(e.intersectionRatio<.55||b.started)return
  b.started=true
  cancelAnimationFrame(b.tick)
- b.parentElement.classList.remove('circled','marked')
+ b.parentElement.classList.remove('checked','marked')
  const start=performance.now()
  function frame(now){
  const p=calm?1:Math.max(0,Math.min(1,(now-start)/1250))
  b.textContent=(n*(1-(1-p)**2)).toFixed(n%1?1:0)
  if(p<1)b.tick=requestAnimationFrame(frame)
- else b.parentElement.classList.add('circled','marked')
+ else b.parentElement.classList.add('checked','marked')
  }
  frame(start)
 }),{threshold:[0,.55]})
@@ -762,7 +763,7 @@ all('.cover aside p,.book h3,.opening em,.facts dd:last-child,.brief h2').forEac
 const sets=[
  ['스킬','Figma|e45742|F Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr HTML|da5128|5 CSS|276bb5|3 JavaScript|91710a|JS'],
  ['Tools','GSAP|348244|GS Git|c35538|git GitHub|393644|GH VS_Code|237cc4|<>'],
- ['AI','Gemini|5263bf|✦ GPT|217968|◎ Claude|c55a39|✳ 뮤즈AI|934881|M 구글에이전트|3869aa|G']]
+ ['AI','Gemini|5263bf|✦ GPT|217968|◎ Claude|c55a39|✳ 뮤즈AI|934881|M 구글에이전트|3869aa|G Google_Flow|3976ba|F Kling_AI|297975|K Newtake_AI|85519f|N']]
 function icon(item){
  const [name,color,txt]=item.split('|')
  const glyph={
@@ -773,7 +774,11 @@ function icon(item){
  VS_Code:'<path d="M9 21L15 17 26 25 41 10 50 14V46L41 50 26 35 15 43 9 39 21 30ZM32 30L41 37V23Z" fill-rule="evenodd"/>',
  Claude:Array.from({length:12},(_,k)=>'<path transform="rotate('+30*k+' 30 30)" d="M28 30L27 12L31 10L32 31Z"/>').join(''),
  GPT:Array.from({length:6},(_,i)=>'<rect transform="rotate('+60*i+' 30 30)" x="21" y="10" width="18" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>').join(''),
- 구글에이전트:'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 12V20M14 24Q14 19 20 20L42 21Q47 21 46 27L45 40Q44 45 39 44L17 43Q13 43 14 37Z M24 28V35M36 28V35"/></g><circle cx="30" cy="12" r="3"/>'
+ 구글에이전트:'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 12V20M14 24Q14 19 20 20L42 21Q47 21 46 27L45 40Q44 45 39 44L17 43Q13 43 14 37Z M24 28V35M36 28V35"/></g><circle cx="30" cy="12" r="3"/>',
+ Google_Flow:'<g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 36Q17 14 34 23Q41 28 50 15M10 44Q19 22 34 31Q44 36 51 24"/><path d="M34 12V20M30 16H38M48 37V45M44 41H52"/></g>',
+ Kling_AI:'<g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 18C18 6 6 18 13 30L26 45Q32 51 39 44L48 34C58 23 44 9 34 20L17 37Q10 45 20 49"/><path d="M21 23L36 38Q46 45 50 34"/></g>',
+ Newtake_AI:'<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 27H49V48H12ZM12 27L9 19L44 10 48 18ZM19 17L26 24M32 14L39 21"/><path d="M26 32L38 38 26 44Z" fill="currentColor"/></g><path d="M49 6L51 11 56 13 51 15 49 20 47 15 42 13 47 11Z"/>'
+
  }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
  return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
 }
