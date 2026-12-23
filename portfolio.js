@@ -184,7 +184,7 @@ $('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,
  return '<div class="channel">'+link(url,name)+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
 }).join('')+'<p>2026.12.21 공개 프로필 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
 const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
- if(isIntersecting){target.classList.add('filled');barWatch.unobserve(target)}
+ target.classList.toggle('filled',isIntersecting)
 }),{threshold:.4})
 all('.channel').forEach(row=>barWatch.observe(row))
 const tabs=['배너','랜딩페이지','상세페이지','카드뉴스','게임']
@@ -256,8 +256,7 @@ const replays=all('.visual').map((el,i)=>{
   animations.at(-1).onfinish=()=>mask.style.display='none'
  }
  repeat.onclick=()=>run(true)
- const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();if(calm)run(false);else {el.dataset.ready='1';requestSync()}}},{threshold:.28})
- io.observe(el)
+
  el.addEventListener('click',e=>{if(e.target.closest('.drawing'))run(false)})
  return run
 })
@@ -267,8 +266,7 @@ stats.forEach(b=>{
  b.parentElement.classList.add('marker');b.parentElement.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M252 19C179 -6 53 2 16 56S60 131 133 132Q292 137 292 71C292 17 189 -4 95 17M24 101Q60 144 210 126"/></svg>')
 })
 const headers=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(!e.isIntersecting)return
- headers.unobserve(e.target);e.target.classList.add('seen')
+ e.target.classList.toggle('seen',e.isIntersecting)
 
 
 
@@ -375,6 +373,9 @@ function flip(p){
 }
 turn[0].onclick=()=>flip(page-1);turn[1].onclick=()=>flip(page+1)
 swipe(book,d=>flip(page+d));flip(0)
+new IntersectionObserver(([e])=>{
+ if(!e.isIntersecting&&e.boundingClientRect.top>0){oldPage=0;flip(0)}
+}).observe($('#story'))
 function popFilm(mask){
  mask.innerHTML='<div class="film"><div class="handset">SEONGSU POP.</div><div class="cube">'+Array.from({length:6},(_,i)=>'<div style="--side:'+(i<4?'rotateY('+90*i+'deg)':'rotateX('+(i===4?90:-90)+'deg)')+'"><img src="folio/pop-'+i+'.webp" alt=""><b>SEONGSU<br>POP.</b></div>').join('')+'</div></div>'
  let anim=[]
@@ -463,11 +464,17 @@ function transitions(){
  const H=innerHeight,bar=header.offsetHeight
  all('.cover').forEach(el=>{
   const y=el.getBoundingClientRect().top
-  if(y>H)return
   const travel=el.offsetHeight-el.firstChild.offsetHeight
   const raw=bar-y>=travel-1?1:clamp((bar-y)/Math.max(1,travel)),p=raw*raw*(3-2*raw)
   const stage=el.nextElementSibling.querySelector('.visual')
-  if(stage.dataset.ready&&(p>.73||calm)){delete stage.dataset.ready;replays[Number(el.id.slice(-1))](!calm)}
+  const sr=stage.getBoundingClientRect()
+  const visible=Math.min(H,sr.bottom)-Math.max(bar,sr.top)
+  const index=Number(el.id.slice(-1))
+  if(!calm && p>.64 && visible>Math.min(140,sr.height*.26)){
+   if(!stage.dataset.played){stage.dataset.played='1';replays[index](true)}
+  }else if((calm||p<.3||visible<=0)&&stage.dataset.played){
+   delete stage.dataset.played;replays[index](false)
+  }
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
   bendSheet(el.firstChild,calm?0:p)
 
@@ -515,7 +522,7 @@ function setup(){
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
    oldRail=oldPage=0
    if(innerHeight>=660)triggers.push(ScrollTrigger.create({trigger:$('#story'),start:'top top+='+header.offsetHeight,end:()=>'+='+Math.max(1,$('.pages-pin').offsetHeight-journal.offsetHeight),onUpdate:t=>{
-    const step=t.progress<.43?0:t.progress<.81?1:2;if(step!==oldPage){oldPage=step;flip(step)}
+    const step=t.progress<.35?0:t.progress<.72?1:2;if(step!==oldPage){oldPage=step;flip(step)}
    }}))
   }
  }
@@ -597,10 +604,18 @@ function turnPaper(face,back){
 }
 ;(()=>{
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(!e.isIntersecting)return
  const b=e.target,n=+b.dataset.total
- countView.unobserve(b)
+ if(calm){b.textContent=b.dataset.total;b.parentElement.classList.add('circled','marked');b.started=false;return}
+ if(!e.isIntersecting){
+  cancelAnimationFrame(b.tick);b.started=false
+  b.parentElement.classList.remove('circled','marked')
+  b.textContent=n%1?'0.0':'0'
+  return
+ }
+ if(e.intersectionRatio<.55||b.started)return
+ b.started=true
  cancelAnimationFrame(b.tick)
+ b.parentElement.classList.remove('circled','marked')
  const start=performance.now()
  function frame(now){
  const p=calm?1:Math.max(0,Math.min(1,(now-start)/1250))
@@ -609,7 +624,10 @@ const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
  else b.parentElement.classList.add('circled','marked')
  }
  frame(start)
-}),{threshold:.75})
+}),{threshold:[0,.55]})
+document.addEventListener('playbackchange',()=>{
+ stats.forEach(b=>{b.started=false;cancelAnimationFrame(b.tick);countView.unobserve(b);countView.observe(b)})
+})
 stats.forEach(b=>{b.style.setProperty('min-width',b.getBoundingClientRect().width+'px','important');countView.observe(b)})
 const paint=[
 ['#267961','M60 113L201 39 346 106 210 188Z M60 113L210 188 208 369 67 283Z','M210 188L346 106 341 287 208 369Z'],
@@ -737,32 +755,73 @@ landing.className='liveLanding'
 const selectors=[...landing.children]
 const preview=document.createElement('div');preview.className='sitePaper'
 landing.after(preview)
-let selectedSite=0
-function selectSite(i,manual=false){
- selectedSite=i
- const url=sites[[1,3,4,0,2][i]]
- selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
- preview.innerHTML='<div class="wideScreen"><iframe data-lenis-prevent loading="lazy" title="'+groups[1][i][0]+' 랜딩페이지" src="'+url+'"></iframe></div>'+link(url,'새 창에서 보기')
- if(calm&&!manual){
-  const screen=preview.querySelector('.wideScreen')
-  screen.innerHTML='<button class="startSite">'+groups[1][i][0]+' 미리보기 시작</button>'
-  screen.firstChild.onclick=()=>selectSite(i,true)
+let selectedSite=0,liveUrl='',liveName=''
+function openSite(){
+ launch(liveName,'<div class="experienceFrame"><iframe title="'+liveName+' 스크롤 체험" src="'+liveUrl+'" data-lenis-prevent></iframe></div>')
+ modal.classList.add('siteExperience')
+ $('#pager').innerHTML=link(liveUrl,'새 창에서 보기')
+ const box=$('.experienceFrame')
+ const resize=()=>{
+  box.style.setProperty('--experienceScale',box.clientWidth/1920)
  }
- if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:640,easing:'ease-out'})
+ const ro=new ResizeObserver(resize);ro.observe(box);resize()
+ modal.addEventListener('close',()=>{ro.disconnect();modal.classList.remove('siteExperience')},{once:true})
+}
+function selectSite(i){
+ selectedSite=i
+ liveUrl=sites[[1,3,4,0,2][i]]
+ liveName=groups[1][i][0]
+ selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+ const source=groups[1][i][1]
+ preview.innerHTML='<div class="siteControls"><button class="experienceBtn">스크롤 체험하기 <span aria-hidden="true">↗</span></button>'+link(liveUrl,'새 창에서 보기')+'</div><div class="wideScreen">'+(calm?'<div class="stillSite">'+source+'</div>':'<iframe inert tabindex="-1" loading="lazy" title="'+liveName+' 랜딩페이지 미리보기" src="'+liveUrl+'"></iframe>')+'<button class="siteHit" aria-label="'+liveName+' 스크롤 체험하기"></button></div>'
+ preview.querySelector('.experienceBtn').onclick=openSite
+ preview.querySelector('.siteHit').onclick=openSite
+ hydrate()
+ if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:520,easing:'ease-out'})
+ requestAnimationFrame(fitSite)
 }
 selectors.forEach((b,i)=>{b.textContent=groups[1][i][0];b.onclick=()=>selectSite(i)})
 selectSite(0)
-document.addEventListener('playbackchange',()=>selectSite(selectedSite))
-new ResizeObserver(([e])=>preview.style.setProperty('--fit',e.contentRect.width/1920)).observe(preview)
-all('#news .strip button').forEach((b,i)=>{b.style.setProperty('--a',((i*5)%7-3)+'deg');b.style.setProperty('--pin',['#b24d3e','#385e8b','#408277','#bf7537'][i%4])})
+document.addEventListener('playbackchange',()=>{if(modal.classList.contains('siteExperience'))modal.close();selectSite(selectedSite)})
+const landingSection=$('#landing')
+function fitSite(){
+ const screen=preview.querySelector('.wideScreen')
+ if(!screen)return
+ const topOffset=screen.getBoundingClientRect().top-landingSection.getBoundingClientRect().top
+ const room=Math.max(155,innerHeight-$('header').offsetHeight-topOffset-18)
+ const size=room.toFixed(1)+'px'
+ if(landingSection.style.getPropertyValue('--room')!==size)landingSection.style.setProperty('--room',size)
+ preview.style.setProperty('--fit',screen.clientWidth/1920)
+}
+const siteSizer=new ResizeObserver(fitSite)
+siteSizer.observe(preview)
+siteSizer.observe(landing)
+window.addEventListener('resize',fitSite)
+requestAnimationFrame(fitSite)
+let landingSeen=false
+new IntersectionObserver(([e])=>{
+ if(e.isIntersecting&&!landingSeen&&!calm){
+  selectSite(selectedSite)
+  landingSeen=true
+ }else if(!e.isIntersecting)landingSeen=false
+},{threshold:0}).observe($('#landing'))
+all('#news .strip button').forEach((b,i)=>{
+ b.style.setProperty('--a',((i*5)%7-3)+'deg')
+ b.style.setProperty('--pin',['#b24d3e','#385e8b','#408277','#bf7537'][i%4])
+ b.style.setProperty('--swingDelay',(-i*.59)+'s')
+ b.insertAdjacentHTML('beforeend','<i class="pinNeedle" aria-hidden="true"></i>')
+})
 })()
 function gameScroll(){
  const H=innerHeight
  all('.gChapter').forEach(el=>{
  const r=el.getBoundingClientRect()
- if(!calm&&(r.top>H||r.bottom<0))return
+ if(!calm&&(r.top>H||r.bottom<0)){
+  if(r.top>H&&el.strokes){el.strokes.forEach(n=>{n.ink=-1;n.style.visibility='hidden'});el.querySelector('.plate').lastElementChild.style.opacity=0;el.querySelector('.gNote').classList.remove('stuck')}
+  return
+ }
  const q=clamp((header.offsetHeight-r.top)/Math.max(1,r.height-H+header.offsetHeight))
- const x=clamp((q-.38)/.47)
+ const x=clamp((q-.27)/.45)
  el.style.setProperty('--x',calm?'0%':(-50*x*x*(3-2*x))+'%')
  // Trace each individual contour from the moment the drawing enters.
  const plate=el.querySelector('.plate')
@@ -770,7 +829,7 @@ function gameScroll(){
  el.layers?.forEach((layer,i)=>layer.setAttribute('transform','translate('+depth*[-10,5,21][i]+' '+depth*[7,-5,-18][i]+')'))
  el.querySelector('.gNote').classList.toggle('stuck',calm||x>.48)
  const start=plate.getBoundingClientRect().top-r.top
- const progress=calm?1:clamp((H-r.top-start)/Math.max(1,H-start-header.offsetHeight+(r.height-H)*.31))
+ const progress=calm?1:clamp((H-r.top-start)/Math.max(1,H-start-header.offsetHeight+(r.height-H)*.24))
  if(!el.strokes){
   el.strokes=[...plate.querySelectorAll('defs g[id] :is(path,circle,ellipse)')]
   el.strokes.forEach(node=>{
@@ -821,3 +880,4 @@ function closeBook(){
   clear=setTimeout(()=>note.textContent='',2400)
  }
 })()
+

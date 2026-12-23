@@ -676,3 +676,94 @@ body:not(.motion) .controls .autoBtn{display:inline-block;opacity:.75}
 .motion #results .stats strong.marker:not(.marked){background-size:0 100%!important}
 #metrics .channel:nth-of-type(2) .track path{stroke:#477a72}
 #metrics .channel:nth-of-type(3) .track path{stroke:#ab604f}
+
+/* Compact chapter pacing while keeping the page underneath fixed. */
+#results,.study,footer{padding-block:clamp(30px,4.2svh,56px)}
+#results .stats{margin-top:clamp(30px,4.8svh,72px)}
+#results .stats h3{margin-top:1em}
+.motion .project{--turn-distance:36svh}
+.study .dual{align-items:start}
+.study .visual{position:relative;top:auto;min-height:0;align-content:start;padding-top:9px}
+.study .line{margin:8px 0 22px}
+.study .apps .device,.study .frame.phone .device{height:min(66svh,58vw,730px)}
+.study .facts{row-gap:clamp(10px,1.5svh,20px)}
+.study .credits{margin-top:15px}
+.cover>div{align-content:start;padding-top:clamp(32px,9svh,116px)}
+.cover a{bottom:12%}
+#profile .resume{align-items:start;padding-top:clamp(24px,4svh,48px)}
+.pin,.journal{justify-content:flex-start;padding-top:clamp(20px,3.5svh,44px)}
+.journal .book{margin:clamp(16px,3svh,42px) auto}
+@media(min-height:660px){.motion.gs .pages-pin{height:auto;min-height:calc(205svh - var(--bar))}}
+#metrics{padding:4vh 0 6vh}
+.collection{padding:clamp(30px,4.5svh,65px) 0}
+.collection .strip{margin-top:3.5svh}
+body #news{padding-top:4svh}
+body #news .strip{margin-top:4svh}
+.motion .gChapter{height:195svh}
+body .gTrack .gameScene{padding-top:clamp(22px,5svh,65px);align-items:flex-start}
+.gTrack .gameScene .wrap{margin-top:2vh}
+.gNote{align-content:start;padding-top:clamp(32px,6svh,78px)}
+@media(max-width:760px){
+ .motion .project{--turn-distance:30svh}
+ .study .visual{grid-row:auto;min-height:0}
+ .study .dual{gap:26px}
+ .study .apps .device,.study .frame.phone .device{height:min(58svh,116vw)}
+ .cover>div{padding-top:4svh;align-content:start}
+ .cover a{bottom:9%}
+ body .gTrack .gameScene{align-items:center;justify-content:flex-start;padding-top:5svh}
+ .gTrack .gameScene .wrap{margin-top:0}
+ .motion .gChapter{height:190svh}
+ .gNote{padding-top:4svh}
+}
+/* The portfolio keeps control of scrolling until the viewer is opened. */
+body #landing{padding:clamp(24px,4svh,50px) 0}
+body #landing .wrap{width:min(90vw,1470px);max-width:1470px}
+.liveLanding{margin:14px 0 4px;gap:6px 24px}
+.sitePaper{width:100%;max-width:100%}
+.siteControls{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin:5px auto 12px}
+.siteControls a{padding:4px 0;font:500 15px var(--read)}
+.siteControls .experienceBtn{padding:7px 13px;font:500 15px var(--read);border:1px solid var(--blue);color:var(--blue);border-radius:8px 5px 7px 5px}
+.siteControls .experienceBtn:hover{background:#4c5f9e14}
+.wideScreen{width:min(100%,max(280px,calc((100svh - var(--bar) - 215px)*16/9)));margin-inline:auto}
+.wideScreen iframe{pointer-events:none}
+.siteHit{position:absolute;inset:0;width:100%;height:100%;background:transparent;z-index:2;cursor:zoom-in}
+.siteHit:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
+.stillSite,.stillSite img{width:100%;height:100%;object-fit:cover;object-position:top}
+dialog.siteExperience{width:max-content;max-width:98vw;max-height:96svh;overflow:hidden;padding:0;border-radius:9px}
+.siteExperience .tools{position:relative;padding:8px 16px}
+.siteExperience .tools h3{font:500 18px var(--read)!important}
+.siteExperience #pager a{font:500 15px var(--read)}
+.experienceFrame{position:relative;width:min(96vw,1920px,calc((96svh - 68px)*16/9));aspect-ratio:16/9;background:var(--paper);overflow:hidden}
+.siteExperience #media iframe{position:absolute;inset:0;width:1920px;height:1080px;max-width:none;max-height:none;transform-origin:0 0;transform:scale(var(--experienceScale,1));border:0}
+@media(max-width:650px){
+ body #landing .wrap{width:88vw}
+ .siteControls{margin-top:8px;gap:12px}
+ .siteControls a,.siteControls .experienceBtn{font-size:13px}
+ .wideScreen{width:100%}
+ .experienceFrame{width:94vw;height:calc(90svh - 56px);aspect-ratio:auto}
+ .siteExperience #media iframe{width:100%;height:100%;transform:none}
+ .siteExperience .tools{padding:8px 10px}
+ .siteExperience .tools h3{font-size:15px!important}
+}
+/* A paper sheet swings around the point where the needle enters the surface. */
+body #news .strip button{transform-origin:50% 7px}
+body.motion #news .strip button.active{animation:paperBreeze 4.2s ease-in-out infinite alternate;animation-delay:var(--swingDelay,0s)}
+@keyframes paperBreeze{0%{rotate:-1.5deg}100%{rotate:1.5deg}}
+body.motion #news .strip button:is(:hover,:focus-visible,:active){animation:nudge 1.15s both}
+#news .strip button:before{z-index:5;left:calc(50% - 12px);top:-15px}
+#news .strip button:after{z-index:3;left:calc(50% - 8px);top:1px;opacity:.68}
+.pinNeedle{position:absolute;z-index:4;width:3px;height:15px;top:-2px;left:calc(50% + 1px);transform:rotate(-20deg);transform-origin:top center;background:linear-gradient(90deg,#4f4c49,#e3e0da 43%,#9c9892 70%,#57524d);clip-path:polygon(0 0,100% 0,85% 80%,45% 100%,5% 80%);pointer-events:none}
+.pinNeedle:after{content:'';position:absolute;bottom:0;left:-3px;width:6px;height:4px;border-radius:50%;background:#514338}
+#news .strip button>span{position:relative}
+#news .strip button>span:after{content:'';position:absolute;left:calc(50% + 4px);top:4px;width:4px;height:3px;border-radius:50%;background:#4a382f;box-shadow:0 1px 1px #a08e72,0 -1px 0 #ece2ce;z-index:2}
+
+#archive .pin{min-height:0;padding-bottom:4svh}
+
+
+/* Keep the entire 16:9 board within the available viewport under its tabs. */
+body #landing .wrap{display:block;justify-content:initial}
+body #landing .label{margin-bottom:5px}
+body #landing h2{font-size:clamp(34px,3vw,58px);margin-bottom:0}
+body #landing .liveLanding{margin:8px 0 0}
+body #landing .siteControls{margin:3px auto 8px}
+body #landing .wideScreen{width:min(100%,calc(var(--room,400px)*16/9))}
