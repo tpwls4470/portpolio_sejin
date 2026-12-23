@@ -945,3 +945,7 @@ body #story .storyCaption{font-size:clamp(13px,1.02vw,17px);line-height:1.5;marg
  #story .book h3{font-size:20px}
  #story .turn{margin-top:6px}
 }
+@media(max-width:760px){
+ #story .book article:first-child figure img{object-position:center 47%}
+ #story .book article:nth-child(3) figure img{object-position:center 43%}
+}
