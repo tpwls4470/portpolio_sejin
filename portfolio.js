@@ -475,6 +475,7 @@ function transitions(){
   }else if((calm||p<.3||visible<=0)&&stage.dataset.played){
    delete stage.dataset.played;replays[index](false)
   }
+  el.classList.toggle('turning',!calm&&raw>.015)
   el.firstChild.style.visibility=p>=1&&!calm?'hidden':'visible'
   bendSheet(el.firstChild,calm?0:p)
 
@@ -558,10 +559,11 @@ setup()
 letterpress($('#letters'))
 document.fonts.ready.then(()=>{redraw();window.ScrollTrigger?.refresh();restore()})
 
-// Reflect the lifted corner across a moving crease, in physical pixels.
+// A moving crease keeps the printed face intact until the narrow curled edge reaches it.
 function bendSheet(el,t){
- if(el.foldProgress===t)return
- el.foldProgress=t
+ const w=el.offsetWidth,h=el.offsetHeight
+ if(el.foldProgress===t&&el.foldWidth===w&&el.foldHeight===h)return
+ el.foldProgress=t;el.foldWidth=w;el.foldHeight=h
  el.style.setProperty('transform','none','important')
  if(t<=0||t>=1){
   el.style.clipPath=t?'inset(0 100% 0 0)':'none'
@@ -569,26 +571,29 @@ function bendSheet(el,t){
   el.style.removeProperty('filter')
   return
  }
- const w=el.offsetWidth,h=el.offsetHeight
- const a=.055+.40*Math.pow(1-t,2),nx=Math.cos(a),ny=Math.sin(a)
- const d=(w*nx+h*ny)*(1-t)
+ const angle=.07+.12*Math.sin(Math.PI*t),nx=Math.cos(angle),ny=Math.sin(angle)
+ const radius=Math.min(w*.11,86)*Math.pow(Math.sin(Math.PI*t),.55)
+ const edge=(w*nx+h*ny+12)*(1-t)-12*t
  const corners=[[0,0],[w,0],[w,h],[0,h]]
- const dist=([x,y])=>x*nx+y*ny-d
- function polygon(back){
-  const pts=[]
-  corners.forEach((p,i)=>{
-   const q=corners[(i+1)%4],u=dist(p),v=dist(q)
-   if(back?u>=0:u<=0)pts.push(back?[p[0]-2*u*nx,p[1]-2*u*ny]:p)
-   if(u*v<0)pts.push(p.map((z,k)=>z+(q[k]-z)*u/(u-v)))
+ function half(points,bound,keepLeft){
+  const out=[]
+  points.forEach((p,i)=>{
+   const q=points[(i+1)%points.length],u=p[0]*nx+p[1]*ny-bound,v=q[0]*nx+q[1]*ny-bound
+   if(keepLeft?u<=0:u>=0)out.push(p)
+   if(u*v<0)out.push(p.map((z,k)=>z+(q[k]-z)*u/(u-v)))
   })
-  return 'polygon('+pts.map(([x,y])=>x+'px '+y+'px').join(',')+')'
+  return out
  }
- el.style.clipPath=polygon(false)
+ const polygon=pts=>pts.length>=3?'polygon('+pts.map(([x,y])=>x+'px '+y+'px').join(',')+')':'inset(0 100% 0 0)'
+ const face=half(corners,edge,true)
+ el.style.clipPath=polygon(face)
+ // Only the physical bent strip and its contact shadow obscure the drawing.
  el.style.setProperty('--back','block')
- el.style.setProperty('--shape',polygon(true))
- el.style.setProperty('--angle',90+a*180/Math.PI+'deg')
- el.style.setProperty('--crease',d+'px')
- el.style.setProperty('--radius',Math.min(88,w*.14)*Math.sin(Math.PI*t)**.55+'px')
+ el.style.setProperty('--shape',polygon(half(face,edge-radius,false)))
+ el.style.setProperty('--shadow-shape',polygon(half(face,edge-radius-19,false)))
+ el.style.setProperty('--angle',90+angle*180/Math.PI+'deg')
+ el.style.setProperty('--crease',edge+'px')
+ el.style.setProperty('--radius',radius+'px')
 }
 function turnPaper(face,back){
  cancelAnimationFrame(face.bend)
@@ -754,7 +759,10 @@ const landing=$('#landing .strip')
 landing.className='liveLanding'
 const selectors=[...landing.children]
 const preview=document.createElement('div');preview.className='sitePaper'
-landing.after(preview)
+const toolbar=document.createElement('div');toolbar.className='landingBar'
+landing.before(toolbar);toolbar.append(landing)
+const siteControls=document.createElement('div');siteControls.className='siteControls'
+toolbar.append(siteControls);toolbar.after(preview)
 let selectedSite=0,liveUrl='',liveName=''
 function openSite(){
  launch(liveName,'<div class="experienceFrame"><iframe title="'+liveName+' 스크롤 체험" src="'+liveUrl+'" data-lenis-prevent></iframe></div>')
@@ -773,8 +781,9 @@ function selectSite(i){
  liveName=groups[1][i][0]
  selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
  const source=groups[1][i][1]
- preview.innerHTML='<div class="siteControls"><button class="experienceBtn">스크롤 체험하기 <span aria-hidden="true">↗</span></button>'+link(liveUrl,'새 창에서 보기')+'</div><div class="wideScreen">'+(calm?'<div class="stillSite">'+source+'</div>':'<iframe inert tabindex="-1" loading="lazy" title="'+liveName+' 랜딩페이지 미리보기" src="'+liveUrl+'"></iframe>')+'<button class="siteHit" aria-label="'+liveName+' 스크롤 체험하기"></button></div>'
- preview.querySelector('.experienceBtn').onclick=openSite
+ siteControls.innerHTML='<button class="experienceBtn">스크롤 체험하기 <span aria-hidden="true">↗</span></button>'+link(liveUrl,'새 창에서 보기')
+ preview.innerHTML='<div class="wideScreen">'+(calm?'<div class="stillSite">'+source+'</div>':'<iframe inert tabindex="-1" loading="lazy" title="'+liveName+' 랜딩페이지 미리보기" src="'+liveUrl+'"></iframe>')+'<button class="siteHit" aria-label="'+liveName+' 스크롤 체험하기"></button></div>'
+ siteControls.querySelector('.experienceBtn').onclick=openSite
  preview.querySelector('.siteHit').onclick=openSite
  hydrate()
  if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:520,easing:'ease-out'})
@@ -795,7 +804,7 @@ function fitSite(){
 }
 const siteSizer=new ResizeObserver(fitSite)
 siteSizer.observe(preview)
-siteSizer.observe(landing)
+siteSizer.observe(toolbar)
 window.addEventListener('resize',fitSite)
 requestAnimationFrame(fitSite)
 let landingSeen=false
@@ -809,7 +818,7 @@ all('#news .strip button').forEach((b,i)=>{
  b.style.setProperty('--a',((i*5)%7-3)+'deg')
  b.style.setProperty('--pin',['#b24d3e','#385e8b','#408277','#bf7537'][i%4])
  b.style.setProperty('--swingDelay',(-i*.59)+'s')
- b.insertAdjacentHTML('beforeend','<i class="pinNeedle" aria-hidden="true"></i>')
+ b.insertAdjacentHTML('beforeend','<i class="paperPin" aria-hidden="true"><i class="pinNeedle"></i><i class="pinBody"></i></i>')
 })
 })()
 function gameScroll(){

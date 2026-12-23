@@ -767,3 +767,55 @@ body #landing h2{font-size:clamp(34px,3vw,58px);margin-bottom:0}
 body #landing .liveLanding{margin:8px 0 0}
 body #landing .siteControls{margin:3px auto 8px}
 body #landing .wideScreen{width:min(100%,calc(var(--room,400px)*16/9))}
+
+/* Keep the artwork printed on the turning sheet; shade only the physical curl. */
+body .cover>div:before,body .sheets>div:first-child:before,body .book article:before{
+ clip-path:var(--shadow-shape);
+ background:linear-gradient(var(--angle),transparent calc(var(--crease) - var(--radius) - 19px),#38210935 calc(var(--crease) - var(--radius)),transparent var(--crease));
+}
+body .cover>div:after,body .sheets>div:first-child:after,body .book article:after{
+ background:linear-gradient(var(--angle),#c9bfae calc(var(--crease) - var(--radius)),#f8f4e9 calc(var(--crease) - var(--radius)*.72),#fffefa calc(var(--crease) - var(--radius)*.48),#e9e1d2 calc(var(--crease) - var(--radius)*.22),#a79b87 var(--crease)),var(--paper) var(--grain);
+}
+body.motion .cover.turning h2{animation:none;opacity:1;transform:none}
+body.motion .cover.turning .studyArt *{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+body.motion .cover .studyArt>g:not(.extras) path{animation:none;stroke-dasharray:none}
+body.motion .cover.turning aside p.marker{background-size:100% 100%!important}
+
+/* Heading, project tabs and preview share the same centered paper width. */
+body #landing .wrap{width:min(90vw,1470px,calc(var(--room,410px)*16/9));max-width:1470px}
+body #landing .landingBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin:16px 0 13px}
+body #landing .liveLanding{margin:0;flex:0 1 auto;gap:4px 16px;align-items:center}
+body #landing .liveLanding button{white-space:nowrap;font-size:clamp(14px,1vw,17px)}
+body #landing .siteControls{margin:0 0 0 auto;flex:0 0 auto;gap:12px}
+body #landing .siteControls .experienceBtn,body #landing .siteControls a{flex:0 0 auto;width:auto;white-space:nowrap;font-size:14px}
+body #landing .siteControls a{padding:5px 0}
+body #landing .wideScreen{width:100%;margin:0}
+body #landing .sitePaper{margin:0}
+@media(max-width:760px){
+ body #landing .wrap{width:min(88vw,calc(var(--room,410px)*16/9))}
+ body #landing .landingBar{margin:13px 0 10px;gap:8px}
+ body #landing .siteControls{margin-left:0}
+ body #landing .liveLanding{gap:2px 12px}
+ body #landing .liveLanding button{font-size:14px}
+ body #landing .siteControls .experienceBtn,body #landing .siteControls a{font-size:13px}
+}
+
+/* Long polished steel needle, flanged colored pushpin and the actual puncture. */
+body #news .strip{margin-top:clamp(40px,6.5svh,68px);row-gap:clamp(48px,5vw,90px)}
+body #news .strip button{transform-origin:50% 11px}
+body #news .strip button:before{content:none}
+body #news .strip button:after{
+ top:7px;left:calc(50% - 6px);width:12px;height:8px;z-index:3;opacity:1;
+ background:radial-gradient(ellipse at 49% 50%,#35281d 0 17%,#958779 28%,#5e4d3d35 40%,transparent 72%);filter:none;
+}
+body #news .strip button>span:after{content:none}
+.paperPin{position:absolute;top:-39px;left:calc(50% - 15px);width:30px;height:50px;transform:rotate(17deg);transform-origin:50% 100%;pointer-events:none;z-index:5;filter:drop-shadow(2px 3px 2px #3c2e2444)}
+.paperPin .pinNeedle{
+ position:absolute;top:23px;left:13.2px;width:3.6px;height:27px;transform:none;z-index:1;
+ background:linear-gradient(90deg,#525354 0%,#dcdedc 35%,#fff 50%,#929492 75%,#4d4b46 100%);
+ clip-path:polygon(0 0,100% 0,100% 85%,47% 100%,0 85%);border-radius:1px;
+}
+.paperPin .pinNeedle:after{content:none}
+.pinBody{position:absolute;z-index:2;top:0;left:2px;width:26px;height:28px}
+.pinBody:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 26%,#fff6 37%,transparent 56%,#0006),linear-gradient(0deg,#0004 0 14%,#ffffff25 17% 24%,transparent 25% 68%,#0005 69% 80%,transparent 81%),var(--pin);clip-path:polygon(12% 1%,88% 1%,96% 14%,88% 27%,72% 31%,72% 60%,97% 74%,100% 86%,84% 96%,17% 96%,0 86%,4% 74%,28% 60%,28% 31%,12% 27%,4% 14%);border-radius:5px}
+.pinBody:after{content:'';position:absolute;top:-1px;left:2px;width:22px;height:8px;border-radius:50%;background:radial-gradient(ellipse at 42% 25%,#ffffffab 0 9%,#ffffff32 45%,#0003 90%),var(--pin);box-shadow:0 1px 1px #241a1733}
