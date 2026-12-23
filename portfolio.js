@@ -426,7 +426,7 @@ bin.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.s
 modal.addEventListener('close',()=>lenis?.start())
 new MutationObserver(()=>{if(modal.open)lenis?.stop()}).observe(modal,{attributes:true,attributeFilter:['open']})
 modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
-book.innerHTML=stories.map((s,i)=>'<article><figure><img loading="lazy" src="art/iseul-'+[3,4,0][i]+'.webp" alt="'+['천방지축 이슬이 캐릭터','가족 이야기의 한 장면','과자를 든 이슬이'][i]+'"></figure><div>'+s+'</div></article>').join('')
+book.innerHTML=stories.map((s,i)=>'<article><figure><img loading="lazy" src="art/iseul-thumb-'+(i+1)+'.webp" alt="'+['결혼사진을 가리키는 이슬이 — 이게 누구야?','아빠와 장난치는 이슬이 — 눈 감아 봐!','엄마에게 봉투를 건네는 이슬이 — 얼마면 돼?'][i]+'"></figure><div>'+s+'</div></article>').join('')
 let page=0
 const pages=all('.book article'),turn=all('.turn button')
 function flip(p){
@@ -650,7 +650,8 @@ addEventListener('popstate',restore)
 addEventListener('scroll',requestSync,{passive:true})
 setup()
 letterpress($('#letters'))
-document.fonts.ready.then(()=>{window.ScrollTrigger?.refresh();restore()})
+document.fonts.ready.then(()=>{closingPigment();window.ScrollTrigger?.refresh();restore()})
+new ResizeObserver(closingPigment).observe($(".closing"))
 
 // A moving crease keeps the printed face intact until the narrow curled edge reaches it.
 function bendSheet(el,t){

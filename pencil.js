@@ -261,3 +261,51 @@ function freehandPencil(){
  addEventListener('scroll',()=>{if(strokes.length)schedule()},{passive:true})
  document.addEventListener('playbackchange',schedule)
 }
+
+// The ending is a readable written line with real curled shavings and pigment flecks.
+// Keep the semantic title as text; the canvas only adds the colored-pencil detail.
+function closingPigment(){
+ const canvas=$('#closingScraps')
+ if(!canvas)return
+ const box=canvas.getBoundingClientRect(),w=box.width,h=box.height
+ if(w<1||h<1)return
+ const dpr=Math.min(devicePixelRatio||1,2)
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+ const c=canvas.getContext('2d'),r=randomStream(927)
+ c.scale(dpr,dpr)
+ const mask=document.createElement('canvas');mask.width=canvas.width;mask.height=canvas.height
+ const m=mask.getContext('2d',{willReadFrequently:true});m.scale(dpr,dpr)
+ m.fillStyle='#000';m.textAlign='center';m.textBaseline='alphabetic'
+ for(const line of all('#finish .closing h2>span')){
+  const rect=line.getBoundingClientRect(),sty=getComputedStyle(line)
+  m.font=sty.fontWeight+' '+sty.fontSize+' '+sty.fontFamily
+  if('letterSpacing' in m)m.letterSpacing=sty.letterSpacing
+  const t=line.textContent,met=m.measureText(t)
+  const y=rect.top-box.top+rect.height/2+(met.actualBoundingBoxAscent-met.actualBoundingBoxDescent)/2
+  m.fillText(t,rect.left-box.left+rect.width/2,y)
+ }
+ // Sparse small curls embedded into the lettering; the continuous pigment stays dominant.
+ const data=m.getImageData(0,0,mask.width,mask.height).data
+ const step=Math.max(3.4,Math.min(5,w/165))
+ c.globalAlpha=.68
+ for(let y=2;y<h-22;y+=step)for(let x=2;x<w;x+=step){
+  const idx=(Math.floor(y*dpr)*mask.width+Math.floor(x*dpr))*4+3
+  if(data[idx]>160&&r()<.27)shaving(c,x+(r()-.5)*2,y+(r()-.5)*2,r()*Math.PI*2,.13+r()*.19,r()<.68)
+ }
+ c.globalAlpha=1
+ c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0,w,h);c.globalCompositeOperation='source-over'
+ // Loose shaving curls accumulate directly under the final written line.
+ const cx=w*.64,cy=h-8,spread=Math.min(w*.25,175)
+ c.save();c.shadowColor='#34251c44';c.shadowBlur=1.5;c.shadowOffsetY=1
+ for(let i=0;i<Math.min(102,Math.round(w*.16));i++){
+  const offset=(r()+r()-1)*spread
+  const mound=Math.max(0,1-Math.abs(offset)/spread)
+  const y=cy-(r()**1.8)*Math.min(29,h*.14)*mound
+  const scale=.18+r()*.53
+  shaving(c,cx+offset,y,r()*6.283,scale,r()<.33)
+ }
+ c.restore()
+ // A short indigo pencil rests alongside the shavings rather than obscuring the words.
+ const px=Math.min(w-83,w*.78)
+ pencil(c,px,cy-5,Math.min(102,w*.16),Math.min(15,w*.024),-.43)
+}

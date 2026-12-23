@@ -1123,3 +1123,72 @@ body #finish .back{display:inline-block;margin:clamp(30px,5svh,54px) auto 0;padd
  #contact{gap:10px 20px}
  .resume figcaption .namePair{justify-content:center}
 }
+
+/* Indigo-tinted drawing paper: the grain remains visible in the navigation. */
+header{
+ background-color:#dfe7ef;
+ background-image:var(--grain),linear-gradient(100deg,#e6edf2 0%,#e0e7ef 58%,#e6ebef 100%);
+ color:#25334f;box-shadow:0 1px 0 #5364832d;
+}
+header nav a,header #motion{color:#29354d}
+header nav a:hover,header nav a[aria-current]{color:#344d88}
+header #progress{background:#5975a7}
+
+/* Headline strokes look hand-written; dense captions use a light, readable pencil hand. */
+:root{--pencil-note:'Gowun Dodum',var(--read)}
+body :is(h3,.brief h2,.kit h2,.line,.facts dt,.route b,.delta,.intro small){
+ font-family:var(--pencil-letter)!important;font-weight:400!important;letter-spacing:.012em;
+}
+body :is(h3,.stats h3,.book h3,.brief h2,.kit h2){-webkit-text-stroke:0!important}
+body .book h3{font-size:clamp(32px,2.65vw,50px);line-height:1.12}
+body #story .book h3{font-size:clamp(32px,2.65vw,50px);line-height:1.15;margin:7px 0 14px}
+body .pageNote h3{font-size:clamp(24px,1.9vw,34px);line-height:1.14}
+body .gNote .gameMemo h3{font-size:clamp(25px,2vw,39px);line-height:1.14}
+body .stats h3{font-size:clamp(29px,2.7vw,46px);line-height:1.13}
+body #profile .entries h3{font-size:clamp(23px,1.9vw,33px);line-height:1.1}
+body :is(.book article>div,.pageNote,.gameMemo,.entries article) :is(p,b,small,span,dt,dd,button,a,time),
+body :is(.stats p,.stats a,.study .credits,.study .chooser button,.study .appTurn output,#metrics .channel span,#metrics .barBox b,.contactStatement){
+ font-family:var(--pencil-note)!important;
+ letter-spacing:.005em;
+}
+body :is(.book article>div,.pageNote,.gameMemo) :is(b,small,span),body .study .chooser button{
+ font-weight:400!important;-webkit-text-stroke:.12px currentColor
+}
+body :is(.book article>div,.pageNote,.gameMemo) :is(p,small){line-height:1.5}
+body #story .book article>div>small:first-child,body .gNote .gameMemo .label{
+ font-family:var(--pencil-letter)!important;font-size:clamp(17px,1.5vw,25px);font-weight:400!important;color:#79563c;letter-spacing:.025em;line-height:1.15
+}
+body .fixHead span{font-family:var(--pencil-letter)!important;font-size:clamp(16px,1.25vw,22px);line-height:1.1}
+body .storyNumbers b{font-family:var(--pencil-letter)!important;font-weight:400!important;font-size:clamp(27px,2.8vw,50px);-webkit-text-stroke:0}
+body #story .storyCaption,body .gameMemo .gameIntent{font-size:clamp(14px,1.1vw,18px)}
+body .diagramCard b,body .fixRow>div b{font-size:clamp(13px,1.05vw,18px)}
+body .gameMemo .fixRow>div b{font-size:clamp(12px,1vw,16px)}
+body #story .storyTargets .diagramCard small{font-size:clamp(12px,.96vw,16px)}
+
+/* Original square thumbnails: fit the entire artwork, including the bottom caption. */
+#story .book article{grid-template-columns:minmax(0,35%) minmax(0,65%)}
+#story .book figure{
+ margin:0;align-self:stretch;display:grid;place-items:center;
+ padding:clamp(8px,1vw,18px);background:#f4f0e8 var(--grain);min-width:0;
+}
+body #story .book article figure img{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;object-position:center!important;padding:clamp(8px,1vw,18px);
+}
+
+/* The ending uses lightly textured actual type, with curls and a short colored pencil. */
+#finish .closing{position:relative;margin-bottom:clamp(48px,6.8svh,78px)}
+#finish .closing h2{position:relative;z-index:0}
+#closingScraps{position:absolute;z-index:1;inset:0 0 auto;width:100%;height:calc(100% + 30px);display:block;pointer-events:none}
+@media(max-width:760px){
+ body #story .book h3{font-size:29px;line-height:1.1;margin:5px 0 10px}
+ body #story .book article>div>small:first-child,body .gNote .gameMemo .label{font-size:18px}
+ body .pageNote h3{font-size:24px}
+ body .gNote .gameMemo h3{font-size:25px}
+ body .gameMemo .gameIntent,body #story .storyCaption{font-size:13px}
+ body .fixHead span{font-size:17px}
+ body .gameMemo .fixRow>div b{font-size:12px}
+ body #story .book figure{height:clamp(145px,25svh,235px);min-height:0}
+ body #story .book article figure img{padding:5px}
+ #finish .closing{margin-bottom:52px}
+}
