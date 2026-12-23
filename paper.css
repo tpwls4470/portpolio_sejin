@@ -1192,3 +1192,37 @@ body #story .book article figure img{
  body #story .book article figure img{padding:5px}
  #finish .closing{margin-bottom:52px}
 }
+
+/* Override the former sans-serif title rules in every portfolio notebook. */
+body #story .book h3,
+body #results .stats h3,
+body #profile .entries h3,
+body #profile .toolRows h4,
+body #games .gameMemo h3,
+body :is(#case0,#case1,#case2,#case3) .pageNote h3,
+body :is(#case0,#case1,#case2,#case3) .brief h2,
+body :is(#archive,#extra,#metrics,#finish) h3,
+body #story .storyNumbers b,
+body #bio .skills dt,
+body #story .turn span{
+ font-family:var(--pencil-letter)!important;
+ font-weight:400!important;
+ letter-spacing:.012em;
+ -webkit-text-stroke:0!important;
+}
+body #story .book h3{font-size:clamp(34px,3.05vw,54px)}
+body #story .storyNumbers b{font-size:clamp(30px,3.3vw,54px);line-height:1}
+body #story .turn span{font-size:clamp(25px,2.4vw,38px)}
+body :is(.pageNote,.gameMemo) .fixHead span{
+ font-family:var(--pencil-letter)!important;font-weight:400!important;
+ font-size:clamp(18px,1.4vw,24px);-webkit-text-stroke:0!important;
+}
+body :is(#case0,#case1,#case2,#case3) .brief .line{font-family:var(--pencil-letter)!important;font-weight:400!important;font-size:clamp(26px,2.2vw,40px)}
+body #bio .skills dt{font-size:clamp(20px,1.9vw,30px);line-height:1.15}
+@media(max-width:760px){
+ body #story .book h3{font-size:30px}
+ body #story .storyNumbers b{font-size:27px}
+ body #story .turn span{font-size:27px}
+ body :is(.pageNote,.gameMemo) .fixHead span{font-size:18px}
+ body :is(#case0,#case1,#case2,#case3) .brief .line{font-size:26px}
+}
