@@ -54,20 +54,20 @@ const studies=[
 '긴 안내를 표와 탭으로 나누고 모바일에서는 메뉴와 여백을 줄였습니다. 아이보리 바탕에 청회색 아이콘을 쓰고, 신청 버튼에만 강한 노랑을 남겼습니다.',
 '기관에 직접 전화해 제안했으나 채택되지 않았습니다. 구현 과정에서 시연과 실제 업무의 경계를 분명히 했습니다. 다음 검증 과제는 처음 방문한 사람이 자기 분야의 기준을 찾는 시간입니다.',
 [['안내에서 필요한 업무 찾기','목적에 맞는 업무로 바로 진입','제도 안내 / 분야별 기준 / 신청 경로','신청 / 내역 조회 / 확인서 출력'],['작은 화면에서 긴 안내 탐색','접이식 메뉴와 분류별 답변','상단 링크 / 긴 안내문 / 질문 목록','메뉴 / FAQ 검색 / 답변 펼치기']]],
-['성수팝','모바일 웹앱 · 프로토타입','성수 골목에서 우연히 팝업을 만나는 감각','서비스 기획 · UX/UI · 웹 프로토타입','11.02–12.08 · 작업 기록','웹 공개 · 결제와 배송 연동 전','https://seongsu-pop.vercel.app/','성수팝 체험',
-'방문하기 어려운 사람에게는 행사 일정과 상품 사진만으로 팝업 분위기를 전달하기 어려웠습니다. 초기 화면도 구매 버튼이 먼저 보여 쇼핑몰처럼 느껴졌습니다.',
-'사진 큐브를 돌려 브랜드를 만나고 탭으로 상세에 들어갑니다. 향을 조합하거나 두피 케어를 체험한 뒤 성수 여권에 스탬프를 모읍니다.',
-'홈 큐브 → 브랜드 체험 → 여권에 기록 → 상품 탐색',
-'홈·저장·쇼핑·마이 네 탭을 연결했습니다. 지정 체험을 마치면 브랜드당 한 번만 스탬프를 발급하고 현재 브라우저에 저장합니다.',
-'드래그와 탭이 충돌해 회전 영역과 이동 영역을 분리하고, 회전 중 다시 누르는 동작까지 확인했습니다. 사진을 WebP로 바꿔 이미지 묶음 용량을 약 89% 줄였습니다.',
-'구매를 뒤로 옮겨 체험할 이유를 먼저 보여줬습니다. 브랜드별 사진의 색과 분위기가 바뀌는 점을 살려 발견하는 즐거움을 강조했습니다.'],
-['서브체크','모바일 웹앱 · 개인 테스트','얼마가 나가고, 얼마나 남았을까?','서비스 기획 · UX/UI · 웹앱 구현','10.29–11.13 · 작업 기록','개인용 웹 배포 · 푸시 수신 테스트','https://github.com/tpwls4470/subcheck','구현 기록',
-'결제일과 남은 크레딧을 보려면 서비스마다 다시 로그인해야 했습니다. 조회에 실패해도 예전 잔액이 보이면 지금 쓸 수 있는 양으로 오해하기 쉽습니다.',
-'내 사용량에서는 잔여량과 초기화 시점을, 내 구독에서는 비용과 결제일을 봅니다. 마이페이지에서 연결을 관리하고 결제 3일 전과 당일 알림을 따로 고릅니다.',
-'서비스 선택 → 동의 후 조회 → 최신성 검증 → 앱 반영',
-'PC 확장이 동의한 서비스의 값을 읽고 서버가 계정과 시점을 확인합니다. 최신 기록만 반영하고 결제일과 알림 설정은 갱신 전 상태를 보존합니다.',
-'서비스마다 한도 표기가 달라 모르는 값은 비웠습니다. 중복 조회를 막고 재시도 경로를 뒀습니다. 딥 그린은 선택 상태에, 민트는 잔여량에 써서 두 정보를 구분했습니다.',
-'자동 수집에 실패했을 때도 판단할 수 있도록 마지막 확인 상태를 보여줍니다. 확장 0.8.0 작업 당시 테스트 86개를 통과했고, 장기 연결 안정성은 추가 검증이 필요합니다.'],
+['성수팝','모바일 웹앱 · 프로토타입','성수 팝업, 기다림 없이 손안에서 만나다','서비스 기획 · UX/UI · 웹 프로토타입','11.02–12.08 · 작업 기록','웹 프로토타입 공개 · 실제 판매·쿠폰 연동 전','https://seongsu-pop.vercel.app/','성수팝 체험',
+'성수를 찾는 외국인과 국내 방문객은 뷰티·패션 팝업에 관심이 많지만 예약과 긴 웨이팅 때문에 관람, 체험, 구매 기회를 놓치기도 합니다. 팝업 한정 상품과 브랜드 이야기를 온라인에서도 접할 수 있도록 기획했습니다.',
+'브랜드 사진 큐브를 돌려 제품을 발견하고, 브랜드별 이벤트 안내와 미니 체험으로 이어집니다. 큐브 주변을 날아다니는 성수팝 캐릭터를 클릭해 할인쿠폰을 받는 리워드는 체류와 재방문을 위한 기획 요소입니다.',
+'인트로 → 로그인 화면 → 홈 큐브 → 브랜드 이벤트·체험 → 상품 상세 → 장바구니·구매',
+'한·영 언어 전환과 체험 스탬프, 상품 탐색 및 장바구니 흐름을 구현했습니다. 실제 로그인·결제·배송과 실사용 할인쿠폰 연동은 아직 남아 있습니다.',
+'팝업 운영 기간은 1주부터 수개월까지 다양하므로 2주 단위 큐레이션을 운영 기준으로 제안했습니다. 현장과 동일한 경험을 재현하기보다는 브랜드 고유의 이벤트를 간결한 디지털 체험으로 전달합니다.',
+'성수 골목 사진에 딥 그린과 라임 포인트, 글래스 레이어를 얹어 현장감과 가독성을 함께 살렸습니다. 큐브 회전과 탭을 분리해 탐색을 편하게 만들었습니다.'],
+['서브체크','모바일 웹앱 · 개인 테스트','구독료와 AI 잔여량을 한눈에','서비스 기획 · UX/UI · 웹앱 구현','10.29–11.13 · 작업 기록','일부 서비스 수집·동기화 테스트 확인 · 확장 중','https://github.com/tpwls4470/subcheck','구현 기록',
+'AI와 OTT 등 월·연간 구독이 늘면서 해지 시점을 놓쳐 원치 않는 갱신이 발생합니다. AI마다 다른 크레딧과 시간·주간 한도를 별도로 확인해야 하는 불편도 있었습니다.',
+'홈에서 구독 서비스, 플랜, 금액, 결제·해지 시점과 잔여량을 확인합니다. 서비스 등록과 새로고침을 제공하고 상세에서는 사용량, 확인 시점과 한도 초기화 정보를 보여주고 월별 사용 패턴을 확인하는 흐름으로 설계했습니다.',
+'홈 대시보드 → 서비스 등록 → 연결·새로고침 → 상세 사용량·구독 관리',
+'공식 API와 사용자가 동의한 Chrome 확장을 통해 일부 서비스를 수집합니다. ChatGPT Codex·Work 공유 한도와 Kling 크레딧 조회 및 계정 동기화 테스트를 확인했습니다. 모든 AI 서비스에 대한 통합 연동은 진행 중입니다.',
+'서비스마다 수집 방식과 한도가 달라 값과 확인 시점을 함께 표시하고 미확인 값은 비워 둡니다. 확장 설치 부담을 낮추고 다른 서비스 연결 및 장기 안정성을 검증하는 것이 남은 과제입니다.',
+'기본 스카이 블루·화이트 카드와 딥 블루 핵심 지표를 사용했습니다. 게이지, 비용 카드와 여백으로 복잡한 숫자를 분리하고, 라벤더·피치 테마 선택으로 개인화할 수 있도록 설계했습니다.'],
 ['심해 해루질','3D 게임 · PC 웹','바닷속을 탐험하며 집게·채집망·작살로 해양 생물을 잡고, 판매한 돈으로 장비를 강화하는 1인칭 채집 게임입니다.','게임 기획 · 조작 UX · 웹 UI 개선','12.15–17 · 주요 개선','PC 웹 공개','https://oceangame-seven.vercel.app/','게임 시작',
 '도구별 포획 동작이 비슷했고 물고기가 시야 안에 갑자기 나타났습니다. 밝은 패널에 겹친 글씨도 읽기 어려웠습니다.',
 '수심·산소·체력을 살피며 집게로 가재를 들어 올리고, 채집망으로 작은 물고기를 뜨고, 작살에 맞은 물고기는 손으로 회수합니다.',
@@ -116,8 +116,8 @@ studies[5][7]='게임 시작'
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 let calm=motionPref.matches,lenis,engine
 const brief=[
- ['성수동 팝업을 손끝으로 돌려보는 모바일 웹앱','체험보다 먼저 보이는 구매 버튼','브랜드 체험을 마친 뒤 상품 노출','이미지 용량 약 89% 절감','모바일 웹앱','WebP'],
- ['구독료와 남은 사용량을 한눈에 보는 웹앱','오래된 잔액을 현재 값으로 오인','확인 시점과 잔량을 함께 표시','확장 0.8.0 테스트 86개 통과','웹앱','사용량 관리'],
+ ['성수 팝업, 기다림 없이 손안에서','예약·웨이팅과 방문 제약','브랜드 큐브 · 간접 체험 · 상품 탐색','웹 프로토타입 공개','모바일 웹앱','WebP'],
+ ['구독료와 AI 잔여량을 한눈에','해지 시점 · AI 한도 확인의 번거로움','구독과 사용량 통합 대시보드','일부 수집 연동 테스트 확인','웹앱','사용량 관리'],
  ['용도와 예산으로 찾는 와인 쇼핑몰','국가를 고르면 초기화되던 와인 종류','용도와 예산으로 좁힌 뒤 필터 유지','고객 웹 납품 완료','웹 리디자인','납품 완료'],
  ['신청·조회·출력을 한 화면에서','신청과 출력 경로가 긴 안내에 묻힘','첫 화면에서 업무별로 바로 진입','반응형 팀 시안 구현 · 기관 제안 미채택','공공 서비스','팀 프로젝트']
 ]
@@ -128,12 +128,58 @@ const device=(url,name,w=390,h=820)=>'<div class="device" style="aspect-ratio:'+
 const mini=['preview/seongsu.html?v=13#welcome','preview/subcheck.html']
 const notes=d=>`<details><summary>설계 과정과 회고</summary><div>${['문제 발견','화면과 경험','사용 흐름','핵심 로직','해결 과정','회고'].map((key,i)=>'<h4>'+key+'</h4><p>'+d[i+8]+'</p>').join('')}</div></details>`
 const plans=[
- ['방문 전 팝업 체험','팝업을 찾는 모바일 사용자','기획 · UI/UX · 웹 구현','큐브 탐색 · 체험 여권','11.02 – 12.08','HTML · CSS · JS · WebP','큐브 탐색|브랜드 체험|스탬프|상품'],
- ['구독료와 잔량 비교','AI 도구 다중 구독자','기획 · UI/UX · 웹앱','조회 연동 · 최신성 검증','10.29 – 11.13','JavaScript · Web Push','서비스 선택|사용량 조회|시점 확인'],
+ ['팝업 간접 체험과 상품 탐색','해외 관광객 · 국내 팝업 방문객','기획 · UI/UX · 웹 구현','3D 큐브 · 체험 · 다국어 설계','11.02 – 12.08','HTML · CSS · JS · WebP','인트로|로그인|큐브 홈|브랜드 체험|상품 상세|장바구니·구매'],
+ ['구독료 · 잔여량 통합 확인','AI·OTT 등 다중 구독자','기획 · UI/UX · 웹앱','조회 연동 · 최신성 검증','10.29 – 11.13','JavaScript · Chrome Extension · Web Push','홈 대시보드|서비스 등록|연결·새로고침|상세 사용량|구독 관리'],
  ['용도별 와인 추천','선물 구매자 · 행사 담당자','기획 · UI/UX · 프런트엔드','복합 필터 · 관리자 설계','12.01 – 03 / 12.16 – 17','HTML · CSS · JavaScript','용도|가격대|상품 비교|장바구니'],
  ['신청과 발급 경로 분리','첫 신청자 · 등록 예술인','팀 · UX/UI 재설계','정보 구조 · 반응형 구현','11.25 – 27','HTML · CSS · JS · GitHub','업무 선택|신청·조회|출력']
 ]
+// Illustrated research notes. The live phone preview remains beside the diagrams.
+const inkIcons={
+ people:'M8 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8M2 25v-2q0-6 6-6t6 6v2M23 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8M17 25v-2q0-6 6-6t6 6v2',
+ globe:'M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26M3 16h26M16 3q-13 13 0 26q13-13 0-26',
+ clock:'M16 3a13 13 0 1 0 .1 0M16 8v9l6 3',
+ cube:'M16 2L29 9v15l-13 7L3 24V9zM3 9l13 8 13-8M16 17v14M9 5l13 8M9 13v14M22 13v15',
+ shop:'M4 13h24l2-7H2zM5 13v15h22V13M12 28V18h8v10M10 6l-1 7m13-7 1 7',
+ gift:'M3 13h26v7H3zM6 20v10h20V20M16 13v17M16 13Q5 12 7 5q2-5 9 8M16 13q11-1 9-8q-2-5-9 8',
+ refresh:'M27 12A12 12 0 0 0 5 8l-2 5M3 6v7h7M5 20A12 12 0 0 0 27 24l2-5M29 26v-7h-7',
+ spark:'M16 1l3 11 11 4-11 4-3 11-3-11L2 16l11-4zM25 3v6M22 6h6',
+ ticket:'M3 9h26v5q-7 2 0 5v5H3v-5q7-2 0-5zM19 9v15M14 14l-5 5M9 14h.3m4.7 5h.3',
+ phone:'M10 2h12q4 0 4 4v20q0 4-4 4H10q-4 0-4-4V6q0-4 4-4M12 6h8M14 26h4',
+ login:'M18 3h11v26H18M2 16h17M13 9l7 7-7 7',
+ cart:'M2 4h4l4 17h16l4-13H7M12 25a2.5 2.5 0 1 0 .1 0M25 25a2.5 2.5 0 1 0 .1 0',
+ card:'M3 6h26v21H3zM3 12h26M8 21h8M23 18h2',
+ gauge:'M3 25a13 13 0 1 1 26 0M4 25h24M16 21l7-10M16 21a2 2 0 1 0 .1 0M8 13l3 3M16 6v4',
+ plus:'M16 3a13 13 0 1 0 .1 0M16 9v14M9 16h14',
+ plug:'M11 3v8M21 3v8M8 11h16v6q0 7-8 7t-8-7zM16 24v6',
+ chart:'M3 3v26h26M8 24v-7h5v7M17 24V11h5v13M26 24V5',
+ heart:'M16 28L4 16Q-3 6 8 4q5-1 8 6 3-7 8-6 11 2 4 12z',
+ film:'M2 6h28v22H2zM8 2v7M24 2v7M13 13l8 5-8 5z',
+ face:'M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26M10 12v1M22 12v1M10 20q6 7 12 0M6 18h2M24 18h2',
+ calendar:'M3 6h26v23H3zM3 12h26M9 2v8M23 2v8M8 18h4m5 0h5M8 24h4m5 0h5',
+ arrow:'M3 16q13-2 26 0M21 8l8 8-8 8'
+}
+function inkIcon(key){return '<svg class="inkIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="'+inkIcons[key]+'"/><path class="inkEcho" transform="translate(.6 -.4)" d="'+inkIcons[key]+'"/></svg>'}
+const appNotes=[
+ {target:[['globe','해외 관광객','한국 뷰티·패션에 관심'],['people','국내 팝업 방문객','시간·거리 제약']],pain:[['clock','예약·긴 웨이팅'],['shop','한정 상품·체험 기회 놓침']],intent:'현장에 못 가도 팝업을 발견·체험하고 상품 구매 흐름까지 이어지도록.',
+  fixes:[['calendar','행사 정보 조사·갱신 부담','refresh','2주 단위 큐레이션','운영 계획'],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트·미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기·쿠폰 리워드','리워드 기획']],
+  steps:[['phone','인트로'],['login','로그인 화면'],['cube','브랜드 큐브'],['shop','이벤트·체험'],['gift','상품 상세'],['cart','장바구니·구매']],
+  concept:['성수 골목 배경','딥 그린·라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],state:'한·영 전환 · 큐브·체험·장바구니 구현 / 실제 로그인·결제·쿠폰 연동 전'},
+ {target:[['card','월·연간 구독자','OTT·쇼핑·AI 서비스'],['gauge','AI 다중 구독자','크레딧·시간·주간 한도']],pain:[['clock','해지 시점 놓침'],['gauge','잔여량을 서비스별 확인']],intent:'이번 달 구독료와 남은 AI 사용량을 앱 하나에서 확인하도록.',
+  fixes:[['card','원치 않는 구독 갱신','calendar','결제일·구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량·확인 시점 통합','일부 서비스 조회 확인'],['plug','API·Chrome 확장 연결 부담','refresh','동의 기반 연결·새로고침','다른 서비스 연동 진행 중']],
+  steps:[['phone','홈 대시보드'],['plus','서비스 등록'],['plug','연결·새로고침'],['gauge','사용량 상세'],['chart','구독료·결제일'],['calendar','구독 관리']],
+  concept:['스카이 블루·화이트','딥 블루','잔량 게이지·비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],state:'ChatGPT Codex·Work 공유 한도, Kling 크레딧 등 일부 조회·동기화 테스트 / 전체 연동 진행 중'}
+]
+function diagramCard(item){return '<div class="diagramCard">'+inkIcon(item[0])+'<b>'+item[1]+'</b>'+(item[2]?'<small>'+item[2]+'</small>':'')+'</div>'}
+function diagramFlow(steps,cls=''){return '<div class="diagramFlow '+cls+'">'+steps.map((s,k)=>'<div class="flowStep"><small>'+String(k+1).padStart(2,'0')+'</small>'+inkIcon(s[0])+'<b>'+s[1]+'</b></div>').join('')+'</div>'}
+function appOutline(d,i){
+ const n=appNotes[i],p=plans[i]
+ const goal='<section class="pageNote"><h3>누구를 위한 서비스인가?</h3><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div><dl class="appMeta"><dt>역할</dt><dd>'+p[2]+'</dd><dt>기여</dt><dd>'+p[3]+'</dd><dt>기간</dt><dd>'+p[4]+'</dd><dt>도구</dt><dd>'+p[5]+'</dd></dl></section>'
+ const fixes='<section class="pageNote"><div class="fixHead"><span>문제 발견</span><span></span><span>설계·개선</span></div><div class="fixList">'+n.fixes.map(([a,b,c,e,f])=>'<div class="fixRow"><div>'+inkIcon(a)+'<b>'+b+'</b></div>'+inkIcon('arrow')+'<div>'+inkIcon(c)+'<b>'+e+'</b><small>'+f+'</small></div></div>').join('')+'</div><p class="stateNote">'+(i===0?'한·영 언어 전환으로 외국인 접근성을 높였습니다.':'확인되지 않은 사용량은 추정하지 않고 표시를 보류합니다.')+'</p></section>'
+ const style='<section class="pageNote"><h3>사용 흐름</h3>'+diagramFlow(n.steps)+'<div class="lookNote"><div class="swatches">'+n.colors.map(c=>'<i style="--swatch:'+c+'"></i>').join('')+'</div><div><h3>비주얼 콘셉트</h3><p>'+n.concept.join(' · ')+'</p></div></div><p class="stateNote">'+n.state+'</p></section>'
+ return '<div class="spread appSpread"><div class="chooser" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획·대상','문제와 해결','구조·콘셉트'].map((t,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" aria-pressed="'+(k===0)+'">'+String(k+1).padStart(2,'0')+' '+t+'</button>').join('')+'</div><div class="sheets appSheets">'+[goal,fixes,style].map((x,k)=>'<div'+(k?' inert':'')+' style="z-index:'+(3-k)+'">'+x+'</div>').join('')+'</div><div class="appTurn" aria-label="설계 노트 페이지 이동"><button type="button" class="appPrev" aria-label="이전 설계 노트" disabled>←</button><output>01 / 03</output><button type="button" class="appNext" aria-label="다음 설계 노트">→</button></div></div>'
+}
 function outline(d,i){
+ if(i<2)return appOutline(d,i)
  const row=(labels,values)=>'<dl class="facts">'+labels.map((key,n)=>'<dt>'+key+'</dt><dd><span class="mark '+(key==='문제점'?'m6':key==='기획의도'||key==='결과'?'m0':'')+'">'+values[n]+'</span></dd>').join('')+'</dl>'
  return '<div class="spread"><div class="chooser"><button aria-pressed="true">01　기획과 역할</button><button aria-pressed="false">02　문제와 개선</button></div><div class="sheets"><div>'+row(['기획의도','타겟층','역할','기여도','기간','사용툴'],plans[i])+'</div><div inert>'+row(['문제점','개선사항','결과'],brief[i].slice(1))+'<div class="route">'+plans[i][6].split('|').map(s=>'<b>'+s+'</b>').join('<i>→</i>')+'</div></div></div></div>'
 }
@@ -211,9 +257,9 @@ const groups=[
 ]
 
 const stories=[
-'<small>01　콘텐츠 기획 · AI 영상 제작</small><h3>가족이 함께 웃는 짧은 이야기</h3><p>50대 이상 여성 시청자가 공감할 가족 이야기를 기획했습니다. AI로 장면을 만들고 표정과 대사의 타이밍을 편집해 세 채널에 올렸습니다.</p>',
-'<small>02　시청자 분석 · 계정 운영</small><h3>어떤 장면을 기다릴까?</h3><p>영상마다 조회수와 구독자 변화를 비교했습니다. 반전이 있는 이야기에 반응이 좋아 첫 3초에 상황을 보여주고 마지막에 반전을 넣었습니다. 치킨 편은 22만 조회를 기록했습니다.</p><a href="https://www.youtube.com/shorts/8mgIGZVVTJM" target="_blank" rel="noopener">치킨 편 보기</a>',
-"<small>03　채널 성장</small><h3>매일 한 편씩, 누적 약 465.2만 회</h3><p>시청자 반응을 다음 편에 반영하며 매일 영상을 올렸습니다. 유튜브 구독자는 약 4,180명으로 늘었고, 세 채널의 추정 누적 조회수는 465.2만 회에 이르렀습니다.</p><button onclick=\"openArt('reel','과자 편')\">과자 편 재생 ▷</button>"]
+'<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
+'<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
+'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>4,000+</b><small>유튜브 구독자</small></div><div><b>50만+</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'과자 편\')">과자 편 재생 ▷</button>']
 const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.max(0,Math.min(1,x))
 paperGrain()
 const pen=pencilCursor()
@@ -347,7 +393,7 @@ bin.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.s
 modal.addEventListener('close',()=>lenis?.start())
 new MutationObserver(()=>{if(modal.open)lenis?.stop()}).observe(modal,{attributes:true,attributeFilter:['open']})
 modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
-book.innerHTML=stories.map((s,i)=>'<article>'+(i===1?'<figure class="cue"><span>“아빠, 눈 감아봐.”</span></figure>':'<figure><img loading="lazy" src="art/iseul-'+(i?0:4)+'.webp" alt="'+(i?'과자를 든 이슬이':'거울 앞 이슬이')+'"></figure>')+'<div><time datetime="2026-12-21">2026. 12. 21　/　운영 회고</time>'+s+'</div></article>').join('')
+book.innerHTML=stories.map((s,i)=>'<article><figure><img loading="lazy" src="art/iseul-'+[3,4,0][i]+'.webp" alt="'+['천방지축 이슬이 캐릭터','가족 이야기의 한 장면','과자를 든 이슬이'][i]+'"></figure><div>'+s+'</div></article>').join('')
 let page=0
 const pages=all('.book article'),turn=all('.turn button')
 function flip(p){
@@ -410,14 +456,31 @@ const refreshArt=()=>{hydrate();rail.refresh()}
  section.querySelectorAll('button').forEach((btn,j)=>btn.onclick=rows[j][2])
 })
 all('.spread').forEach(panel=>{
- const tabs=[...panel.querySelectorAll('button')],pair=[...panel.querySelector('.sheets').children]
+ const tabs=[...panel.querySelectorAll('.chooser button')],pair=[...panel.querySelector('.sheets').children]
+ let current=0
  function toggle(n){
-  tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);pair[i].inert=n!==i})
-  if(calm) bendSheet(pair[0],n);if(!calm&&panel.classList.contains('second')!==!!n) turnPaper(pair[0],!n)
-  panel.classList.toggle('second',!!n)
+  n=Math.max(0,Math.min(pair.length-1,n));const old=current;current=n
+  tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',n===i);if(b.hasAttribute('aria-selected'))b.setAttribute('aria-selected',n===i);pair[i].inert=n!==i})
+  const face=pair[Math.min(old,n)]
+  pair.forEach((el,i)=>{
+   el.style.zIndex=pair.length-i
+   if(calm||el!==face){cancelAnimationFrame(el.bend);el.bend=0;bendSheet(el,i<n?1:0)}
+  })
+  if(!calm&&old!==n)turnPaper(face,old>n)
+  else if(!face.bend)bendSheet(face,Math.min(old,n)<n?1:0)
+  panel.classList.toggle('second',n>0)
+  if(panel.classList.contains('appSpread')){
+   panel.querySelector('.appTurn output').textContent=String(n+1).padStart(2,'0')+' / 03'
+   panel.querySelector('.appPrev').disabled=n===0;panel.querySelector('.appNext').disabled=n===pair.length-1
+  }
  }
  tabs.forEach((b,i)=>b.onclick=()=>toggle(i))
- swipe(panel,d=>toggle(d>0?1:0))
+ if(panel.classList.contains('appSpread')){
+  panel.querySelector('.appPrev').onclick=()=>toggle(current-1)
+  panel.querySelector('.appNext').onclick=()=>toggle(current+1)
+ }
+ swipe(panel,d=>toggle(current+d))
+ document.addEventListener('playbackchange',()=>{if(calm)toggle(current)})
 })
 all('#metrics a,.net a').forEach((a,i)=>{
  a.title=social[i%3][0];a.setAttribute('aria-label',a.title)
@@ -537,7 +600,7 @@ function changeMode(next){
   all('video').forEach(v=>{v.autoplay=false;v.pause()})
   rail.go(absolute,true)
   flip(page)
-  all('.sheets>div:first-child').forEach(face=>{cancelAnimationFrame(face.bend);face.bend=0;bendSheet(face,face.closest('.second')?1:0)})
+  all('.sheets>div').forEach(face=>{cancelAnimationFrame(face.bend);face.bend=0})
  }
  setup();document.dispatchEvent(new Event('playbackchange'));lenis?.resize()
  if(chapter>0)move(anchor.offsetTop+Math.min(offset,Math.max(0,anchor.offsetHeight-innerHeight)),true)
