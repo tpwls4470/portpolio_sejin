@@ -19,7 +19,7 @@ async function resources(){
 }
 async function openArt(k,t,page=0){
  const id=++request
- $('#title').textContent=t;$('#media').textContent='작품을 불러오고 있습니다…';$('#pager').replaceChildren()
+ modal.classList.toggle('detailView',/^d[0-6]$/.test(k));$('#title').textContent=t;$('#media').textContent='작품을 불러오고 있습니다…';$('#pager').replaceChildren()
  if(!modal.open)modal.showModal();modal.scrollTop=0
  try{
  if(/^d[0-6]$/.test(k)||['b2','b6'].includes(k)){
@@ -28,14 +28,14 @@ async function openArt(k,t,page=0){
  const files=await(full??=resources());if(id!==request)return
  const el=document.createElement(k==='reel'?'video':k==='five'?'iframe':'img')
  el.title=t;el.alt=t
- if(k==='reel'){el.controls=true;el.autoplay=true;el.playsInline=true}
+ if(k==='reel'){el.controls=true;el.autoplay=!calm;el.playsInline=true}
  if(['god','soda','bib'].includes(k))el.className='long'
  el.src=files[k==='five'?'demo':k];$('#media').replaceChildren(el)
 
  }catch{full=null;$('#media').innerHTML='<button onclick="modal.close()">연결을 확인한 후 다시 열어주세요</button>'}
 }
 
-modal.onclose=()=>{request++;$('#media').replaceChildren()}
+modal.onclose=()=>{modal.classList.remove("detailView");request++;$('#media').replaceChildren()}
 document.addEventListener('keydown',e=>{if(modal.open&&$('#pager').children.length>1&&['ArrowLeft','ArrowRight'].includes(e.key))$('#pager').children[+(e.key==='ArrowRight')].click()})
 const studies=[
 ['서울와인','웹 리디자인 · 납품 완료','선물할 와인을 고를 때, 품종부터 알아야 할까?','UX/UI 기획 · 프런트엔드 · 관리자 설계','고객 웹 12.01–03 / 관리자 12.16–17','고객 웹 납품 완료 · 관리자 체험판','https://tpwls4470.github.io/wine/','사이트 보기',
@@ -178,7 +178,15 @@ all('.web').forEach((box,i)=>{
  b.forEach((el,k)=>el.onclick=()=>{if(k<2)after=k===1;else mobile=k===3;select()});select()
 })
 const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205,831회','구독자 약 4,180명'],['Instagram','https://www.instagram.com/eeseul_ll/','약 115만 회','팔로워 1,027명'],['TikTok','https://www.tiktok.com/@eeseul2','약 29.6만 회','팔로워 615명 · 좋아요 5,782개']]
-$('#metrics').innerHTML=social.map(([name,url,n,f])=>'<div>'+link(url,name)+'<strong>'+n+'</strong><span>'+f+'</span></div>').join('')+'<p>2026.12.21 공개 프로필 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
+$('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,url,n,f],i)=>{
+ const ratio=[3205831,1150000,296000][i]/3205831
+ const scribble=Array.from({length:160},(_,x)=>'M'+x*4+' '+(19+Math.sin(x*2)*1.5)+'l6 -'+(15+Math.cos(x)*2)).join('')
+ return '<div class="channel">'+link(url,name)+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
+}).join('')+'<p>2026.12.21 공개 프로필 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
+const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
+ if(isIntersecting){target.classList.add('filled');barWatch.unobserve(target)}
+}),{threshold:.4})
+all('.channel').forEach(row=>barWatch.observe(row))
 const tabs=['배너','랜딩페이지','상세페이지','카드뉴스','게임']
 const bin=$('#items')
 const pic=src=>'<img loading="lazy" src="'+src+'" alt="">'
@@ -212,6 +220,7 @@ const pen=pencilCursor()
 const move=(id,instant=false)=>{
  const target=typeof id==='number'?null:$(id)
  let dest=target?target.getBoundingClientRect().top+scrollY-header.offsetHeight:id
+ if(id==='#contact')dest=$('#finish').getBoundingClientRect().top+scrollY+Math.max(-header.offsetHeight,$('#finish').offsetHeight-innerHeight-60)
  if(target?.matches('.study')&&!calm){
   const cover=target.previousElementSibling
   dest=cover.getBoundingClientRect().bottom+scrollY-cover.firstChild.offsetHeight-header.offsetHeight+1
@@ -255,7 +264,7 @@ const replays=all('.visual').map((el,i)=>{
 const stats=all('.stats b')
 stats.forEach(b=>{
  b.dataset.total=b.textContent
- b.parentElement.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M252 19C179 -6 53 2 16 56S60 131 133 132Q292 137 292 71C292 17 189 -4 95 17M24 101Q60 144 210 126"/></svg>')
+ b.parentElement.classList.add('marker');b.parentElement.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M252 19C179 -6 53 2 16 56S60 131 133 132Q292 137 292 71C292 17 189 -4 95 17M24 101Q60 144 210 126"/></svg>')
 })
 const headers=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return
@@ -309,7 +318,34 @@ function swipe(el,cb){
 all('.prev,.next').forEach(b=>b.onclick=()=>setSlide(absolute+(b.matches('.prev')?-1:1)))
 $('.leaf.center').onclick=$('#caption').onclick=()=>gallery[category][num][2]()
 bin.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();setSlide(absolute+(e.key==='ArrowLeft'?-1:1))}}
-swipe(bin,d=>setSlide(absolute+d))
+let drag=null,blockClick=false,dragFrame=0,bannerRest=0
+bin.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return
+ drag={x:e.clientX,y:e.clientY,id:e.pointerId,offset:0}
+ blockClick=false
+})
+bin.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ const dx=drag.x-e.clientX,dy=drag.y-e.clientY
+ if(!blockClick){
+  if(Math.max(Math.abs(dx),Math.abs(dy))<7)return
+  if(Math.abs(dy)>Math.abs(dx)){drag=null;return}
+  bin.setPointerCapture(e.pointerId);blockClick=true
+ }
+ drag.offset=Math.max(-1,Math.min(1,dx/(bin.clientWidth*.48)))
+ if(!calm&&!dragFrame)dragFrame=requestAnimationFrame(()=>{
+  dragFrame=0;if(drag)rail.drag(absolute+drag.offset)
+ })
+})
+function releaseBanner(e){
+ if(!drag||drag.id!==e.pointerId)return
+ const delta=drag.offset
+ drag=null;bannerRest=performance.now()+5000
+ if(blockClick)setSlide(absolute+(e.type==='pointerup'&&Math.abs(delta)>.18?Math.sign(delta):0))
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])bin.addEventListener(event,releaseBanner)
+bin.addEventListener('pointerleave',()=>{if(!blockClick)drag=null})
+bin.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}},true)
 modal.addEventListener('close',()=>lenis?.start())
 new MutationObserver(()=>{if(modal.open)lenis?.stop()}).observe(modal,{attributes:true,attributeFilter:['open']})
 modal.onclick=e=>{if(e.target===modal&&!modal.matches(':hover'))modal.close()}
@@ -461,8 +497,8 @@ function sync(){
  const y=scrollY,h=innerHeight,ratio=clamp(y/Math.max(1,document.documentElement.scrollHeight-h))
  progress.style.transform='scaleX('+ratio+')'
  const part=chapters.reduce((a,el,i)=>el.getBoundingClientRect().top<=h*.45?i:a,0)
-  transitions();gameScroll();pen(ratio,part!==chapter&&y>0);chapter=part
- const current=ratio>.985?'contact':(chapters[chapter].id==='top'?'':chapters[chapter].id==='results'?'results':chapters[chapter].id==='profile'?'profile':'cases')
+  transitions();gameScroll();closeBook();pen(ratio,part!==chapter&&y>0);chapter=part
+ const current=(ratio>.985||chapters[chapter].id==='finish')?'contact':(chapters[chapter].id==='top'?'':chapters[chapter].id==='results'?'results':chapters[chapter].id==='profile'?'profile':'cases')
  nav.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+current))
 }
 function requestSync(){if(!anim)anim=requestAnimationFrame(sync)}
@@ -473,7 +509,7 @@ function setup(){
  $('#motion').setAttribute('aria-pressed',calm)
  if(calm){
   replays.forEach(run=>run(false))
-  stats.forEach(b=>{b.anim?.kill();b.textContent=b.dataset.total;b.style.minWidth=''})
+  stats.forEach(b=>{cancelAnimationFrame(b.tick);b.textContent=b.dataset.total;b.parentElement.classList.add('circled','marked')})
  }else{
   if(window.Lenis&&window.gsap){lenis=new Lenis({lerp:.115,autoRaf:false});if(window.ScrollTrigger)lenis.on('scroll',ScrollTrigger.update)}
   document.body.classList.toggle('gs',!!window.ScrollTrigger);if(window.ScrollTrigger&&innerHeight>=520){
@@ -488,7 +524,14 @@ function setup(){
 }
 function changeMode(next){
  const anchor=chapters[chapter],offset=Math.max(0,scrollY-anchor.offsetTop)
- calm=next;setup();lenis?.resize()
+ calm=next
+ if(calm){
+  all('video').forEach(v=>{v.autoplay=false;v.pause()})
+  rail.go(absolute,true)
+  flip(page)
+  all('.sheets>div:first-child').forEach(face=>{cancelAnimationFrame(face.bend);face.bend=0;bendSheet(face,face.closest('.second')?1:0)})
+ }
+ setup();document.dispatchEvent(new Event('playbackchange'));lenis?.resize()
  if(chapter>0)move(anchor.offsetTop+Math.min(offset,Math.max(0,anchor.offsetHeight-innerHeight)),true)
 }
 $('#motion').onclick=()=>changeMode(!calm)
@@ -556,16 +599,18 @@ function turnPaper(face,back){
 const countView=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return
  const b=e.target,n=+b.dataset.total
+ countView.unobserve(b)
  cancelAnimationFrame(b.tick)
  const start=performance.now()
  function frame(now){
- const p=calm?1:Math.max(0,Math.min(1,(now-start)/1850))
+ const p=calm?1:Math.max(0,Math.min(1,(now-start)/1250))
  b.textContent=(n*(1-(1-p)**2)).toFixed(n%1?1:0)
  if(p<1)b.tick=requestAnimationFrame(frame)
+ else b.parentElement.classList.add('circled','marked')
  }
  frame(start)
 }),{threshold:.75})
-stats.forEach(b=>{b.style.minWidth=b.getBoundingClientRect().width+'px';countView.observe(b)})
+stats.forEach(b=>{b.style.setProperty('min-width',b.getBoundingClientRect().width+'px','important');countView.observe(b)})
 const paint=[
 ['#267961','M60 113L201 39 346 106 210 188Z M60 113L210 188 208 369 67 283Z','M210 188L346 106 341 287 208 369Z'],
 ['#167978','M201 100A79 79 0 1 0 281 179L201 180Z','M216 84Q282 85 296 164L216 165Z'],
@@ -577,17 +622,22 @@ all('.studyArt').forEach((svg,i)=>{
  svg.insertAdjacentHTML('afterbegin','<defs><pattern id="shade'+i+'" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><rect width="6" height="6" fill="'+tone+'" opacity=".32"/><line x1="2" y1="0" x2="2.7" y2="6" stroke="'+tone+'" stroke-width="3"/></pattern></defs><g stroke="none"><path style="fill:url(#shade'+i+');opacity:.72" d="'+a+'"/><path style="fill:#fa996f;opacity:.68" d="'+b+'"/></g>')
 })
 const toggle=document.createElement('button')
-toggle.textContent='자동 넘김 멈춤'
+function refreshToggle(){
+ toggle.disabled=calm
+ toggle.textContent=calm?'자동 넘김 꺼짐':stopped?'자동 넘김 시작':'자동 넘김 멈춤'
+}
 $('#caption').after(toggle);toggle.className='autoBtn'
 let stopped=false
-toggle.onclick=()=>{stopped=!stopped;toggle.textContent=stopped?'자동 넘김 시작':'자동 넘김 멈춤'}
+toggle.onclick=()=>{stopped=!stopped;refreshToggle()}
+document.addEventListener('playbackchange',refreshToggle)
+refreshToggle()
 setInterval(()=>{
- if(calm||stopped||modal.open||document.hidden||$('.leaf.center').matches(':hover')||archive.matches(':focus-visible'))return
+ if(calm||drag||performance.now()<bannerRest||stopped||modal.open||document.hidden||$('.leaf.center').matches(':hover')||archive.matches(':focus-visible'))return
  const r=pin.getBoundingClientRect()
  if(r.top<innerHeight*.45&&r.bottom>innerHeight*.55)setSlide(absolute+1)
 },5000)
 const glow=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('marked',e.isIntersecting)),{threshold:.5})
-all('.stats strong,.cover aside p,#metrics strong,.book h3,.opening em,.facts dd:last-child,.brief h2').forEach(el=>{el.classList.add('marker');glow.observe(el)})
+all('.cover aside p,.book h3,.opening em,.facts dd:last-child,.brief h2').forEach(el=>{el.classList.add('marker');glow.observe(el)})
 })()
 
 ;(()=>{
@@ -657,41 +707,68 @@ all('.gameScene').forEach((el,i)=>{
  el.before(sheet)
  sheet.innerHTML='<div class="gPin"><div class="gTrack"><section class="gNote"><div><p class="label">'+groups[0][i][0]+'　/　작업 노트</p><h3>'+revisions[i][0]+'</h3><p>'+revisions[i][1]+'</p>'+link(studies[4+i][6],'게임 시작')+'</div><figure></figure></section></div></div>'
  sheet.querySelector('.gTrack').prepend(el)
+ // Separate scenery, subject and foreground without disturbing their local transforms.
+ const root=el.querySelector('defs g[id]'),parts=[...root.children]
+ const [mid,near]=[[10,14],[3,7],[2,4]][i]
+ sheet.layers=[parts.slice(0,mid),parts.slice(mid,near),parts.slice(near)].map(nodes=>{
+  const group=document.createElementNS(root.namespaceURI,'g')
+  root.append(group);group.append(...nodes);return group
+ })
  const slot=sheet.querySelector('figure')
  const src=i?'preview/'+(i===1?'s':'t')+'.webm':'https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15'
  slot.innerHTML=i?'<video muted playsinline loop controls preload="none" poster="'+games[i]+'" src="'+src+'"></video>':'<img src="'+games[i]+'" alt="심해 해루질">'
- new IntersectionObserver(([e])=>{
- if(i){const video=slot.firstChild;if(!calm&&e.isIntersecting)video.play().catch(()=>{});else video.pause()}
- else if(e.isIntersecting&&!calm)slot.innerHTML='<iframe title="심해 해루질 플레이" src="'+src+'"></iframe>'
- else slot.innerHTML='<img src="'+games[i]+'" alt="심해 해루질">'
- },{threshold:.38}).observe(slot)
+ let visible=false
+ function playback(){
+  const run=visible&&!calm&&!document.hidden&&!modal.open
+  if(i){
+   const video=slot.firstChild
+   if(run)video.play().catch(()=>{})
+   else video.pause()
+  }else if(run&&!slot.querySelector('iframe'))slot.innerHTML='<iframe title="심해 해루질 플레이" src="'+src+'"></iframe>'
+  else if(!run&&slot.querySelector('iframe'))slot.innerHTML='<img src="'+games[i]+'" alt="심해 해루질">'
+ }
+ new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.38;playback()},{threshold:.38}).observe(slot)
+ document.addEventListener('playbackchange',playback)
+ document.addEventListener('visibilitychange',playback)
+ new MutationObserver(playback).observe(modal,{attributes:true,attributeFilter:['open']})
 })
 const landing=$('#landing .strip')
 landing.className='liveLanding'
 const selectors=[...landing.children]
 const preview=document.createElement('div');preview.className='sitePaper'
 landing.after(preview)
-function selectSite(i){
+let selectedSite=0
+function selectSite(i,manual=false){
+ selectedSite=i
  const url=sites[[1,3,4,0,2][i]]
  selectors.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
  preview.innerHTML='<div class="wideScreen"><iframe data-lenis-prevent loading="lazy" title="'+groups[1][i][0]+' 랜딩페이지" src="'+url+'"></iframe></div>'+link(url,'새 창에서 보기')
+ if(calm&&!manual){
+  const screen=preview.querySelector('.wideScreen')
+  screen.innerHTML='<button class="startSite">'+groups[1][i][0]+' 미리보기 시작</button>'
+  screen.firstChild.onclick=()=>selectSite(i,true)
+ }
  if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:640,easing:'ease-out'})
 }
 selectors.forEach((b,i)=>{b.textContent=groups[1][i][0];b.onclick=()=>selectSite(i)})
 selectSite(0)
+document.addEventListener('playbackchange',()=>selectSite(selectedSite))
 new ResizeObserver(([e])=>preview.style.setProperty('--fit',e.contentRect.width/1920)).observe(preview)
-all('#news .strip button').forEach((b,i)=>{b.style.setProperty('--a',((i*5)%7-3)+'deg');b.style.animationDelay=-i*.37+'s'})
+all('#news .strip button').forEach((b,i)=>{b.style.setProperty('--a',((i*5)%7-3)+'deg');b.style.setProperty('--pin',['#b24d3e','#385e8b','#408277','#bf7537'][i%4])})
 })()
 function gameScroll(){
  const H=innerHeight
  all('.gChapter').forEach(el=>{
  const r=el.getBoundingClientRect()
- if(r.top>H||r.bottom<0)return
+ if(!calm&&(r.top>H||r.bottom<0))return
  const q=clamp((header.offsetHeight-r.top)/Math.max(1,r.height-H+header.offsetHeight))
  const x=clamp((q-.38)/.47)
  el.style.setProperty('--x',calm?'0%':(-50*x*x*(3-2*x))+'%')
  // Trace each individual contour from the moment the drawing enters.
  const plate=el.querySelector('.plate')
+ const depth=calm?0:Math.max(-1,Math.min(1,(H-r.top)/H-1.24+q*.62))
+ el.layers?.forEach((layer,i)=>layer.setAttribute('transform','translate('+depth*[-10,5,21][i]+' '+depth*[7,-5,-18][i]+')'))
+ el.querySelector('.gNote').classList.toggle('stuck',calm||x>.48)
  const start=plate.getBoundingClientRect().top-r.top
  const progress=calm?1:clamp((H-r.top-start)/Math.max(1,H-start-header.offsetHeight+(r.height-H)*.31))
  if(!el.strokes){
@@ -715,3 +792,32 @@ function gameScroll(){
 }
 
 gameScroll();window.ScrollTrigger?.refresh()
+function closeBook(){
+ const stage=$('.endStage'),wrap=$('.endBook')
+ const p=calm?1:clamp((header.offsetHeight-wrap.getBoundingClientRect().top)/Math.max(1,wrap.offsetHeight-stage.offsetHeight))
+ stage.style.setProperty('--closed',p*p*(3-2*p))
+ stage.classList.toggle('closingNow',p>.001)
+ stage.classList.toggle('shut',p>.91)
+ stage.inert=p<.91
+}
+;(()=>{
+ const button=$('#copyMail'),note=$('.mailLine output'),canvas=button.querySelector('canvas')
+ pencil(canvas.getContext('2d'),5,112,149,16,-.69)
+ new IntersectionObserver(([e])=>button.classList.toggle('written',e.isIntersecting),{threshold:.8}).observe(button)
+ let clear
+ button.onclick=async()=>{
+  clearTimeout(clear)
+  const email=button.firstChild.textContent
+  let copied=false
+  try{await navigator.clipboard.writeText(email);copied=true}catch{
+   const field=document.createElement('textarea');field.value=email
+   field.style.cssText='position:fixed;top:0;opacity:0'
+   document.body.append(field);field.select()
+   try{copied=document.execCommand('copy')}catch{}
+   field.remove();button.focus({preventScroll:true})
+  }
+  note.textContent=copied?'복사했어요':'주소를 선택해 복사해 주세요'
+  if(!copied){const r=document.createRange();r.selectNodeContents(button.firstChild);getSelection().removeAllRanges();getSelection().addRange(r)}
+  clear=setTimeout(()=>note.textContent='',2400)
+ }
+})()

@@ -77,6 +77,9 @@ function paperRail(canvas,items){
     const X=(p.x*ca-p.z*sa)*.245,Z=(p.z*ca+p.x*sa)*.245
     p.X=sz/2+fac*((l*dw*Math.cos(twist)-m*dh*Math.sin(twist))*(1-k)+R*(X*k+wave*.29))
     p.Y=sz/2+fac*((m*dh*Math.cos(twist)+l*dw*Math.sin(twist))*(1-k)+R*(p.y*.24*k+wave*.32))
+    // Irregular paper edges are confined to the side previews.
+    if(u===0||u===1)p.X+=p.r*k*15
+    if(v===0||v===1)p.Y+=p.r*k*12
     p.Z=fac*R*(Z*k+wave+bulge*(l*l+m*m)*.48)
    }
    depth.fill(-1e5);im.data.fill(0)
@@ -116,5 +119,5 @@ function paperRail(canvas,items){
   id=requestAnimationFrame(frame)
  }
  new ResizeObserver(size).observe(canvas)
- return {go,refresh:()=>paint(view),set(rows){items=rows;cache.clear();go(0,true)}}
+ return {go,drag(v){cancelAnimationFrame(id);paint(v)},refresh:()=>paint(view),set(rows){items=rows;cache.clear();go(0,true)}}
 }
