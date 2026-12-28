@@ -234,11 +234,28 @@ ${i<2?device(mini[i],d[0]+' 실제 모바일 화면'):`<div class="switch"><div>
 all('.project')[1].after($('#story'))
 const frames=all('.device')
 const send=node=>node.contentWindow?.postMessage({kind:'portfolio',play:node.dataset.play==='true'&&!calm},location.protocol==='file:'?'*':location.origin)
-const homeWatch=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{target.dataset.play=String(isIntersecting);send(target)}))
+const popDemoTimers=new WeakMap()
+function stopPopDemo(f){const timers=popDemoTimers.get(f)||[];timers.forEach(clearTimeout);popDemoTimers.delete(f)}
+function startPopDemo(f,delay=0){
+ stopPopDemo(f)
+ const timers=[];popDemoTimers.set(f,timers)
+ const route=p=>{if(f.dataset.play!=='true'||calm||document.hidden||f.dataset.manual==='true')return false;try{const go=f.contentWindow?.go;if(typeof go!=='function')return false;go(p);send(f);return true}catch{return false}}
+ timers.push(setTimeout(()=>{
+  if(!route('welcome'))return
+  timers.push(setTimeout(()=>{if(route('login'))timers.push(setTimeout(()=>route('home'),1900))},2500))
+ },delay))
+}
+const homeWatch=new IntersectionObserver(entries=>entries.forEach(({target,intersectionRatio})=>{
+ const isIntersecting=intersectionRatio>=.24;target.dataset.play=String(isIntersecting);send(target)
+ if(isIntersecting){delete target.dataset.manual;if(!calm)startPopDemo(target,4700)}
+ else stopPopDemo(target)
+}),{threshold:.24})
+document.addEventListener('playbackchange',()=>{for(const f of all('.device iframe'))if(f.src.includes('seongsu')){if(calm)stopPopDemo(f);else if(f.dataset.play==='true'&&f.dataset.manual!=='true')startPopDemo(f)}})
+
 frames.forEach(div=>{
  observer.observe(div)
  const f=div.firstElementChild
- if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>{f.contentDocument?.defaultView?.go?.('welcome');send(f)}}
+ if(f.getAttribute('src').includes('seongsu')){homeWatch.observe(f);f.onload=()=>{f.contentDocument?.defaultView?.go?.('welcome');f.contentDocument?.addEventListener('pointerdown',()=>{f.dataset.manual='true';stopPopDemo(f)},{capture:true});send(f);if(f.dataset.play==='true'&&!calm)startPopDemo(f,4700)}}
 })
 all('.web').forEach((box,i)=>{
  const b=[...box.querySelectorAll('button')],d=cases[i+2],wrap=box.querySelector('.frame')
@@ -255,12 +272,12 @@ all('.web').forEach((box,i)=>{
  }
  b.forEach((el,k)=>el.onclick=()=>{if(k<2)after=k===1;else mobile=k===3;select()});select()
 })
-const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205,831회','구독자 약 4,180명'],['Instagram','https://www.instagram.com/eeseul_ll/','약 115만 회','팔로워 1,027명'],['TikTok','https://www.tiktok.com/@eeseul2','약 29.6만 회','팔로워 615명 · 좋아요 5,782개']]
+const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205,831회','2개월 만에 구독자 5,000명 달성'],['Instagram','https://www.instagram.com/eeseul_ll/','약 115만 회','팔로워 1,027명'],['TikTok','https://www.tiktok.com/@eeseul2','약 29.6만 회','팔로워 615명 · 좋아요 5,782개']]
 $('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,url,n,f],i)=>{
  const ratio=[3205831,1150000,296000][i]/3205831
  const scribble=Array.from({length:160},(_,x)=>'M'+x*4+' '+(19+Math.sin(x*2)*1.5)+'l6 -'+(15+Math.cos(x)*2)).join('')
  return '<div class="channel">'+link(url,name)+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
-}).join('')+'<p>2026.12.21 공개 프로필 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
+}).join('')+'<p>누적 조회수는 2026.12.21 공개 프로필 기준 · 유튜브 구독자 5,000명 및 단일 영상 최고 62만 회는 12.28 운영 기록 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
 const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
  target.classList.toggle('filled',isIntersecting)
 }),{threshold:.4})
@@ -273,7 +290,7 @@ const games=['art/deep.jpg','preview/s.jpg','preview/t.jpg']
 const groups=[
  studies.slice(4).map((d,i)=>[d[0],pic(games[i]),()=>{
  const id=i===1?'s':'t'
- const vid=i?'<video muted playsinline controls loop '+(calm?'':'autoplay')+' poster="preview/'+id+'.jpg" src="preview/'+id+'.webm"></video>':calm?pic(games[0]):'<iframe title="심해 해루질 미리보기" src="https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15"></iframe>'
+ const vid=i===2?'<video muted playsinline controls loop '+(calm?'':'autoplay')+' poster="preview/t.jpg" src="preview/t.webm"></video>':calm?pic(games[i]):'<iframe title="'+d[0]+' 실제 게임 자동 시연" src="preview/'+(i===0?'ocean-action-v1':'smash-action-v1')+'.html" style="pointer-events:none"></iframe>'
  launch(d[0],vid+'<div class="info"><p>'+d[2]+'</p>'+link(d[6],'게임 시작')+notes(d)+'</div>')
  }]),
  [1,3,4,0,2].map(i=>{
@@ -291,7 +308,7 @@ const groups=[
 const stories=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
 '<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
-'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>4,000+</b><small>유튜브 구독자</small></div><div><b>50만+</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'과자 편\')">과자 편 재생 ▷</button>']
+'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,000</b><small>유튜브 구독자 달성</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'과자 편\')">과자 편 재생 ▷</button>']
 const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.max(0,Math.min(1,x))
 paperGrain()
 const pen=pencilCursor()
@@ -471,7 +488,7 @@ function popFilm(mask){
  anim.at(-1).onfinish=()=>{
  mask.style.display='none'
  if(app.contentDocument?.defaultView?.go)app.contentWindow.go('welcome');else app.src=mini[0]
- send(app)
+ delete app.dataset.manual;send(app);startPopDemo(app)
  }
  return anim
 }
@@ -843,17 +860,17 @@ all('.gameScene').forEach((el,i)=>{
   root.append(group);group.append(...nodes);return group
  })
  const slot=sheet.querySelector('figure')
- const src=i?'preview/'+(i===1?'s':'t')+'.webm':'https://tpwls4470.github.io/sejin_portpolio/preview/play0.html?v=15'
- slot.innerHTML=i?'<video muted playsinline loop controls preload="none" poster="'+games[i]+'" src="'+src+'"></video>':'<img src="'+games[i]+'" alt="심해 해루질">'
+ const src=i===2?'preview/t.webm':'preview/'+(i===0?'ocean-action-v1':'smash-action-v1')+'.html'
+ slot.innerHTML=i===2?'<video muted playsinline loop controls preload="none" poster="'+games[i]+'" src="'+src+'"></video>':'<img src="'+games[i]+'" alt="'+groups[0][i][0]+'">'
  let visible=false
  function playback(){
   const run=visible&&!calm&&!document.hidden&&!modal.open
-  if(i){
+  if(i===2){
    const video=slot.firstChild
    if(run)video.play().catch(()=>{})
    else video.pause()
-  }else if(run&&!slot.querySelector('iframe'))slot.innerHTML='<iframe title="심해 해루질 플레이" src="'+src+'"></iframe>'
-  else if(!run&&slot.querySelector('iframe'))slot.innerHTML='<img src="'+games[i]+'" alt="심해 해루질">'
+  }else if(run&&!slot.querySelector('iframe'))slot.innerHTML='<iframe title="'+groups[0][i][0]+' 실제 게임 자동 시연" src="'+src+'"></iframe>'
+  else if(!run&&slot.querySelector('iframe'))slot.innerHTML='<img src="'+games[i]+'" alt="'+groups[0][i][0]+'">'
  }
  new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.38;playback()},{threshold:.38}).observe(slot)
  document.addEventListener('playbackchange',playback)
