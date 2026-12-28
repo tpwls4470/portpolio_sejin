@@ -38,56 +38,40 @@ function paperGrain(){
  document.documentElement.style.setProperty('--grain','url('+tile.toDataURL()+')')
 }
 function letterpress(el){
- const rand=randomStream(222),ctx=el.getContext('2d'),strokes=[]
- // Hand-set baselines, two passes of pigment and a broken dry edge.
- const add=(w,col,...list)=>list.forEach(d=>{
+ const ctx=el.getContext('2d'),rand=randomStream(81),strokes=[]
+ const glyphs={
+ P:['M8 99L9 12Q64 2 66 34Q66 56 9 56'],O:['M40 11C5 9 0 43 6 70C12 108 61 111 71 73C82 33 67 10 40 11Z'],
+ R:['M9 99L8 12Q66 4 66 33Q67 56 9 56M35 56L73 100'],
+ T:['M3 13Q38 9 82 12M44 13L42 99'],F:['M9 100L8 13L70 12M10 53L61 52'],
+ L:['M9 11L8 99L70 98'],I:['M13 12L62 12M38 13L38 99M13 99L63 99']}
+ const word='PORTFOLIO'
+ for(let n=0;n<word.length;n++)for(const d of glyphs[word[n]]){
   const path=document.createElementNS('http://www.w3.org/2000/svg','path')
-  path.setAttribute('d',d);const length=path.getTotalLength()
-  strokes.push({path,length,w,col})
- })
- add(16,ink,'M131 72Q138 127 154 193','M136 83C246 15 270 123 144 128',
- 'M307 77C274 66 239 112 255 143C282 185 365 95 305 77',
- 'M395 66L365 176','M397 82C449 35 490 81 395 116Q427 129 447 159',
- 'M486 71L559 67','M523 70Q512 119 501 171',
- 'M621 55Q604 136 589 199','M620 59Q653 54 685 59','M611 114L672 120',
- 'M767 85C738 61 696 110 713 140C739 181 823 109 764 83',
- 'M853 84Q832 130 815 170L859 158',
- 'M910 96L957 100','M935 98L903 176','M881 177L929 174',
- 'M1013 95C977 70 956 141 985 158C1032 180 1043 111 1011 92')
- add(4,blue,'M74 69 Q39 120 46 172 L85 176 M72 70 L104 69','M1090 75 L1124 78 Q1130 125 1109 164 L1074 166')
- add(3.5,blue,'M713 195Q880 175 1044 187Q902 186 837 203')
- let index=0,offset=0,used=0,frame
- const total=strokes.reduce((a,b)=>a+b.length,0)
+  path.setAttribute('d',d);strokes.push({path,length:path.getTotalLength(),x:28+n*108,y:16,w:10.7})
+ }
+ const len=strokes.reduce((a,b)=>a+b.length,0)
+ let i=0,t=0,used=0,frame=0,done=false
  ctx.scale(2,2)
- function draw(to){
-  while(used<to&&index<strokes.length){
-   const {w,col,path,length}=strokes[index],inner=offset/length
-   const pt=path.getPointAtLength(offset),radius=w*(.45+.077*Math.sin(inner*9+index)+rand()*.095)
-   ctx.fillStyle=col
-   for(let i=0;i<radius*5;i++){
-    const a=rand()*6.283,d=(rand()**.57)*radius*(.92+.4*rand())
-    ctx.globalAlpha=.14+.59*rand()
-    const size=.38+.94*rand()
-    ctx.fillRect(pt.x+Math.cos(a)*d+Math.sin(offset*.18)*.8,pt.y+Math.sin(a)*d,size*1.38,size*.82)
+ function paint(limit){
+  while(i<strokes.length&&used<limit){
+   const a=strokes[i],q=a.path.getPointAtLength(t),x=a.x+q.x,y=a.y+q.y,r=a.w*(.41+.06*Math.sin(t*.14+i)+rand()*.07)
+   ctx.fillStyle='#344b80'
+   for(let k=0;k<r*5;k++){
+    const f=rand()*Math.PI*2,d=r*Math.pow(rand(),.62),size=.5+.8*rand()
+    ctx.globalAlpha=.24+.58*rand();ctx.fillRect(x+Math.cos(f)*d,y+Math.sin(f)*d,size*1.5,size*.8)
    }
-   offset+=.62;used+=.62
-   if(offset>length){offset=0;index++}
+   t+=.5;used+=.5;if(t>a.length){i++;t=0}
   }
   ctx.globalAlpha=1
  }
- let last=0
- function write(now){
-  const t=calm?1:clamp(scrollY/Math.max(210,innerHeight*.57))
-  if(t<last){ctx.clearRect(0,0,1180,250);index=offset=used=0}
-  if(last===1&&t===1)return
-  last=t
-  draw(total*(t*.63+.37*(1-(1-t)**2))+1)
-  if(t<1){const path=strokes[index];if(path){const pt=path.path.getPointAtLength(offset);tip.style.left=pt.x/11.8+'%';tip.style.top=pt.y/2.5+'%'}tip.hidden=false}
-  else{tip.hidden=true;draw(Infinity);pencil(ctx,1047,188,117,9,.36);shaving(ctx,1024,203,.5,.61);shaving(ctx,1036,193,1,.27,true)}
+ const begun=performance.now()
+ function step(now){
+  const progress=calm?1:Math.min(1,(now-begun)/1450)
+  paint(len*(1-(1-progress)**2)+2)
+  if(progress<1)frame=requestAnimationFrame(step)
+  else if(!done){done=true;paint(Infinity)}
  }
- const tip=document.createElement('i');tip.className='writing';el.parentNode.append(tip)
- const redraw=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(write)}
- addEventListener('scroll',redraw,{passive:true});addEventListener('resize',redraw);new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['class']});redraw()
+ step(begun)
 }
 function pencilCursor(){
  const tip=$('#tip'),tc=tip.getContext('2d'),dust=$('#dust'),dc=dust.getContext('2d')

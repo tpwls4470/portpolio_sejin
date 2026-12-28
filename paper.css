@@ -431,7 +431,7 @@ body:not(.motion) .autoBtn{display:none}
 .sheets:before{content:'';position:absolute;right:12px;top:-11px;z-index:8;border:3px double #76797d;border-radius:12px;width:13px;height:36px;transform:rotate(14deg);pointer-events:none}
 @media(max-width:760px){.cover aside :is(p,a){margin-inline:auto}.kit li{width:79px}.kit ul{gap:12px}.opening p{font-size:16px;text-wrap:balance}.cover aside h2{margin-bottom:18px}}
 
-:root{--hand:'Nanum Pen Script',Script,sans-serif}
+:root{--hand:'Gowun Dodum',Script,sans-serif}
 .logo,.logo i,.logo svg,.facts dt{transform:none!important;-webkit-text-stroke:0}
 body .logo{font-size:clamp(18px,2vw,30px);font-weight:500}
 #top .inkArrow,.stats a .inkArrow{display:none!important}
@@ -1058,7 +1058,7 @@ html.freehand-active,html.freehand-active *{-webkit-user-select:none!important;u
 }
 
 /* Clean notebook grid: equal columns, shared axes and consistent paper margins. */
-:root{--pencil-letter:'Nanum Pen Script',Script,'Gowun Dodum',sans-serif}
+:root{--pencil-letter:'Gowun Dodum',Script,'Gowun Dodum',sans-serif}
 header{justify-content:flex-end}
 #motion{margin-left:auto}
 @media(max-width:740px){
@@ -1232,9 +1232,85 @@ body #bio .skills dt{font-size:clamp(20px,1.9vw,30px);line-height:1.15}
 .paperGuide span,.paperGuide small{display:block}
 .paperGuide small{font:inherit;font-size:.9em;color:#5f6990;margin-top:4px}
 .drawHint{display:none}
-#copyHelp{display:block;color:#4c5f9e;font:400 clamp(19px,1.42vw,26px)/1.2 'Nanum Pen Script',var(--hand),cursive;letter-spacing:.015em;margin:4px 0 0 1ch;transform:rotate(-2deg);white-space:nowrap}
+#copyHelp{display:block;color:#4c5f9e;font:400 clamp(19px,1.42vw,26px)/1.2 'Gowun Dodum',var(--hand),cursive;letter-spacing:.015em;margin:4px 0 0 1ch;transform:rotate(-2deg);white-space:nowrap}
 .mailLine output{top:calc(100% + 4px);z-index:3}
 #copyMail:is(:hover,:focus-visible){color:#25396b}
 @media(max-width:1100px) and (min-width:741px) and (pointer:fine) and (hover:hover){.paperGuide{display:none}.drawHint{display:block;max-width:250px}}
 @media(pointer:coarse),(hover:none),(max-width:740px){.paperGuide,.drawHint{display:none}}
 .gamePreviewLabel{font:500 12px/1.4 var(--read);color:#4c5f9e;padding:5px 0 0;text-align:center}
+
+/* 56: open, asymmetric cover. One legible rounded pencil hand across the notebook. */
+:root{--pencil-letter:'Gowun Dodum',var(--read);--hand:'Gowun Dodum',var(--read);--pencil-note:'Gowun Dodum',var(--read)}
+body .namePair,body .namePair>span,body #bio .namePair,body #bio .namePair>span{
+ font-family:var(--pencil-letter)!important;font-weight:600!important;letter-spacing:-.035em;line-height:1.24;
+}
+body .namePair>span{background:none;color:#292d39;-webkit-text-fill-color:currentColor}
+body :is(h2,h3,.stats b,.facts dt,.gameScene h2,.book h3,.cover h2,#finish .closing h2, #profile .toolRows h4){
+ font-family:var(--pencil-letter)!important;
+}
+body #story .book h3,body #results .stats h3,body #profile .entries h3,body #profile .toolRows h4,body #games .gameMemo h3,
+body :is(#case0,#case1,#case2,#case3) .pageNote h3,
+body :is(#case0,#case1,#case2,#case3) .brief h2,
+body :is(#archive,#extra,#metrics,#finish) h3,body #story .storyNumbers b,body #bio .skills dt,body #story .turn span,
+body :is(.pageNote,.gameMemo) .fixHead span,
+body :is(h3,.brief h2,.kit h2,.line,.facts dt,.route b,.delta,.intro small){
+ font-family:var(--pencil-letter)!important;font-weight:600!important;letter-spacing:-.025em!important;
+}
+body .pageNote h3{font-size:clamp(21px,1.65vw,30px);line-height:1.3}
+body .gNote .gameMemo h3{font-size:clamp(20px,1.6vw,29px);line-height:1.3}
+body #profile .entries h3{font-size:clamp(17px,1.4vw,24px);line-height:1.25}
+body #story .book h3{font-size:clamp(25px,2.25vw,42px);line-height:1.25}
+body #story .book article>div>small:first-child,body .gNote .gameMemo .label{font-size:clamp(12px,1.05vw,17px);font-weight:600!important}
+body #results .stats h3{font-size:clamp(25px,2.2vw,39px);line-height:1.25}
+body #finish .closing h2{font-family:var(--pencil-letter)!important;font-weight:600!important;font-size:clamp(37px,4.6vw,76px);letter-spacing:-.045em;line-height:1.35}
+body #finish .closing h2>span{background:none;color:#344b80}
+#copyHelp{font:600 clamp(13px,1.1vw,18px)/1.3 var(--pencil-letter)}
+#top,#top.motion{min-height:100svh;text-align:left}
+.motion #top{height:100svh}
+#top .folioPin{position:relative;min-height:100svh;padding:calc(var(--bar) + clamp(28px,5svh,56px)) 0 clamp(72px,10svh,112px);align-content:center;justify-items:center}
+#top .opening{width:min(86vw,1400px);display:grid;gap:clamp(36px,7svh,80px)}
+#top h1{width:100%;margin:0;line-height:1}
+#top #letters{width:100%;height:auto;max-height:28svh;object-fit:contain;object-position:left center}
+#top .intro{width:100%;margin:0;display:grid;grid-template-columns:minmax(0,0.84fr) minmax(0,1.17fr);gap:clamp(40px,6vw,92px);align-items:stretch;text-align:left}
+#top .identity{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(20px,3.3svh,33px);border-top:1px solid #4c5f9e50;padding-top:clamp(18px,2.7svh,30px)}
+body #top .identity h2{font:600 clamp(30px,3.2vw,56px)/1.22 var(--pencil-letter)!important;color:#252934;background:none;margin:0}
+body #top .identity .namePair{display:flex;flex-direction:column;align-items:flex-start;justify-content:start;gap:5px}
+body #top .identity .namePair span[lang=en]{font-size:.55em!important;font-weight:500!important;color:#505968;letter-spacing:.005em}
+.coverRoles{display:flex;align-items:center;flex-wrap:wrap;gap:7px 0;list-style:none;padding:0;color:#444b58;font:500 clamp(14px,1.03vw,19px)/1.5 var(--read)}
+.coverRoles li:not(:last-child)::after{content:'·';display:inline-block;margin:0 .72em;color:#64769e}
+#top .coverMessage{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;gap:clamp(17px,3svh,35px);border-top:1px solid #4c5f9e50;padding-top:clamp(18px,2.7svh,30px)}
+body #top .coverMessage p{font:600 clamp(34px,3.75vw,66px)/1.32 var(--pencil-letter)!important;color:#292d39;margin:0;padding:0;text-wrap:balance;letter-spacing:-.048em}
+#top .coverMessage em{color:#344b80;white-space:normal}
+#top .coverMessage em:after{bottom:-.1em;height:5px;left:0;width:100%;background:#4c5f9eaa}
+body #top .cta{font:600 clamp(16px,1.27vw,23px)/1.3 var(--read)!important;padding:10px 0 9px;gap:28px;background:none;align-self:flex-start;color:#344b80;border-bottom:1.5px solid #4c5f9e;transition:transform .18s ease-out}
+#top .cta span{font:500 1.05em/1 var(--read)}
+#top .cta:hover{transform:translateX(4px)}
+#top .margin{bottom:3.6svh}
+#top .margin a{left:auto;right:0;transform:none}
+@media(max-width:760px){
+ .motion #top{height:auto}
+ #top .folioPin{padding:calc(var(--bar) + 27px) 0 76px;min-height:100svh}
+ #top .opening{width:88vw;gap:clamp(20px,5svh,40px)}
+ #top .intro{grid-template-columns:1fr;gap:clamp(22px,4.5svh,39px)}
+ #top .identity{gap:14px;padding-top:13px}
+ body #top .identity h2{font-size:32px!important}
+ body #top .identity .namePair{flex-direction:row;align-items:baseline;gap:13px}
+ .coverRoles{font-size:14px;gap:5px 0}
+ #top .coverMessage{padding-top:17px;gap:20px}
+ body #top .coverMessage p{font-size:clamp(29px,7.8vw,41px)!important}
+ #top .margin{bottom:22px}
+ body #finish .closing h2{font-size:clamp(30px,7vw,46px)}
+}
+@media(max-height:680px) and (min-width:761px){
+ #top .folioPin{padding:calc(var(--bar) + 14px) 0 58px}
+ #top .opening{gap:22px}
+ #top #letters{max-height:24svh}
+ #top .intro{gap:48px}
+ body #top .coverMessage p{font-size:clamp(28px,3.2vw,48px)!important}
+ #top .coverMessage,#top .identity{padding-top:12px;gap:12px}
+}
+.gNote figure{position:relative;overflow:hidden;border:1px solid #3a415340;border-radius:2px;background:#151b24;box-shadow:0 5px 18px #1d25421c}
+.gNote figure video{object-fit:contain;width:100%;height:100%;display:block;max-width:100%;pointer-events:auto}
+.gNote figure .videoRetry{position:absolute;inset:auto 12px 12px auto;z-index:2;color:white;background:#24344de6;padding:9px 13px;border:1px solid #e8edf5;border-radius:3px;font:600 14px/1.3 var(--read);margin:0}
+.gNote figure .videoRetry[hidden]{display:none}
+body #games .gNote .videoRetry{margin-top:0}

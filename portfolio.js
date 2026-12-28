@@ -287,10 +287,14 @@ const bin=$('#items')
 const pic=src=>'<img loading="lazy" src="'+src+'" alt="">'
 const launch=(title,src)=>{request++;$('#title').textContent=title;$('#pager').replaceChildren();$('#media').innerHTML=src;modal.scrollTop=0;modal.showModal()}
 const games=['art/deep.jpg','preview/s.jpg','preview/t.jpg']
+const gameClips=['preview/ocean-play-56.webm','preview/smash-play-56.webm','preview/t.webm?v=56']
+function gameVideo(i,auto=false){
+ const name=['심해 해루질','스트레스룸','타이어 파이트'][i]
+ return '<video aria-label="'+name+' 실제 플레이 영상" muted playsinline loop controls preload="metadata" '+(auto?'autoplay ':'')+'poster="'+games[i]+'" src="'+gameClips[i]+'"></video>'
+}
 const groups=[
  studies.slice(4).map((d,i)=>[d[0],pic(games[i]),()=>{
- const id=i===1?'s':'t'
- const vid=i===2?'<video muted playsinline controls loop '+(calm?'':'autoplay')+' poster="preview/t.jpg" src="preview/t.webm"></video>':calm?pic(games[i]):'<iframe title="'+d[0]+' 실제 게임 자동 시연" src="preview/'+(i===0?'ocean-action-v1':'smash-action-v1')+'.html" style="pointer-events:none"></iframe>'
+ const vid=gameVideo(i,!calm)
  launch(d[0],vid+'<div class="info"><p>'+d[2]+'</p>'+link(d[6],'게임 시작')+notes(d)+'</div>')
  }]),
  [1,3,4,0,2].map(i=>{
@@ -860,22 +864,31 @@ all('.gameScene').forEach((el,i)=>{
   root.append(group);group.append(...nodes);return group
  })
  const slot=sheet.querySelector('figure')
- const src=i===2?'preview/t.webm':'preview/'+(i===0?'ocean-action-v1':'smash-action-v1')+'.html'
- slot.innerHTML=i===2?'<video muted playsinline loop controls preload="none" poster="'+games[i]+'" src="'+src+'"></video>':'<img src="'+games[i]+'" alt="'+groups[0][i][0]+'">'
- let visible=false
+ slot.innerHTML=gameVideo(i)+'<button class="videoRetry" hidden>▶ 미리보기 재생</button>'
+ const video=slot.querySelector('video'),retry=slot.querySelector('button')
+ video.muted=true;video.defaultMuted=true;video.playsInline=true
+ let wanted=false,attempt=0
  function playback(){
+  const r=slot.getBoundingClientRect(),b=sheet.getBoundingClientRect()
+  const x=Math.max(0,Math.min(innerWidth,r.right,b.right)-Math.max(0,r.left,b.left))
+  const y=Math.max(0,Math.min(innerHeight,r.bottom,b.bottom)-Math.max(header.offsetHeight,r.top,b.top))
+  const visible=x*y/Math.max(1,r.width*r.height)>.19
   const run=visible&&!calm&&!document.hidden&&!modal.open
-  if(i===2){
-   const video=slot.firstChild
-   if(run)video.play().catch(()=>{})
-   else video.pause()
-  }else if(run&&!slot.querySelector('iframe'))slot.innerHTML='<iframe title="'+groups[0][i][0]+' 실제 게임 자동 시연" src="'+src+'"></iframe>'
-  else if(!run&&slot.querySelector('iframe'))slot.innerHTML='<img src="'+games[i]+'" alt="'+groups[0][i][0]+'">'
+  if(run===wanted)return
+  wanted=run;const ticket=++attempt
+  if(run){video.muted=true;retry.hidden=true;video.play().catch(()=>{if(ticket===attempt&&wanted)retry.hidden=false})}
+  else{video.pause();retry.hidden=!visible||!calm}
  }
- new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.38;playback()},{threshold:.38}).observe(slot)
- document.addEventListener('playbackchange',playback)
+ retry.onclick=()=>{video.muted=true;video.play().then(()=>retry.hidden=true).catch(()=>retry.hidden=false)}
+ video.addEventListener('playing',()=>{retry.hidden=true})
+ video.addEventListener('error',()=>{retry.hidden=false;retry.textContent='↻ 영상 다시 불러오기';retry.onclick=()=>{video.load();video.play().then(()=>{retry.hidden=true;retry.textContent='▶ 미리보기 재생'}).catch(()=>{})}})
+ sheet.controlPreview=playback
+ new IntersectionObserver(playback,{threshold:[0,.1,.2,.4,.8]}).observe(slot)
+ document.addEventListener('playbackchange',()=>{wanted=!calm?false:true;playback()})
  document.addEventListener('visibilitychange',playback)
  new MutationObserver(playback).observe(modal,{attributes:true,attributeFilter:['open']})
+ requestAnimationFrame(playback)
+
 })
 const landing=$('#landing .strip')
 landing.className='liveLanding'
@@ -949,7 +962,7 @@ function gameScroll(){
  const r=el.getBoundingClientRect()
  if(!calm&&(r.top>H||r.bottom<0)){
   if(r.top>H&&el.strokes){el.strokes.forEach(n=>{n.ink=-1;n.style.visibility='hidden'});el.querySelector('.plate').lastElementChild.style.opacity=0;el.querySelector('.gNote').classList.remove('stuck')}
-  return
+  el.controlPreview?.();return
  }
  const q=clamp((header.offsetHeight-r.top)/Math.max(1,r.height-H+header.offsetHeight))
  const x=clamp((q-.27)/.45)
@@ -978,6 +991,7 @@ function gameScroll(){
   node.style.visibility=ink?'visible':'hidden'
  })
  plate.lastElementChild.style.opacity=.52*progress
+ el.controlPreview?.()
  })
 }
 
