@@ -1226,3 +1226,15 @@ body #bio .skills dt{font-size:clamp(20px,1.9vw,30px);line-height:1.15}
  body :is(.pageNote,.gameMemo) .fixHead span{font-size:18px}
  body :is(#case0,#case1,#case2,#case3) .brief .line{font-size:26px}
 }
+
+/* Clear affordances on the sketchbook, without changing the approved title. */
+.paperGuide{font:500 clamp(12px,.82vw,15px)/1.35 var(--read);letter-spacing:-.025em;color:#3e5284;margin:0;max-width:32%;white-space:nowrap}
+.paperGuide span,.paperGuide small{display:block}
+.paperGuide small{font:inherit;font-size:.9em;color:#5f6990;margin-top:4px}
+.drawHint{display:none}
+#copyHelp{display:block;color:#4c5f9e;font:400 clamp(19px,1.42vw,26px)/1.2 'Nanum Pen Script',var(--hand),cursive;letter-spacing:.015em;margin:4px 0 0 1ch;transform:rotate(-2deg);white-space:nowrap}
+.mailLine output{top:calc(100% + 4px);z-index:3}
+#copyMail:is(:hover,:focus-visible){color:#25396b}
+@media(max-width:1100px) and (min-width:741px) and (pointer:fine) and (hover:hover){.paperGuide{display:none}.drawHint{display:block;max-width:250px}}
+@media(pointer:coarse),(hover:none),(max-width:740px){.paperGuide,.drawHint{display:none}}
+.gamePreviewLabel{font:500 12px/1.4 var(--read);color:#4c5f9e;padding:5px 0 0;text-align:center}
