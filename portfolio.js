@@ -277,7 +277,7 @@ const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205
 $('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,url,n,f],i)=>{
  const ratio=[3205831,1150000,296000][i]/3205831
  const scribble=Array.from({length:160},(_,x)=>'M'+x*4+' '+(19+Math.sin(x*2)*1.5)+'l6 -'+(15+Math.cos(x)*2)).join('')
- return '<div class="channel"><a class="channelProfile" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="천방지축 이슬이 '+name+' 계정 열기">'+socialIcons[i]+'<span>'+name+'</span><span aria-hidden="true">↗</span></a>'+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
+ return '<div class="channel"><span class="channelIcon" aria-hidden="true">'+socialIcons[i]+'</span>'+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
 }).join('')+'<p>누적 조회수는 2026.12.21 공개 프로필 기준 · 유튜브 구독자 5,000명 및 단일 영상 최고 62만 회는 12.28 운영 기록 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
 const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
  target.classList.toggle('filled',isIntersecting)
@@ -537,10 +537,9 @@ all('.spread').forEach(panel=>{
  swipe(panel,d=>toggle(current+d))
  document.addEventListener('playbackchange',()=>{if(calm)toggle(current)})
 })
-all('#metrics a,.net a').forEach((a,i)=>{
- a.title=social[i%3][0];a.setAttribute('aria-label',a.title)
- a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i%3]+'</svg>'
-})
+const profileLinks=social.map(([name,url],i)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" class="socialPill" aria-label="천방지축 이슬이 '+name+' 계정 새 창에서 열기">'+socialIcons[i]+'<span>'+name+'</span><span aria-hidden="true">↗</span></a>').join('')
+$('.net').innerHTML=profileLinks
+$('#story .storySocial').innerHTML=profileLinks
 const gamesSection=$('#games')
 $('#cases').append(gamesSection)
 gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene">'+scene(i)+'<div class="wrap seen"><p class="label">09　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')
@@ -891,6 +890,8 @@ all('.gameScene').forEach((el,i)=>{
  requestAnimationFrame(playback)
 
 })
+const landingLogos=["<svg aria-hidden=\"true\" viewBox=\"0 0 220 84\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n            <rect x=\"2\" y=\"2\" width=\"216\" height=\"80\" rx=\"8\" fill=\"#D51224\"/>\n            <rect x=\"6\" y=\"6\" width=\"208\" height=\"72\" rx=\"6\" fill=\"#FFFFFF\"/>\n            <text x=\"110\" y=\"46\" text-anchor=\"middle\" fill=\"#D51224\" font-family=\"Oswald, Impact, sans-serif\" font-weight=\"700\" font-size=\"38\" letter-spacing=\"1.5\">FIVE GUYS</text>\n            <rect x=\"18\" y=\"53\" width=\"184\" height=\"20\" rx=\"4\" fill=\"#D51224\"/>\n            <text x=\"110\" y=\"67\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"Oswald, sans-serif\" font-weight=\"700\" font-size=\"12.5\" letter-spacing=\"2.2\">BURGERS and FRIES</text>\n          </svg>","<svg class=\"brandDyson\" viewBox=\"0 0 99 37.7\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"dyson\"><path fill=\"currentColor\" d=\"M14,18.7c0,2.5-2,4.5-4.5,4.5c-2.5,0-4.5-2-4.5-4.5c0-2.5,2-4.5,4.5-4.5l4.5,0L14,18.7z M19,0.2H14v9.1c-1.7,0-3.4,0-4.5,0c-5.2,0-9.4,4.2-9.4,9.4c0,5.2,4.2,9.4,9.4,9.4c5.2,0,9.4-4.2,9.4-9.4c0-2.6,0-9.4,0-9.4L19,0.2z\" /><path fill=\"currentColor\" d=\"M68.7,23.2c2.5,0,4.5-2,4.5-4.5c0-2.5-2-4.5-4.5-4.5c-2.5,0-4.5,2-4.5,4.5C64.3,21.2,66.3,23.2,68.7,23.2 M59.4,18.7c0-5.2,4.2-9.4,9.4-9.4c5.2,0,9.4,4.2,9.4,9.4c0,5.2-4.2,9.4-9.4,9.4C63.6,28.1,59.4,23.9,59.4,18.7\" /><path fill=\"currentColor\" d=\"M93.9,18.7c0-2.4-2-4.4-4.4-4.4c-2.4,0-4.4,2-4.4,4.4c0,1.2,0,9,0,9c-2.5,0-4.9,0-4.9,0s0-6.4,0-9c0-5.2,4.2-9.4,9.4-9.4c5.2,0,9.4,4.2,9.4,9.4c0,2.6,0,9,0,9s-2.4,0-4.9,0C93.9,27.7,93.9,19.9,93.9,18.7\" /><path fill=\"currentColor\" d=\"M47.9,15.5c-0.7-0.5-0.5-1.3,0.7-1.6c1.5-0.4,4.1-0.1,6.3,0.9l2.3-3.2c-1-0.8-3.2-1.9-6.4-2.1c0,0-5.4-0.7-7.6,3.4c0,0-1.9,3.8,1.9,6.2c2.3,1.4,6.3,2,7.6,2.6c1,0.6,0.7,1.7-0.8,2c-2.6,0.6-6-0.9-7.1-1.7l-2.4,3.3c1.6,1.2,3.6,2.3,6.8,2.8c0,0,5.1,0.9,7.9-2.6c0.5-0.6,2.8-4.9-1.8-7.4C52.9,16.8,49.1,16.2,47.9,15.5\" /><path fill=\"currentColor\" d=\"M24.9,31.3c0.2,0.1,2.5,1.7,4.7,1.7c5.4,0.1,5.7-5.5,5.7-6.8c-1,1.1-3.1,1.8-4.4,1.8c-5.2,0-9.3-4-9.3-9.2c0-2.6,0-9.1,0-9.1s2.4,0,4.9,0c0,0,0,8,0,9.1c0,2.4,2,4.4,4.4,4.4c2.4,0,4.4-2,4.4-4.4c0-1,0-9.1,0-9.1c2.5,0,4.9,0,4.9,0l0,9.1c0,8.1,0.4,16.4-7.5,18.3c-5.9,1.4-10.1-2.3-10.4-2.5L24.9,31.3z\" /></svg>","<span class=\"metaBrand\"><svg  viewBox=\"0 0 24 14\" fill=\"none\" aria-hidden=\"true\">\n            <path d=\"M5.5 11.5C3.01472 11.5 1 9.48528 1 7C1 4.51472 3.01472 2.5 5.5 2.5C8.5 2.5 10.5 7 12 7C13.5 7 15.5 2.5 18.5 2.5C20.9853 2.5 23 4.51472 23 7C23 9.48528 20.9853 11.5 18.5 11.5C15.5 11.5 13.5 7 12 7C10.5 7 8.5 11.5 5.5 11.5Z\" stroke=\"#1687f5\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          </svg><span>Meta <b>AI</b></span></span>","<img src=\"https://tpwls4470.github.io/GODIVA/logos/godiva_logo_horizontal_gold_transparent.png\" alt=\"\">","<img src=\"https://tpwls4470.github.io/BIBIGO/logos/bibigo-official.svg\" alt=\"\">"];
+
 const landing=$('#landing .strip')
 landing.className='liveLanding'
 const selectors=[...landing.children]
@@ -925,7 +926,7 @@ function selectSite(i){
  if(!calm)preview.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:520,easing:'ease-out'})
  requestAnimationFrame(fitSite)
 }
-selectors.forEach((b,i)=>{b.textContent=groups[1][i][0];b.onclick=()=>selectSite(i)})
+selectors.forEach((b,i)=>{b.innerHTML=landingLogos[i];b.classList.add('brandSelector');b.setAttribute('aria-label',groups[1][i][0]+' 랜딩페이지 선택');b.title=groups[1][i][0];b.onclick=()=>selectSite(i)})
 selectSite(0)
 document.addEventListener('playbackchange',()=>{if(modal.classList.contains('siteExperience'))modal.close();selectSite(selectedSite)})
 const landingSection=$('#landing')
