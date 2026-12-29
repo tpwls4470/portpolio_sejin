@@ -1,0 +1,24 @@
+/* Icon-only, source brand artwork. Titles and accessible names identify each tool. */
+[data-brand-skills] .brand-skill-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 10px;min-width:0}
+[data-brand-skills] .brand-skill-row:last-child{margin-bottom:0}
+[data-brand-skills] .brand-skill-row h4{font:700 clamp(13px,1vw,16px)/1.4 Pretendard,Body,sans-serif;color:inherit;letter-spacing:0;white-space:nowrap;margin:0!important}
+[data-brand-skills] .brand-skill-list{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,12px);align-items:center;list-style:none;padding:0;margin:0;width:100%}
+[data-brand-skills] .brand-skill-icon{position:relative;display:grid;place-items:center;flex:0 0 auto;width:clamp(30px,3vw,44px);height:clamp(30px,3vw,44px);border:1px solid #6180a31c;border-radius:8px;outline-offset:3px;background:#fff9}
+[data-brand-skills] .brand-skill-icon img{display:block;width:74%;height:74%;object-fit:contain;border-radius:2px;max-width:none;margin:0;filter:none;transform:none;box-shadow:none}
+[data-brand-skills] .brand-skill-icon:is(:hover,:focus-visible){border-color:#36777f;outline:1px solid #36777f}
+[data-brand-skills] .brand-skill-icon:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:20;background:#18344c;color:#fff;border-radius:4px;padding:4px 7px;font:500 11px/1.3 Pretendard,Body,sans-serif;pointer-events:none;box-shadow:0 2px 7px #122a4633}
+[data-brand-skills] .brand-skill-fallback{font:700 9px/1.1 Pretendard,Body,sans-serif;text-align:center;overflow-wrap:anywhere}
+#profile .toolRows[data-brand-skills] .brand-skill-row{display:flex;gap:6px;align-items:flex-start}
+#profile .toolRows[data-brand-skills] .brand-skill-row h4{font-size:clamp(13px,1vw,16px)!important}
+#profile .cvGrid .profile-contact-title{font:700 clamp(13px,1.05vw,17px)/1.45 Pretendard,sans-serif!important;color:#173b58!important;margin:15px 0 5px!important}
+#profile .cvGrid .profile-contact-title+p{margin-top:2px}
+#projects .miniPhone{border-radius:clamp(15px,1.7vw,28px);overflow:hidden;isolation:isolate;contain:paint;clip-path:inset(0 round clamp(15px,1.7vw,28px))}
+#projects .miniPhone iframe{border-radius:30px;overflow:hidden;clip-path:inset(0 round 30px)}
+@media(max-width:760px){
+ [data-brand-skills] .brand-skill-icon{width:32px;height:32px}
+ [data-brand-skills] .brand-skill-list{gap:5px}
+ #profile .cvGrid .profile-contact-title{font-size:13px!important}
+}
+@media(min-width:761px){
+ #profile .toolRows[data-brand-skills] .brand-skill-row{display:grid;grid-template-columns:clamp(78px,7vw,110px) minmax(0,1fr);align-items:center;column-gap:10px;margin-bottom:4px}
+}

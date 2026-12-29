@@ -38,12 +38,12 @@ async function openArt(k,t,page=0){
 modal.onclose=()=>{modal.classList.remove("detailView");request++;$('#media').replaceChildren()}
 document.addEventListener('keydown',e=>{if(modal.open&&$('#pager').children.length>1&&['ArrowLeft','ArrowRight'].includes(e.key))$('#pager').children[+(e.key==='ArrowRight')].click()})
 const studies=[
-['서울와인','웹 리디자인 · 납품 완료',"선물할 와인을 용도와 예산으로 쉽게 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 기획 · 프런트엔드","3주","고객 웹 리디자인 납품 완료 · 관리자 체험판",'https://tpwls4470.github.io/wine/','사이트 보기',
+['서울와인','웹 리디자인 · 납품 완료',"선물할 와인을 용도와 예산으로 쉽게 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 기획 · 프런트엔드","3주","고객 웹 리디자인 납품 완료",'https://tpwls4470.github.io/wine/','사이트 보기',
 "기존 홈의 낮은 가독성, 큰 팝업, 정리되지 않은 상품 누끼와 복잡한 메뉴를 발견했습니다. PDF 분석에서 9개 상위 메뉴와 188개 중복 분류 상품을 확인해 구매 목적 중심으로 정보 구조를 재설계할 필요가 있다고 판단했습니다.",
 "목적별·가격대별 탐색을 마련하고 와인·프리미엄 와인·양주·베스트 와인 섹션을 나눴습니다. 히어로 배너와 상품 누끼를 정돈해 상품을 보기 쉽게 개선했습니다.",
 "홈 → 목적·예산 선택 → 상품 비교 → 상세 → 장바구니",
-"종류와 국가를 독립적으로 유지하는 복합 필터와 상품 상세의 와인 속성 비교를 설계했습니다. 관리자 체험판에서는 상품 검색과 배너 미리보기 흐름을 제공합니다.",
-"기존 메뉴 9개를 구매 목적 중심 5개로 재구성하는 제안서를 작성했습니다. 시안을 고객사에 전달해 확정한 뒤 반응형 웹을 구현하고 납품했습니다. 제안서의 전체 B2B 업무 흐름은 제안 범위이며 관리자 체험판과 실제 운영 연동은 별개입니다.",
+"종류와 국가를 독립적으로 유지하는 복합 필터와 상품 상세의 와인 속성 비교를 설계했습니다.",
+"기존 메뉴 9개를 구매 목적 중심 5개로 재구성하는 제안서를 작성했습니다. 시안을 고객사에 전달해 확정한 뒤 반응형 웹을 구현하고 납품했습니다. 제안서의 전체 B2B 업무 흐름은 제안 범위입니다.",
 "팀장으로서 문제 분석부터 고객사 시안 확인, 구현, 납품까지 이어갔습니다. 정보 구조와 디자인을 실제 고객 요청에 맞추는 경험을 쌓았습니다.",
 [['종류·가격을 한꺼번에 비교','용도부터 선택하고 예산으로 좁히기','종류 / 국가 / 가격 / 상품 목록','기업 선물 / 예산 선택 / 추천 상품'],['국가 선택 후 종류를 다시 확인','앞서 고른 종류를 유지하며 탐색','와인 / 프랑스 / 종류 재확인','와인 + 프랑스 / 가격순 / 상세']]],
 ['예술인경력정보시스템','웹 리디자인 · 팀 프로젝트',"예술인이 필요한 업무를 한눈에 찾도록","3인 팀 프로젝트 · 팀장 · UX/UI 재설계 및 반응형 구현","2주","2개 시안 제안 · 기관 기존 사업 진행 중으로 미채택",'https://tpwls4470.github.io/teamproject/','팀 시안 보기',
@@ -188,7 +188,7 @@ const appNotes=[
   proposal:['와인','위스키','코냑','샴페인','기타 주류','선물세트','할인','올리브오일','대량 구매'],
   proposed:['와인','양주','선물·행사','프리미엄','B2B·대량구매'],
   delivery:[['note','문제 분석'],['image','시안 전달'],['check','고객사 확정'],['check','웹 납품']],
-  state:'고객사 시안 확정 → 반응형 웹 납품 완료 · 관리자 체험판은 별도'},
+  state:'고객사 시안 확정 → 반응형 웹 납품 완료'},
  {target:[['person','첫 신청 예술인','지원금·활동 증명'],['note','등록 예술인','경력 조회·증명서 발급']],pain:[['menu','홈 화면에 모든 정보 밀집'],['clock','등록·신청 경로 찾기 어려움']],intent:'직접 지원금을 신청하며 겪은 불편을 팀에 제안해 필요한 업무부터 보이도록 재설계.',
   fixes:[['menu','스크롤 없는 정보 밀집 홈','menu','스크롤·업무별 섹션','정보 우선순위 분리'],['note','신청·조회·출력 경로 혼재','check','핵심 업무 바로가기','목적에 맞게 진입'],['image','서비스 목적 전달 부족','image','예술인 사진·히어로 문구','당신의 작업은 경력으로 남습니다']],
   steps:[['phone','홈·히어로'],['note','업무 선택'],['check','신청 유형'],['person','신청 정보'],['image','증빙 자료'],['check','확인']],
@@ -226,8 +226,8 @@ function coverArt(i){
 $('#cases').innerHTML=cases.map((d,i)=>`<div data-chapter class="project"><section class="cover c${i}" id="cover${i}"><div>${coverArt(i)}<aside><small>${i<2?'APP PROJECT':'WEB REDESIGN'}　0${i+1}</small><h2>${d[0]}</h2><p>${['SEONGSU POP','SUBCHECK','SEOUL WINES','ARTIST CAREER'][i]}</p><a href="#case${i}">설계 노트 ↓</a></aside></div></section><section id="case${i}" class="study"><div class="wrap dual">
 <div class="brief"><p class="label">0${[4,5,7,8][i]}　/　${d[1]}</p><h2>${d[0]}</h2><p class="line">${brief[i][0]}</p>
 ${outline(d,i)}<p class="credits">${d[5]}</p>
-<div class="actions">${link(d[6],d[7])} ${i===2?link('https://seoul-wine-admin-preview.vercel.app/admin/','관리자'):i===1?link('https://github.com/tpwls4470/subcheck','GitHub'):''}
-${i>=2?link(original[i-2],'기존 사이트'):''}</div>${notes(d)}</div>
+<div class="actions">${link(d[6],d[7])} ${i===1?link('https://github.com/tpwls4470/subcheck','GitHub'):''}
+${i>=2?link(original[i-2],'기존 사이트'):''}</div>${i<2?notes(d):''}</div>
 <div class="visual ${i<2?'apps':'web'}"><div class="drawing"></div>
 ${i<2?device(mini[i],d[0]+' 실제 모바일 화면'):`<div class="switch"><div><button>Before</button><button>After</button></div><div><button>PC</button><button>모바일</button></div></div><div class="frame"></div><p class="delta"></p>`}
 </div></div></section></div>`).join('')
@@ -507,7 +507,7 @@ const refreshArt=()=>{hydrate();rail.refresh()}
  section.className='collection type'+k;section.dataset.chapter='';section.id=['landing','detail','news','games'][i]
  section.innerHTML='<div class="wrap"><p class="label">'+two(i+11)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
  $('#extra').append(section)
- if(section.id==='detail') $('#extra').append($('#bomnal'))
+ if(section.id==='news') $('#extra').append($('#bomnal'))
  headers.observe(section.firstChild)
  section.querySelectorAll('button').forEach((btn,j)=>btn.onclick=rows[j][2])
 })
@@ -786,29 +786,6 @@ all('.cover aside p,.book h3,.opening em,.facts dd:last-child,.brief h2').forEac
 })()
 
 ;(()=>{
-const sets=[
- ['스킬','Figma|e45742|F Photoshop|276ba4|Ps Illustrator|bd5719|Ai Premiere_Pro|7150ab|Pr HTML|da5128|5 CSS|276bb5|3 JavaScript|91710a|JS'],
- ['Tools','GSAP|348244|GS Git|c35538|git GitHub|393644|GH VS_Code|237cc4|<>'],
- ['AI','Gemini|5263bf|✦ GPT|217968|◎ Claude|c55a39|✳ 뮤즈AI|934881|M 구글에이전트|3869aa|G Google_Flow|3976ba|F Kling_AI|297975|K Newtake_AI|85519f|N']]
-function icon(item){
- const [name,color,txt]=item.split('|')
- const glyph={
- Figma:'<circle cx="30" cy="30" r="7" fill="#25a6d0"/><rect x="16" y="9" width="28" height="14" rx="7" fill="#e55c44"/><circle cx="23" cy="30" r="7" fill="#9862bd"/><circle cx="23" cy="44" r="7" fill="#329878"/>'.replace('30','37'),
- Gemini:'<path d="M30 6Q33 27 54 30Q33 33 30 54Q27 33 6 30Q27 27 30 6"/>',
- Git:'<path d="M30 8L52 29 30 52 8 30Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 17L39 35M29 25V40" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="25" r="4"/><circle cx="39" cy="35" r="4"/><circle cx="29" cy="40" r="4"/>',
- GitHub:'<path d="M20 46Q10 42 11 29Q11 13 29 10Q46 10 49 27Q51 42 37 47V40L35 36Q46 33 42 23L41 16 34 19Q30 18 25 19L18 16 19 23Q14 34 26 36L24 40Q19 42 16 37L14 37Q18 45 24 43V48Z"/>',
- VS_Code:'<path d="M9 21L15 17 26 25 41 10 50 14V46L41 50 26 35 15 43 9 39 21 30ZM32 30L41 37V23Z" fill-rule="evenodd"/>',
- Claude:Array.from({length:12},(_,k)=>'<path transform="rotate('+30*k+' 30 30)" d="M28 30L27 12L31 10L32 31Z"/>').join(''),
- GPT:Array.from({length:6},(_,i)=>'<rect transform="rotate('+60*i+' 30 30)" x="21" y="10" width="18" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>').join(''),
- 구글에이전트:'<g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 12V20M14 24Q14 19 20 20L42 21Q47 21 46 27L45 40Q44 45 39 44L17 43Q13 43 14 37Z M24 28V35M36 28V35"/></g><circle cx="30" cy="12" r="3"/>',
- Google_Flow:'<g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 36Q17 14 34 23Q41 28 50 15M10 44Q19 22 34 31Q44 36 51 24"/><path d="M34 12V20M30 16H38M48 37V45M44 41H52"/></g>',
- Kling_AI:'<g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 18C18 6 6 18 13 30L26 45Q32 51 39 44L48 34C58 23 44 9 34 20L17 37Q10 45 20 49"/><path d="M21 23L36 38Q46 45 50 34"/></g>',
- Newtake_AI:'<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 27H49V48H12ZM12 27L9 19L44 10 48 18ZM19 17L26 24M32 14L39 21"/><path d="M26 32L38 38 26 44Z" fill="currentColor"/></g><path d="M49 6L51 11 56 13 51 15 49 20 47 15 42 13 47 11Z"/>'
-
- }[name]||'<text x="30" y="39" text-anchor="middle" font-size="24" font-weight="900">'+txt+'</text>'
- return '<li style="color:#'+color+'"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M12 5L49 4Q56 5 56 14L55 48Q55 56 46 55L12 56Q4 55 5 45L4 14Q4 6 12 5Z" stroke="currentColor" stroke-width="2.5" fill-opacity=".14"/>'+glyph+'</svg>'+name.replaceAll('_',' ')+'</li>'
-}
-$('.toolRows').innerHTML=sets.map(([label,items])=>'<div><h4>'+label+'</h4><ul class="miniTools">'+items.split(' ').map(icon).join('')+'</ul></div>').join('')
 const arrow={'↗':-40,'↘':40,'↓':90,'←':180,'→':0,'↑':-90,'↻':-35}
 function arrows(){
  all('button,.strip small').forEach(el=>{
