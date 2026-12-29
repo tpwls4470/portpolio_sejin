@@ -1,0 +1,42 @@
+/* BOMNAL& contest — poster and film, original aspect ratios */
+#bomnal{--bInk:#183b55;--bAccent:#176e78;--bBorder:#335e791f;--bCard:#ffffffce;padding:clamp(76px,7vw,128px) 0;background:linear-gradient(125deg,#edf5f8 0%,#eaf1f9 56%,#e9f6f4 100%);color:var(--bInk);overflow:clip;scroll-margin-top:22px}
+#bomnal[data-theme="paper"]{--bInk:#29282a;--bAccent:#4c5f9e;--bBorder:#4c5f9e2a;--bCard:var(--paper) var(--grain);background:transparent;border-top:1px solid var(--fine);scroll-margin-top:12px}
+#bomnal .bomnal-wrap{width:min(90%,1450px);margin-inline:auto}
+#bomnal .bomnal-head{margin-bottom:clamp(24px,3vw,44px)}
+#bomnal .bomnal-kicker{font:600 clamp(13px,1vw,16px)/1.45 Pretendard,Body,sans-serif;color:var(--bAccent);letter-spacing:.08em;margin:0 0 12px}
+#bomnal h2{font-size:clamp(34px,4.5vw,76px);font-family:Pretendard,Body,sans-serif;color:var(--bInk);font-weight:750;line-height:1.18;letter-spacing:-.055em;margin:0 0 15px}
+#bomnal[data-theme="paper"] h2:after{display:none}
+#bomnal .bomnal-sub{font:500 clamp(16px,1.5vw,23px)/1.6 Pretendard,Body,sans-serif;color:var(--bInk);margin:0}
+#bomnal .bomnal-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,2.5vw,36px);align-items:stretch}
+#bomnal .bomnal-panel{background:var(--bCard);border:1px solid var(--bBorder);border-radius:14px;padding:clamp(18px,2.3vw,33px);min-width:0;box-shadow:0 10px 32px #183b550c;display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
+#bomnal[data-theme="paper"] .bomnal-panel{border-radius:3px;box-shadow:3px 6px 15px #24180419}
+#bomnal .bomnal-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#bomnal .bomnal-panel h3{margin:0;font:700 clamp(17px,1.45vw,23px)/1.45 Pretendard,Body,sans-serif;color:var(--bInk);letter-spacing:-.035em}
+#bomnal .bomnal-panel-head span,#bomnal .bomnal-panel-head output{font:600 13px/1.4 Pretendard,Body,sans-serif;color:var(--bAccent);white-space:nowrap;font-variant-numeric:tabular-nums}
+#bomnal .bomnal-gallery{--media-height:clamp(330px,56svh,580px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,1.5vw,24px);align-items:center;min-width:0}
+#bomnal .bomnal-main{height:var(--media-height);min-width:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#bomnal .bomnal-main img{display:block;height:100%;width:100%;max-width:100%;object-fit:contain;object-position:center;margin:0;filter:none;transform:none;box-shadow:none}
+#bomnal .bomnal-main:focus-visible,#bomnal .bomnal-thumbs button:focus-visible{outline:2px solid var(--bAccent);outline-offset:3px}
+#bomnal .bomnal-thumbs{height:var(--media-height);display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:8px;justify-items:center}
+#bomnal .bomnal-thumbs button{height:100%;width:auto;min-width:0;max-width:88px;aspect-ratio:4/5;position:relative;display:block;border:2px solid transparent;padding:3px;border-radius:4px;background:transparent;cursor:pointer;overflow:hidden;transition:border-color .15s,background-color .15s;margin:0;transform:none;box-shadow:none}
+#bomnal .bomnal-thumbs button[aria-pressed="true"]{border-color:var(--bAccent);background:#ffffff82}
+#bomnal .bomnal-thumbs button:hover{border-color:var(--bAccent)}
+#bomnal .bomnal-thumbs img{width:100%;height:100%;display:block;object-fit:contain;margin:0;filter:none;transform:none;box-shadow:none}
+#bomnal .bomnal-film{--media-height:clamp(330px,56svh,580px);height:var(--media-height);display:flex;align-items:center;justify-content:center;min-width:0}
+#bomnal .bomnal-film video{width:auto;max-width:100%;height:100%;max-height:100%;aspect-ratio:9/16;object-fit:contain;display:block;margin:0;background:#111922;border-radius:5px;overflow:hidden}
+#bomnal .bomnal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 clamp(13px,1vw,15px)/1.45 Pretendard,Body,sans-serif;color:var(--bInk);margin:0}
+#bomnal .bomnal-foot a{color:var(--bAccent);font-weight:650;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:820px){
+#bomnal .bomnal-grid{grid-template-columns:1fr}
+#bomnal .bomnal-wrap{width:min(92%,660px)}
+#bomnal .bomnal-gallery{--media-height:clamp(340px,62svh,550px)}
+#bomnal .bomnal-film{--media-height:clamp(360px,68svh,600px)}
+}
+@media(max-width:480px){
+#bomnal .bomnal-panel{padding:14px;gap:12px}
+#bomnal .bomnal-gallery{display:flex;flex-direction:column;gap:10px;--media-height:auto}
+#bomnal .bomnal-main{height:auto;aspect-ratio:4/5;width:min(100%,420px)}
+#bomnal .bomnal-thumbs{width:100%;height:auto;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto;gap:4px}
+#bomnal .bomnal-thumbs button{width:100%;height:auto;padding:2px}
+#bomnal .bomnal-film{--media-height:clamp(360px,66svh,550px)}
+}

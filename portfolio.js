@@ -507,6 +507,7 @@ const refreshArt=()=>{hydrate();rail.refresh()}
  section.className='collection type'+k;section.dataset.chapter='';section.id=['landing','detail','news','games'][i]
  section.innerHTML='<div class="wrap"><p class="label">'+two(i+11)+'　/　'+['Landing pages','Product pages','Card news','Games'][i]+'</p><h2>'+galleryTitles[i]+'</h2><div class="strip">'+rows.map(([name,img],j)=>'<button><span>'+img+'</span><small>'+two(j+1)+'　'+name+' ↗</small>'+(k===0?'<p>'+studies[4+j][2]+'</p>':'')+'</button>').join('')+'</div></div>'
  $('#extra').append(section)
+ if(section.id==='detail') $('#extra').append($('#bomnal'))
  headers.observe(section.firstChild)
  section.querySelectorAll('button').forEach((btn,j)=>btn.onclick=rows[j][2])
 })
@@ -669,7 +670,7 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash)
  move(a.hash,a.hash==='#cases'||Math.abs($(a.hash).getBoundingClientRect().top)>innerHeight*3)
 }))
-function restore(){if(/^#(top|cases|results|case[0-3]|cover[0-3]|landing|detail|news|games|story|profile|archive|contact)$/.test(location.hash))move(location.hash,true)}
+function restore(){if(/^#(top|cases|results|case[0-3]|cover[0-3]|landing|detail|bomnal|news|games|story|profile|archive|contact)$/.test(location.hash))move(location.hash,true)}
 addEventListener('popstate',restore)
 addEventListener('scroll',requestSync,{passive:true})
 setup()
