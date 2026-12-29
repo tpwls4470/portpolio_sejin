@@ -498,7 +498,7 @@ function popFilm(mask){
  return anim
 }
 const icons=['<rect x="1" y="5" width="22" height="15" rx="5" fill="currentColor"/><path fill="white" d="M10 9v7l6-3.5z"/>','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".7"/></g>','<path fill="currentColor" d="M13 2h4c0 3 2 5 6 5v4c-3 0-5-1-6-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3z"/>']
-$('.net').innerHTML=social.map(([name,url],i)=>link(url,'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+name)).join('')
+
 const galleryTitles=['랜딩페이지','상세페이지','카드뉴스','게임']
 const refreshArt=()=>{hydrate();rail.refresh()}
 
@@ -537,9 +537,12 @@ all('.spread').forEach(panel=>{
  swipe(panel,d=>toggle(current+d))
  document.addEventListener('playbackchange',()=>{if(calm)toggle(current)})
 })
-const profileLinks=social.map(([name,url],i)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" class="socialPill" aria-label="천방지축 이슬이 '+name+' 계정 새 창에서 열기">'+socialIcons[i]+'<span>'+name+'</span><span aria-hidden="true">↗</span></a>').join('')
-$('.net').innerHTML=profileLinks
-$('#story .storySocial').innerHTML=profileLinks
+const profileLinks=social.map(([name,url],i)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" class="socialPill" aria-label="천방지축 이슬이 '+name+' 계정 새 창에서 열기">'+socialIcons[i]+'<span>'+name+'</span></a>').join('')
+$('.net')?.remove()
+const storySocial=document.createElement('div')
+storySocial.className='storySocial';storySocial.setAttribute('aria-label','천방지축 이슬이 채널 바로가기')
+storySocial.innerHTML=profileLinks
+$('#story .book article:first-child>div').prepend(storySocial)
 const gamesSection=$('#games')
 $('#cases').append(gamesSection)
 gamesSection.innerHTML=groups[0].map(([name],i)=>'<article class="gameScene">'+scene(i)+'<div class="wrap seen"><p class="label">09　/　GAME　0'+(i+1)+'</p><h2>'+name+'</h2><p>'+studies[4+i][2]+'</p><button>게임 소개 ↗</button> '+link(studies[4+i][6],'게임 시작')+'</div></article>').join('')

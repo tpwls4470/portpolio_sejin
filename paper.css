@@ -1363,3 +1363,26 @@ body #landing .metaBrand b{color:#1687f5}
 
 /* Preserve gold wordmark contrast on ivory paper. */
 body #landing .brandSelector img[src*="godiva"]{filter:brightness(.52) saturate(1.6)}
+
+/* Channel links belong to the first journal entry, not the section header or stats. */
+body #story .book article:first-child>div>.storySocial{
+ display:flex;justify-content:flex-start;align-items:center;gap:7px 10px;flex-wrap:wrap;margin:0 0 clamp(12px,1.2vw,20px);padding:0;
+}
+body #story .book article:first-child>div>.storySocial .socialPill{
+ font-size:clamp(11px,1.05vw,15px);font-weight:650!important;padding:6px 12px;gap:6px;
+}
+body #story .book article:first-child>div>.storySocial .socialPill span{font-family:var(--read)!important;font-weight:650!important;line-height:1.1;-webkit-text-stroke:0}
+body #story .book article>div>.storySocial+small{
+ font-family:var(--pencil-letter)!important;font-size:clamp(12px,1.05vw,17px);font-weight:600!important;color:#79563c;letter-spacing:.025em;line-height:1.15;
+}
+/* A selected-paper label, rather than a below-logo underline. */
+body #landing .liveLanding .brandSelector{position:relative;height:62px;border:1px solid transparent!important;border-radius:7px;box-shadow:none!important;padding:5px 8px 17px!important;opacity:.85}
+body #landing .liveLanding .brandSelector:hover{border-color:#5169a134!important;background:#dbe7f347}
+body #landing .liveLanding .brandSelector[aria-pressed=true]{background:#dce7f366;border-color:#52699d86!important;opacity:1}
+body #landing .liveLanding .brandSelector[aria-pressed=true]::after{content:"✓ 선택";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font:650 10px/1.1 var(--read);letter-spacing:.01em;color:#405b91;white-space:nowrap}
+@media(max-width:700px){
+ body #story .book article:first-child>div>.storySocial{gap:5px;margin-bottom:10px}
+ body #story .book article:first-child>div>.storySocial .socialPill{padding:5px 7px;font-size:11px;gap:4px}
+ body #landing .liveLanding .brandSelector{height:51px;padding:4px 3px 15px!important}
+ body #landing .liveLanding .brandSelector[aria-pressed=true]::after{font-size:9px;bottom:3px}
+}
