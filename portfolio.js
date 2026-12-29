@@ -273,12 +273,12 @@ all('.web').forEach((box,i)=>{
  b.forEach((el,k)=>el.onclick=()=>{if(k<2)after=k===1;else mobile=k===3;select()});select()
 })
 const socialIcons=["<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#e22\"/><path d=\"M10 8L16 12L10 16Z\" fill=\"white\"/></svg>", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.4\" cy=\"6.6\" r=\".4\"/></g></svg>", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13 2h4c0 3 2 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z\"/></svg>"]
-const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205,831회','2개월 만에 구독자 5,000명 달성'],['Instagram','https://www.instagram.com/eeseul_ll/','약 115만 회','팔로워 1,027명'],['TikTok','https://www.tiktok.com/@eeseul2','약 29.6만 회','팔로워 615명 · 좋아요 5,782개']]
+const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','4,091,354회','구독자 5,105명 · 좋아요 약 30,808개'],['Instagram','https://www.instagram.com/eeseul_ll/','약 137만 회','팔로워 1,123명 · 좋아요 3,500개'],['TikTok','https://www.tiktok.com/@eeseul2','약 42.16만 회','팔로워 678명 · 좋아요 7,700개']]
 $('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,url,n,f],i)=>{
- const ratio=[3205831,1150000,296000][i]/3205831
+ const ratio=[4091354,1370000,421600][i]/4091354
  const scribble=Array.from({length:160},(_,x)=>'M'+x*4+' '+(19+Math.sin(x*2)*1.5)+'l6 -'+(15+Math.cos(x)*2)).join('')
  return '<div class="channel"><span class="channelIcon" aria-hidden="true">'+socialIcons[i]+'</span>'+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
-}).join('')+'<p>누적 조회수는 2026.12.21 공개 프로필 기준 · 유튜브 구독자 5,000명 및 단일 영상 최고 62만 회는 12.28 운영 기록 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
+}).join('')+'<p>2026.12.29 운영 기록 기준 · 세 채널 합계 조회수 약 5,882,954회, 좋아요 약 42,008개, 구독자·팔로워 6,906명(중복 포함). 유튜브 좋아요는 영상 82개 표시값 합산으로 근사치이며, 단일 영상 최고 62만 회는 12.28 기록 기준입니다.</p>'
 const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
  target.classList.toggle('filled',isIntersecting)
 }),{threshold:.4})
@@ -313,7 +313,7 @@ const groups=[
 const stories=[
 '<small>01　기획의도 · 타깃 · 캐릭터</small><h3>순수한 말, 가족이 웃는 순간</h3><div class="storyTargets">'+[['heart','50–60대 이상 여성','손주를 떠올리는 귀여움'],['people','육아 경험이 있는 부모','우리 집 이야기 같은 공감']].map(diagramCard).join('')+'</div><div class="storyTraits"><span>통통한 볼살</span><span>또렷하고 짜랑한 목소리</span><span>아빠와의 티격태격</span></div><p class="storyCaption">아이의 순수한 말과 가족 사이의 작은 갈등에서 유머와 애정을 끌어내는 AI 캐릭터 콘텐츠를 기획했습니다.</p>',
 '<small>02　문제 발견 · 콘텐츠 개선</small><h3>공감이 조회수로 이어지는 과정</h3><div class="storyProblems"><span>AI 제작 비용</span><span>초반 낮은 조회수</span><span>바이럴 공식 불확실</span></div><div class="storyFilm"><div>'+inkIcon('film')+'<b>첫 3초 훅</b><small>상황 바로 전달</small></div><i>→</i><div>'+inkIcon('heart')+'<b>가족 공감</b><small>육아·일상 에피소드</small></div><i>→</i><div>'+inkIcon('spark')+'<b>마지막 반전</b><small>웃음과 여운</small></div></div><div class="storyLoop">'+inkIcon('refresh')+'<span>매일 제작 → 반응·요일·시간 분석 → 다음 영상 개선</span></div><p class="storyCaption">트렌드를 그대로 따라가기보다 손주를 그리워하는 마음, 부모의 육아 기억을 이야기로 만들었습니다.</p>',
-'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,000</b><small>유튜브 구독자 달성</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'과자 편\')">과자 편 재생 ▷</button>']
+'<small>03　매일의 실험이 만든 성과</small><h3>매일의 실험, 채널의 성장</h3><div class="storyNumbers"><div><b>2개월</b><small>매일 1편 제작</small></div><div><b>5,105</b><small>유튜브 구독자 · 12.29 기준</small></div><div><b>62만</b><small>단일 영상 최고 조회수</small></div></div><p class="storyCaption">시청자의 반응이 드러나는 소재와 게시 요일·시간을 파악하며 다음 콘텐츠에 반영했습니다. 콘텐츠 기획, AI 영상 생성, 편집, 계정 운영과 마케팅을 직접 진행했습니다.</p><button onclick="openArt(\'reel\',\'과자 편\')">과자 편 재생 ▷</button>']
 const header=$('header'),progress=$('#progress'),nav=all('nav a'),clamp=x=>Math.max(0,Math.min(1,x))
 paperGrain()
 const pen=pencilCursor()
