@@ -1360,3 +1360,6 @@ body #landing .metaBrand b{color:#1687f5}
  body #landing .metaBrand svg{width:25px;height:15px}
  #metrics .channelIcon{grid-column:1;width:32px;height:32px}
 }
+
+/* Preserve gold wordmark contrast on ivory paper. */
+body #landing .brandSelector img[src*="godiva"]{filter:brightness(.52) saturate(1.6)}
