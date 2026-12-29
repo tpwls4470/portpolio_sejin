@@ -272,11 +272,12 @@ all('.web').forEach((box,i)=>{
  }
  b.forEach((el,k)=>el.onclick=()=>{if(k<2)after=k===1;else mobile=k===3;select()});select()
 })
+const socialIcons=["<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#e22\"/><path d=\"M10 8L16 12L10 16Z\" fill=\"white\"/></svg>", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.4\" cy=\"6.6\" r=\".4\"/></g></svg>", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13 2h4c0 3 2 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z\"/></svg>"]
 const social=[['YouTube','https://www.youtube.com/@천방지축이슬이','3,205,831회','2개월 만에 구독자 5,000명 달성'],['Instagram','https://www.instagram.com/eeseul_ll/','약 115만 회','팔로워 1,027명'],['TikTok','https://www.tiktok.com/@eeseul2','약 29.6만 회','팔로워 615명 · 좋아요 5,782개']]
 $('#metrics').innerHTML='<h3>채널별 누적 조회수</h3>'+social.map(([name,url,n,f],i)=>{
  const ratio=[3205831,1150000,296000][i]/3205831
  const scribble=Array.from({length:160},(_,x)=>'M'+x*4+' '+(19+Math.sin(x*2)*1.5)+'l6 -'+(15+Math.cos(x)*2)).join('')
- return '<div class="channel">'+link(url,name)+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
+ return '<div class="channel"><a class="channelProfile" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="천방지축 이슬이 '+name+' 계정 열기">'+socialIcons[i]+'<span>'+name+'</span><span aria-hidden="true">↗</span></a>'+'<div class="barBox"><div><b>'+name+'</b><strong>'+n+'</strong></div><div class="track"><i style="width:'+ratio*100+'%"><svg viewBox="0 0 645 23" preserveAspectRatio="none" aria-hidden="true"><path d="'+scribble+'" /></svg></i></div></div><span>'+f+'</span></div>'
 }).join('')+'<p>누적 조회수는 2026.12.21 공개 프로필 기준 · 유튜브 구독자 5,000명 및 단일 영상 최고 62만 회는 12.28 운영 기록 기준 · 인스타그램 조회수는 12.19 운영 기록, 틱톡은 공개 영상 69편의 조회수 표시값을 합산한 추정치입니다.</p>'
 const barWatch=new IntersectionObserver(rows=>rows.forEach(({target,isIntersecting})=>{
  target.classList.toggle('filled',isIntersecting)
@@ -1017,5 +1018,6 @@ gameScroll();window.ScrollTrigger?.refresh()
   clear=setTimeout(()=>note.textContent='',2400)
  }
 })()
+
 
 
