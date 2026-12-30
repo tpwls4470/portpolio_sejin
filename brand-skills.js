@@ -20,7 +20,7 @@ for(const host of document.querySelectorAll('[data-brand-skills]')){
   }
 }
 
-/* Tool icons make the workflow recognizable without listing long names. */
+/* Brand icons distinguish production credits from the work itself. */
 const productionSections=[
   ['#banners .coverPin h2, #archive .pin h2',[['photoshop','Photoshop']]],
   ['#details .showroom h2, #detail .wrap h2',[['figma','Figma'],['photoshop','Photoshop']]],
@@ -32,22 +32,45 @@ function productionIcon(id,name){
   img.addEventListener('error',()=>{img.remove();icon.classList.add('production-icon-fallback');icon.textContent=name},{once:true});
   icon.append(img);return icon;
 }
-for(const [selector,design] of productionSections){
-  const heading=document.querySelector(selector);
-  if(!heading||heading.closest('section')?.querySelector('.production-tools'))continue;
-  const note=document.createElement('dl');note.className='production-tools';note.setAttribute('aria-label','활용 도구와 제작 과정');
-  for(const [label,items] of [['AI 사진 생성',[['openai','ChatGPT'],['nanobanana','Nano Banana 3']]],['직접 디자인·편집',design]]){
+function productionNote(groups,kind=''){
+  const note=document.createElement('dl');note.className='production-tools'+(kind?' '+kind:'');note.setAttribute('aria-label','활용 도구와 제작 과정');
+  for(const [label,items] of groups){
     const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
     dt.textContent=label;
     for(const [id,name] of items)dd.append(productionIcon(id,name));
     item.append(dt,dd);note.append(item);
   }
-  const detailPreview=heading.closest('#details')?.querySelector('.showroom > .single');
-  if(detailPreview){
-    const area=document.createElement('div');area.className='detailPreviewArea';
-    detailPreview.before(area);area.append(note,detailPreview);
+  return note;
+}
+for(const [selector,design] of productionSections){
+  const heading=document.querySelector(selector);
+  if(!heading||heading.closest('section')?.querySelector('.production-tools'))continue;
+  const note=productionNote([['AI 사진 생성',[['openai','ChatGPT'],['nanobanana','Nano Banana 3']]],['직접 디자인·편집',design]]);
+  const showroom=heading.closest('#details')?.querySelector('.showroom');
+  if(showroom){
+    const head=document.createElement('div');head.className='detailSectionHead';
+    const copy=document.createElement('div');
+    const eyebrow=heading.previousElementSibling;
+    if(eyebrow?.tagName==='SMALL')copy.append(eyebrow);
+    copy.append(heading);head.append(copy,note);showroom.before(head);
   }else{
     heading.after(note);
   }
+}
+const bomnalMeta=document.querySelector('#bomnal .bomnal-meta');
+if(bomnalMeta&&!bomnalMeta.querySelector('.production-tools')){
+  bomnalMeta.append(productionNote([['활용 도구',[
+    ['nanobanana','Nano Banana 3'],['gemini','Gemini'],['openai','ChatGPT'],['muse','뮤즈AI']
+  ]]],'bomnal-tools'));
+}
+const storyBar=document.querySelector('#channelMetrics .bar');
+const storyMetricTitle=document.querySelector('#story #metrics h3');
+if(storyBar||storyMetricTitle){
+  const storyNote=productionNote([['콘텐츠 제작 도구',[
+    ['premierepro','Premiere Pro'],['flow','Google Flow'],['newtake','Newtake AI'],['kling','Kling AI'],
+    ['openai','ChatGPT'],['claude','Claude'],['muse','뮤즈AI'],['antigravity','구글에이전트 (Antigravity)']
+  ]]],'story-tools');
+  if(storyBar&&!storyBar.querySelector('.production-tools'))storyBar.append(storyNote);
+  else if(storyMetricTitle&&!storyMetricTitle.parentElement.querySelector('.production-tools'))storyMetricTitle.after(storyNote);
 }
 })();
