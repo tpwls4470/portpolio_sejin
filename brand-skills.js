@@ -78,16 +78,11 @@ if(storyCaption&&!storyCaption.parentElement.querySelector('.story-tools')){
   ]]],'story-tools');
   storyCaption.after(storyNote);
 }
-/* Preserve specific technologies; use generic symbols for non-brand capabilities. */
-const technicalMark=(body)=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#286b80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>');
-marks.webp=technicalMark('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 3 4-5 5 6"/>');
-marks.extension=technicalMark('<path d="M4 5h5V3a2 2 0 0 1 4 0v2h5a1 1 0 0 1 1 1v5h2a2 2 0 0 1 0 4h-2v5h-5v-2a2 2 0 0 0-4 0v2H4v-5h2a2 2 0 0 0 0-4H4z"/>');
-marks.webpush=technicalMark('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M3 9V6m18 3V6"/>');
+/* Real authoring tools only: implementation features are not production credits. */
 const noteToolMap={
-  'HTML':['html5','HTML'],'CSS':['css3','CSS'],'JavaScript':['javascript','JavaScript'],'JS':['javascript','JavaScript'],
-  'GitHub':['github','GitHub'],'Git':['git','Git'],'ChatGPT':['openai','ChatGPT'],'GPT':['openai','ChatGPT'],
-  'Gemini':['gemini','Gemini'],'Claude':['claude','Claude'],'WebP':['webp','WebP'],
-  'Chrome Extension':['extension','Chrome Extension'],'Web Push':['webpush','Web Push']
+  'Figma':['figma','Figma'],'HTML':['html5','HTML'],'CSS':['css3','CSS'],'JavaScript':['javascript','JavaScript'],'JS':['javascript','JavaScript'],
+  'GitHub':['github','GitHub'],'Git':['git','Git'],'GSAP':['gsap','GSAP'],'ChatGPT':['openai','ChatGPT'],'GPT':['openai','ChatGPT'],
+  'Gemini':['gemini','Gemini'],'Claude':['claude','Claude']
 };
 function noteIcons(host){
   if(!host||host.classList.contains('note-tool-icons'))return;
@@ -96,11 +91,17 @@ function noteIcons(host){
   const icons=names.map(name=>productionIcon(...noteToolMap[name]));
   host.classList.add('note-tool-icons');host.setAttribute('aria-label',names.join(', '));host.replaceChildren(...icons);
 }
-for(const label of document.querySelectorAll('.planMeta dt, .appMeta dt')){
+for(const label of document.querySelectorAll('.planMeta dt, .appMeta dt, .remakeInner .brief dl dt')){
   if(label.textContent.trim()==='도구'&&label.nextElementSibling?.tagName==='DD')noteIcons(label.nextElementSibling);
 }
 for(const chip of document.querySelectorAll('.gameMeta > span')){
   if(chip.textContent.includes('·')&&chip.textContent.split(/\s*·\s*/).every(name=>noteToolMap[name.trim()]))noteIcons(chip);
+}
+
+const skillsHost=document.querySelector('#profile [data-brand-skills], [data-brand-skills]');
+if(skillsHost&&!skillsHost.querySelector('.portfolio-build-tools')){
+  const credit=productionNote([['포트폴리오 구현',[['gsap','GSAP'],['git','Git'],['github','GitHub']]]],'portfolio-build-tools');
+  skillsHost.append(credit);
 }
 
 })();
