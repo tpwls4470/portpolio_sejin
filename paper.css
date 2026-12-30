@@ -1262,7 +1262,7 @@ body #profile .entries h3{font-size:clamp(17px,1.4vw,24px);line-height:1.25}
 body #story .book h3{font-size:clamp(25px,2.25vw,42px);line-height:1.25}
 body #story .book article>div>small:first-child,body .gNote .gameMemo .label{font-size:clamp(12px,1.05vw,17px);font-weight:600!important}
 body #results .stats h3{font-size:clamp(25px,2.2vw,39px);line-height:1.25}
-body #finish .closing h2{font-family:var(--pencil-letter)!important;font-weight:600!important;font-size:clamp(37px,4.6vw,76px);letter-spacing:-.045em;line-height:1.35}
+body #finish .closing h2{font-family:var(--pencil-letter)!important;font-weight:600!important;font-size:clamp(25px,2.65vw,44px);letter-spacing:-.035em;line-height:1.42}
 body #finish .closing h2>span{background:none;color:#344b80}
 #copyHelp{font:600 clamp(13px,1.1vw,18px)/1.3 var(--pencil-letter)}
 #top,#top.motion{min-height:100svh;text-align:left}
@@ -1299,7 +1299,7 @@ body #top .cta{font:600 clamp(16px,1.27vw,23px)/1.3 var(--read)!important;paddin
  #top .coverMessage{padding-top:17px;gap:20px}
  body #top .coverMessage p{font-size:clamp(29px,7.8vw,41px)!important}
  #top .margin{bottom:22px}
- body #finish .closing h2{font-size:clamp(30px,7vw,46px)}
+ body #finish .closing h2{font-size:clamp(20px,4.7vw,32px)}
 }
 @media(max-height:680px) and (min-width:761px){
  #top .folioPin{padding:calc(var(--bar) + 14px) 0 58px}
