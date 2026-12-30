@@ -75,14 +75,18 @@ body .production-tools dd{flex-wrap:wrap;min-width:0}
 #archive .banner-footer-tools{width:min(88%,1580px);margin:clamp(20px,3vw,42px) auto 0;justify-content:flex-start;text-align:left}
 #news .news-footer-tools{justify-content:flex-start;margin:clamp(32px,4vw,60px) 0 0;text-align:left}
 /* Compact in-line brand marks on project design/production notes. */
-body :is(.planMeta,.appMeta) .note-tool-icons,body .gameMeta .note-tool-icons{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
-body :is(.planMeta,.appMeta) dt:has(+.note-tool-icons){align-self:center}
-body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon{display:grid;place-items:center;width:clamp(26px,1.9vw,34px);height:clamp(26px,1.9vw,34px);margin:0;padding:0;border:1px solid #52728c38;border-radius:6px;background:#fff;color:#173b58}
+body :is(.planMeta,.appMeta,.remakeInner .brief dl) .note-tool-icons,body .gameMeta .note-tool-icons{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+body :is(.planMeta,.appMeta,.remakeInner .brief dl) dt:has(+.note-tool-icons){align-self:center}
+body :is(.planMeta,.appMeta,.gameMeta,.remakeInner .brief dl) .note-tool-icons .production-icon{display:grid;place-items:center;width:clamp(26px,1.9vw,34px);height:clamp(26px,1.9vw,34px);margin:0;padding:0;border:1px solid #52728c38;border-radius:6px;background:#fff;color:#173b58}
 body .gameMeta .note-tool-icons{padding:0;border:0;background:none;border-radius:0}
-body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon img{position:static;inset:auto;width:72%;height:72%;object-fit:contain;margin:0;padding:0;max-width:none;box-shadow:none}
-body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon-fallback{width:auto;padding:2px 5px}
+body :is(.planMeta,.appMeta,.gameMeta,.remakeInner .brief dl) .note-tool-icons .production-icon img{position:static;inset:auto;width:72%;height:72%;object-fit:contain;margin:0;padding:0;max-width:none;box-shadow:none}
+body :is(.planMeta,.appMeta,.gameMeta,.remakeInner .brief dl) .note-tool-icons .production-icon-fallback{width:auto;padding:2px 5px}
 @media(max-width:760px){
  #banners .banner-footer-tools{gap:6px 12px;font-size:12px}
  #banners .banner-footer-tools .production-icon{width:27px;height:27px}
  #archive .banner-footer-tools,#news .news-footer-tools{margin-top:28px}
 }
+
+/* Explicitly identify this portfolio's own animation and deployment tools. */
+[data-brand-skills] .portfolio-build-tools{margin:12px 0 0;padding-top:10px;border-top:1px solid #6180a340;gap:6px}
+[data-brand-skills] .portfolio-build-tools .production-icon{width:clamp(26px,2vw,34px);height:clamp(26px,2vw,34px)}
