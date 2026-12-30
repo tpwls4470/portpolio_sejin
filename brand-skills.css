@@ -35,13 +35,35 @@ body .production-icon:is(:hover,:focus-visible)::after{content:attr(aria-label);
 body .production-icon-fallback{width:auto;padding:4px;font-size:11px;color:#18344c}
 #banners .production-tools,#news .production-tools{color:inherit}
 #archive .production-tools{justify-content:center;text-align:center}
-#details .detailPreviewArea{min-width:0;width:100%;display:flex;flex-direction:column}
-#details .detailPreviewArea>.production-tools{justify-content:flex-end;margin:0 0 18px}
-#detail .production-tools{justify-content:flex-end;margin:0 0 12px}
+#detail .production-tools{justify-content:flex-end;margin:12px 0 32px}
 #news .production-tools{margin-bottom:12px}
 @media(max-width:760px){
  body .production-tools{font-size:13px;gap:8px 14px;margin-top:8px}
  body .production-tools>div{gap:5px 8px}
- #details .detailPreviewArea>.production-tools,#detail .production-tools{justify-content:flex-start;margin:0 0 15px}
- #archive .production-tools{justify-content:center}
+  #archive .production-tools{justify-content:center}
+}
+
+/* Separate detail credits from the gallery grid; no overlay or negative margins. */
+#details .detailSectionHead{width:min(92%,1660px);margin:0 auto clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+#details .detailSectionHead h2{font-size:clamp(30px,3.5vw,64px);margin:10px 0 0;line-height:1.2;font-style:normal}
+#details .detailSectionHead .production-tools{width:auto;margin:0;justify-content:flex-end}
+#detail .strip{margin-top:clamp(24px,3vw,40px)}
+body .production-tools dd{flex-wrap:wrap;min-width:0}
+#channelMetrics .bar:has(.story-tools){display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+#channelMetrics .bar .story-tools{width:auto;margin:0}
+#story #metrics .story-tools{justify-content:flex-start;margin:12px 0 24px}
+#bomnal .bomnal-meta .bomnal-tools{width:auto;margin:0;font-size:12px;gap:0}
+#bomnal .bomnal-tools .production-icon{width:30px;height:30px}
+@media(max-width:760px){
+ #details .detailSectionHead{gap:16px;margin-bottom:30px}
+ #details .detailSectionHead .production-tools{justify-content:flex-start;width:100%}
+ #channelMetrics .bar .story-tools{width:100%}
+}
+@media(max-width:900px){
+ #bomnal .bomnal-card img{max-height:23svh}
+ #bomnal .bomnal-video video{height:min(23svh,210px)}
+}
+@media(max-width:480px){
+ #bomnal .bomnal-card img{max-height:21svh}
+ #bomnal .bomnal-video video{height:min(21svh,180px)}
 }
