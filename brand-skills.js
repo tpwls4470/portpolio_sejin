@@ -98,10 +98,4 @@ for(const chip of document.querySelectorAll('.gameMeta > span')){
   if(chip.textContent.includes('·')&&chip.textContent.split(/\s*·\s*/).every(name=>noteToolMap[name.trim()]))noteIcons(chip);
 }
 
-const skillsHost=document.querySelector('#profile [data-brand-skills], [data-brand-skills]');
-if(skillsHost&&!skillsHost.querySelector('.portfolio-build-tools')){
-  const credit=productionNote([['포트폴리오 구현',[['gsap','GSAP'],['git','Git'],['github','GitHub']]]],'portfolio-build-tools');
-  skillsHost.append(credit);
-}
-
 })();
