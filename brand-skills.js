@@ -46,13 +46,20 @@ for(const [selector,design] of productionSections){
   const heading=document.querySelector(selector);
   if(!heading||heading.closest('section')?.querySelector('.production-tools'))continue;
   const note=productionNote([['AI 사진 생성',[['openai','ChatGPT'],['nanobanana','Nano Banana 3']]],['직접 디자인·편집',design]]);
+  const section=heading.closest('section');
   const showroom=heading.closest('#details')?.querySelector('.showroom');
   const detailStrip=heading.closest('#detail')?.querySelector('.strip');
+  const newsContent=heading.closest('#news')?.querySelector('.newsDesk, .strip');
+  const bannerControls=section?.matches('#banners, #archive')?section.querySelector('.bannerUI, .controls'):null;
   if(showroom){
     const foot=document.createElement('div');foot.className='detailSectionFoot';
     foot.append(note);showroom.after(foot);
   }else if(detailStrip){
     note.classList.add('detail-footer-tools');detailStrip.after(note);
+  }else if(newsContent){
+    note.classList.add('news-footer-tools');newsContent.after(note);
+  }else if(bannerControls){
+    note.classList.add('banner-footer-tools');bannerControls.after(note);
   }else{
     heading.after(note);
   }
@@ -71,4 +78,29 @@ if(storyCaption&&!storyCaption.parentElement.querySelector('.story-tools')){
   ]]],'story-tools');
   storyCaption.after(storyNote);
 }
+/* Preserve specific technologies; use generic symbols for non-brand capabilities. */
+const technicalMark=(body)=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#286b80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>');
+marks.webp=technicalMark('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 3 4-5 5 6"/>');
+marks.extension=technicalMark('<path d="M4 5h5V3a2 2 0 0 1 4 0v2h5a1 1 0 0 1 1 1v5h2a2 2 0 0 1 0 4h-2v5h-5v-2a2 2 0 0 0-4 0v2H4v-5h2a2 2 0 0 0 0-4H4z"/>');
+marks.webpush=technicalMark('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M3 9V6m18 3V6"/>');
+const noteToolMap={
+  'HTML':['html5','HTML'],'CSS':['css3','CSS'],'JavaScript':['javascript','JavaScript'],'JS':['javascript','JavaScript'],
+  'GitHub':['github','GitHub'],'Git':['git','Git'],'ChatGPT':['openai','ChatGPT'],'GPT':['openai','ChatGPT'],
+  'Gemini':['gemini','Gemini'],'Claude':['claude','Claude'],'WebP':['webp','WebP'],
+  'Chrome Extension':['extension','Chrome Extension'],'Web Push':['webpush','Web Push']
+};
+function noteIcons(host){
+  if(!host||host.classList.contains('note-tool-icons'))return;
+  const names=host.textContent.trim().split(/\s*·\s*/).filter(Boolean);
+  if(!names.length||!names.every(name=>noteToolMap[name]))return;
+  const icons=names.map(name=>productionIcon(...noteToolMap[name]));
+  host.classList.add('note-tool-icons');host.setAttribute('aria-label',names.join(', '));host.replaceChildren(...icons);
+}
+for(const label of document.querySelectorAll('.planMeta dt, .appMeta dt')){
+  if(label.textContent.trim()==='도구'&&label.nextElementSibling?.tagName==='DD')noteIcons(label.nextElementSibling);
+}
+for(const chip of document.querySelectorAll('.gameMeta > span')){
+  if(chip.textContent.includes('·')&&chip.textContent.split(/\s*·\s*/).every(name=>noteToolMap[name.trim()]))noteIcons(chip);
+}
+
 })();
