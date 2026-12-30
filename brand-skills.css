@@ -34,12 +34,9 @@ body .production-icon:focus-visible{outline:2px solid #26828a}
 body .production-icon:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:30;background:#18344c;color:#fff;border-radius:4px;padding:4px 7px;font:500 11px/1.3 Pretendard,Body,sans-serif;pointer-events:none}
 body .production-icon-fallback{width:auto;padding:4px;font-size:11px;color:#18344c}
 #banners .production-tools,#news .production-tools{color:inherit}
-#archive .production-tools{justify-content:center;text-align:center}
-#news .production-tools{margin-bottom:12px}
 @media(max-width:760px){
  body .production-tools{font-size:13px;gap:8px 14px;margin-top:8px}
  body .production-tools>div{gap:5px 8px}
-  #archive .production-tools{justify-content:center}
 }
 
 /* Project credits stay in normal document flow. */
@@ -70,4 +67,22 @@ body .production-tools dd{flex-wrap:wrap;min-width:0}
  #story .story-tools>div{gap:5px 8px}
  #story .story-tools dd{gap:4px}
  #story .story-tools .production-icon{width:28px;height:28px}
+}
+
+/* Banner and card-news credits sit after the work, not beneath the title. */
+#banners .coverPin:has(.banner-footer-tools){grid-template-rows:auto minmax(0,1fr) auto auto;row-gap:clamp(8px,1.8svh,22px)}
+#banners .banner-footer-tools{width:min(88%,1580px);margin:0 auto;justify-content:flex-start}
+#archive .banner-footer-tools{width:min(88%,1580px);margin:clamp(20px,3vw,42px) auto 0;justify-content:flex-start;text-align:left}
+#news .news-footer-tools{justify-content:flex-start;margin:clamp(32px,4vw,60px) 0 0;text-align:left}
+/* Compact in-line brand marks on project design/production notes. */
+body :is(.planMeta,.appMeta) .note-tool-icons,body .gameMeta .note-tool-icons{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+body :is(.planMeta,.appMeta) dt:has(+.note-tool-icons){align-self:center}
+body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon{display:grid;place-items:center;width:clamp(26px,1.9vw,34px);height:clamp(26px,1.9vw,34px);margin:0;padding:0;border:1px solid #52728c38;border-radius:6px;background:#fff;color:#173b58}
+body .gameMeta .note-tool-icons{padding:0;border:0;background:none;border-radius:0}
+body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon img{position:static;inset:auto;width:72%;height:72%;object-fit:contain;margin:0;padding:0;max-width:none;box-shadow:none}
+body :is(.planMeta,.appMeta,.gameMeta) .note-tool-icons .production-icon-fallback{width:auto;padding:2px 5px}
+@media(max-width:760px){
+ #banners .banner-footer-tools{gap:6px 12px;font-size:12px}
+ #banners .banner-footer-tools .production-icon{width:27px;height:27px}
+ #archive .banner-footer-tools,#news .news-footer-tools{margin-top:28px}
 }
