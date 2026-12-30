@@ -128,10 +128,10 @@ const device=(url,name,w=390,h=820)=>'<div class="device" style="aspect-ratio:'+
 const mini=['preview/seongsu.html?v=13#welcome','preview/subcheck.html']
 const notes=d=>`<details><summary>설계 과정과 회고</summary><div>${['문제 발견','화면과 경험','사용 흐름','핵심 로직','해결 과정','회고'].map((key,i)=>'<h4>'+key+'</h4><p>'+d[i+8]+'</p>').join('')}</div></details>`
 const plans=[
- ['팝업 간접 체험과 상품 탐색','해외 관광객 · 국내 팝업 방문객','1인 프로젝트 · 기획 · UX/UI · 웹 구현','큐브 · 체험 · 다국어 설계','2주','HTML · CSS · JS · WebP · ChatGPT · Gemini','인트로|로그인|큐브 홈|브랜드 체험|상품 상세|장바구니·구매'],
- ['구독료 · 잔여량 통합 확인','AI·OTT 등 다중 구독자','1인 프로젝트 · 기획 · UX/UI · 웹앱','조회 연동 · 최신성 검증','1주','JavaScript · Chrome Extension · Web Push · ChatGPT · Gemini · Claude','홈 대시보드|서비스 등록|연결·새로고침|상세 사용량|구독 관리'],
- ['용도별 와인 추천','선물 구매자 · 행사 담당자','3인 프로젝트 · 팀장 · 기획 · UI/UX · 프런트엔드','정보 구조 · 시안 제안 · 구현·납품','3주','HTML · CSS · JavaScript · ChatGPT · Gemini · Claude','용도|가격대|상품 비교|장바구니'],
- ['신청과 발급 경로 분리','첫 신청자 · 등록 예술인','3인 프로젝트 · 팀장 · UX/UI 재설계','정보 구조 · 반응형 구현 · 기관 제안','2주','HTML · CSS · JS · GitHub · ChatGPT · Gemini · Claude','업무 선택|신청·조회|출력']
+ ['팝업 간접 체험과 상품 탐색','해외 관광객 · 국내 팝업 방문객','1인 프로젝트 · 기획 · UX/UI · 웹 구현','큐브 · 체험 · 다국어 설계','2주','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini','인트로|로그인|큐브 홈|브랜드 체험|상품 상세|장바구니·구매'],
+ ['구독료 · 잔여량 통합 확인','AI·OTT 등 다중 구독자','1인 프로젝트 · 기획 · UX/UI · 웹앱','조회 연동 · 최신성 검증','1주','Figma · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','홈 대시보드|서비스 등록|연결·새로고침|상세 사용량|구독 관리'],
+ ['용도별 와인 추천','선물 구매자 · 행사 담당자','3인 프로젝트 · 팀장 · 기획 · UI/UX · 프런트엔드','정보 구조 · 시안 제안 · 구현·납품','3주','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','용도|가격대|상품 비교|장바구니'],
+ ['신청과 발급 경로 분리','첫 신청자 · 등록 예술인','3인 프로젝트 · 팀장 · UX/UI 재설계','정보 구조 · 반응형 구현 · 기관 제안','2주','Figma · HTML · CSS · JavaScript · Git · GitHub · ChatGPT · Gemini · Claude','업무 선택|신청·조회|출력']
 ]
 // Illustrated research notes. The live phone preview remains beside the diagrams.
 const inkIcons={
@@ -829,7 +829,7 @@ const revisions=[
  {title:'한 발을 고정한 채 펼치는 근접 공방',intent:'블랙컴뱃의 타이어 난타전과 액션 강사 경험을 바탕으로, 가까운 거리에서 쉼 없이 겨루는 게임을 기획.',fixes:[['person','인간형 3D 동작 구현','person','관절 분리·자연스러운 포즈',''],['glove','타격 접촉·회피 판정','check','타점과 접촉 판정 개선',''],['levels','복잡한 키보드 조작','levels','레벨별 기술 해금','']],loop:'발 고정 → 펀치·회피 → 타격 판정 → 승패'}]
 function gameNote(i){
  const n=revisions[i]
- return '<div class="gameMemo"><p class="label">'+groups[0][i][0]+'　/　작업 노트</p><h3>'+n.title+'</h3><p class="gameIntent">'+n.intent+'</p><div class="gameMeta"><span>1인 프로젝트</span><span>3일</span><span>Gemini · ChatGPT</span></div>'+fixDiagram(n.fixes)+'<div class="gameLoop">'+inkIcon('arrow')+'<span>'+n.loop+'</span></div>'+link(studies[4+i][6],'게임 시작')+'</div>'
+ return '<div class="gameMemo"><p class="label">'+groups[0][i][0]+'　/　작업 노트</p><h3>'+n.title+'</h3><p class="gameIntent">'+n.intent+'</p><div class="gameMeta"><span>1인 프로젝트</span><span>3일</span><span>Git · GitHub · Gemini · ChatGPT</span></div>'+fixDiagram(n.fixes)+'<div class="gameLoop">'+inkIcon('arrow')+'<span>'+n.loop+'</span></div>'+link(studies[4+i][6],'게임 시작')+'</div>'
 }
 all('.gameScene').forEach((el,i)=>{
  const sheet=document.createElement('div')
