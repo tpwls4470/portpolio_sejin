@@ -173,13 +173,13 @@ const inkIcons={
 function inkIcon(key){return '<svg class="inkIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="'+inkIcons[key]+'"/><path class="inkEcho" transform="translate(.6 -.4)" d="'+inkIcons[key]+'"/></svg>'}
 const appNotes=[
  {target:[['globe','외국인','한국 뷰티 · 패션을 찾는 고객'],['people','국내 고객','성수 방문이 어려운 고객']],pain:[['clock','긴 웨이팅과 예약 실패'],['shop','한정 굿즈 · 체험 놓침']],intent:'성수에 못 가도 모바일로 팝업 체험부터 상품 구매까지 연결',
-  fixes:[['calendar','행사 정보 조사 · 갱신 부담','refresh','2주 단위 큐레이션','운영 계획',false],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트 · 미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기 · 쿠폰 리워드','리워드 기획',false]],
+  fixes:[['calendar','행사 정보 조사 · 갱신 부담','refresh','2주 단위 큐레이션','운영 계획',false],['shop','현장 체험을 그대로 재현하기 어려움','cube','브랜드별 이벤트 · 미니 체험','체험형 콘텐츠 구현'],['spark','앱에 머물고 다시 방문할 이유 부족','ticket','캐릭터 찾기 · 쿠폰 리워드','리워드 기획',false],['globe','외국인 이용자의 언어 장벽','globe','한 · 영 언어 전환','외국인 접근성 개선']],
   steps:[['phone','인트로'],['login','로그인 화면'],['cube','브랜드 큐브'],['shop','이벤트 · 체험'],['gift','상품 상세'],['cart','장바구니 · 구매']],
-  concept:['성수 골목 배경','딥 그린 · 라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],fixNote:'한 · 영 언어 전환으로 외국인 접근성을 높였습니다.',state:'한 · 영 전환 · 큐브 · 체험 · 장바구니 구현 / 실제 로그인 · 결제 · 쿠폰 연동 전'},
+  concept:['성수 골목 배경','딥 그린 · 라임','반투명 글래스'],colors:['#193b2e','#d0f177','#eef2df'],fixNote:'',state:'한 · 영 전환 · 큐브 · 체험 · 장바구니 구현 / 실제 로그인 · 결제 · 쿠폰 연동 전'},
  {target:[['card','OTT · 쇼핑 구독자','월 · 연간 구독'],['gauge','AI 다중 구독자','크레딧 · 시간 · 주간 한도']],pain:[['clock','결제일 놓침'],['gauge','AI 툴마다 남은 크레딧 개별 확인']],intent:'이번 달 총 구독료와 AI별 남은 사용량을 한 화면에서 바로 확인',
-  fixes:[['card','원치 않는 구독 갱신','calendar','결제일 · 구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량 · 확인 시점 통합','일부 서비스 조회 확인'],['plug','API · Chrome 확장 연결 부담','refresh','동의 기반 연결 · 새로고침','다른 서비스 연동 진행 중',false]],
+  fixes:[['card','원치 않는 구독 갱신','calendar','결제일 · 구독료 관리','푸시 알림 테스트 확인'],['gauge','서비스별 다른 AI 사용량','chart','잔여량 · 확인 시점 통합','일부 서비스 조회 확인'],['plug','API · Chrome 확장 연결 부담','refresh','동의 기반 연결 · 새로고침','다른 서비스 연동 진행 중',false],['gauge','일부 AI 사용량 조회 불가','check','추측 없이 빈칸 처리','미확인 사용량 구분']],
   steps:[['phone','홈 대시보드'],['plus','서비스 등록'],['plug','연결 · 새로고침'],['gauge','사용량 상세'],['chart','구독료 · 결제일'],['calendar','구독 관리']],
-  concept:['스카이 블루 · 화이트','딥 블루','잔량 게이지 · 비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],fixNote:'불러오지 못한 사용량은 추측 없이 빈칸 처리',state:'ChatGPT · Kling 등 일부 AI 사용량 조회 테스트 완료 (나머지 연동 중)'},
+  concept:['스카이 블루 · 화이트','딥 블루','잔량 게이지 · 비용 카드'],colors:['#326aaf','#b8dbff','#f6faff'],fixNote:'',state:'ChatGPT · Kling 등 일부 AI 사용량 조회 테스트 완료 (나머지 연동 중)'},
  {target:[['gift','개인 구매 고객','선물 · 모임 · 데일리'],['people','기업 · 행사 담당자','예산과 수량에 맞는 상품']],pain:[['menu','복잡한 메뉴 · 낮은 가독성'],['image','화면을 가리는 큰 팝업 · 지저분하게 잘린 상품 사진']],intent:'와인 지식이 없어도 ‘선물용 · 5만 원대’처럼 용도와 예산만으로 간편 탐색',
   fixes:[['menu','복잡한 메뉴 · 정보 밀집','menu','목적 중심 메뉴 · 홈 섹션','정보 구조 개편'],['image','화면을 가리는 큰 팝업 · 지저분하게 잘린 상품 사진','image','팝업 크기 · 배너 · 누끼 정돈','시각적 가독성 개선'],['wine','상품 선택 기준 부족','gift','목적 · 가격별 탐색','와인 · 프리미엄 · 양주 · 베스트 분리']],
   steps:[['shop','홈 · 히어로'],['gift','구매 목적'],['card','가격대'],['wine','상품 비교'],['note','상세 정보'],['cart','장바구니']],
@@ -210,7 +210,7 @@ function menuProposal(n){
 function appOutline(d,i){
  const n=appNotes[i],p=plans[i]
  const goal='<section class="pageNote"><h3>누구를 위한 서비스인가?</h3><div class="targetGrid">'+n.target.map(diagramCard).join('')+'</div><div class="painGrid">'+n.pain.map(diagramCard).join('')+'</div><div class="intentNote">'+inkIcon('arrow')+'<p>'+n.intent+'</p></div><dl class="appMeta"><dt>역할</dt><dd>'+p[2]+'</dd><dt>기여</dt><dd>'+p[3]+'</dd><dt>기간</dt><dd>'+p[4]+'</dd><dt>도구</dt><dd>'+p[5]+'</dd></dl></section>'
- const fixes='<section class="pageNote">'+fixDiagram(n.fixes)+(n.proposal?menuProposal(n):'<p class="stateNote">'+n.fixNote+'</p>')+'</section>'
+ const fixes='<section class="pageNote">'+fixDiagram(n.fixes)+(n.proposal?menuProposal(n):n.fixNote?'<p class="stateNote">'+n.fixNote+'</p>':'')+'</section>'
  const style='<section class="pageNote"><h3>사용 흐름</h3>'+diagramFlow(n.steps)+'<div class="lookNote"><div class="swatches">'+n.colors.map(c=>'<i style="--swatch:'+c+'"></i>').join('')+'</div><div><h3>비주얼 콘셉트</h3><p>'+n.concept.join(' · ')+'</p></div></div>'+(n.delivery?'<div class="projectProcess"><h3>'+(i===2?'제안부터 납품까지':'리디자인 제안 과정')+'</h3>'+processLine(n.delivery)+'</div>':'')+'<p class="stateNote">'+n.state+'</p></section>'
  return '<div class="spread appSpread"><div class="chooser" role="tablist" aria-label="'+d[0]+' 설계 노트">'+['기획 · 대상','문제와 해결','구조 · 콘셉트'].map((t,k)=>'<button type="button" role="tab" aria-selected="'+(k===0)+'" aria-pressed="'+(k===0)+'">'+String(k+1).padStart(2,'0')+' '+t+'</button>').join('')+'</div><div class="sheets appSheets">'+[goal,fixes,style].map((x,k)=>'<div'+(k?' inert':'')+' style="z-index:'+(3-k)+'">'+x+'</div>').join('')+'</div><div class="appTurn" aria-label="설계 노트 페이지 이동"><button type="button" class="appPrev" aria-label="이전 설계 노트" disabled>←</button><output>01 / 03</output><button type="button" class="appNext" aria-label="다음 설계 노트">→</button></div></div>'
 }
