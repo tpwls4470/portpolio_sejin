@@ -35,7 +35,6 @@ body .production-icon:is(:hover,:focus-visible)::after{content:attr(aria-label);
 body .production-icon-fallback{width:auto;padding:4px;font-size:11px;color:#18344c}
 #banners .production-tools,#news .production-tools{color:inherit}
 #archive .production-tools{justify-content:center;text-align:center}
-#detail .production-tools{justify-content:flex-end;margin:12px 0 32px}
 #news .production-tools{margin-bottom:12px}
 @media(max-width:760px){
  body .production-tools{font-size:13px;gap:8px 14px;margin-top:8px}
@@ -43,22 +42,10 @@ body .production-icon-fallback{width:auto;padding:4px;font-size:11px;color:#1834
   #archive .production-tools{justify-content:center}
 }
 
-/* Separate detail credits from the gallery grid; no overlay or negative margins. */
-#details .detailSectionHead{width:min(92%,1660px);margin:0 auto clamp(32px,4vw,56px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
-#details .detailSectionHead h2{font-size:clamp(30px,3.5vw,64px);margin:10px 0 0;line-height:1.2;font-style:normal}
-#details .detailSectionHead .production-tools{width:auto;margin:0;justify-content:flex-end}
-#detail .strip{margin-top:clamp(24px,3vw,40px)}
+/* Project credits stay in normal document flow. */
 body .production-tools dd{flex-wrap:wrap;min-width:0}
-#channelMetrics .bar:has(.story-tools){display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
-#channelMetrics .bar .story-tools{width:auto;margin:0}
-#story #metrics .story-tools{justify-content:flex-start;margin:12px 0 24px}
 #bomnal .bomnal-meta .bomnal-tools{width:auto;margin:0;font-size:12px;gap:0}
 #bomnal .bomnal-tools .production-icon{width:30px;height:30px}
-@media(max-width:760px){
- #details .detailSectionHead{gap:16px;margin-bottom:30px}
- #details .detailSectionHead .production-tools{justify-content:flex-start;width:100%}
- #channelMetrics .bar .story-tools{width:100%}
-}
 @media(max-width:900px){
  #bomnal .bomnal-card img{max-height:23svh}
  #bomnal .bomnal-video video{height:min(23svh,210px)}
@@ -66,4 +53,21 @@ body .production-tools dd{flex-wrap:wrap;min-width:0}
 @media(max-width:480px){
  #bomnal .bomnal-card img{max-height:21svh}
  #bomnal .bomnal-video video{height:min(21svh,180px)}
+}
+
+/* Product credits below all artwork, aligned to the section's left edge. */
+#details .detailSectionFoot{width:min(92%,1660px);margin:clamp(32px,4vw,60px) auto 0}
+#details .detailSectionFoot>.production-tools,#detail .detail-footer-tools{justify-content:flex-start;margin:0}
+#detail .detail-footer-tools{margin-top:clamp(32px,4vw,60px)}
+/* Iseul's first planning card: keep the icons alongside the project explanation. */
+#story .story-tools{justify-content:flex-start;margin:clamp(14px,1.5vw,24px) 0 0;width:100%;gap:6px;color:inherit}
+#story .story-tools>div{gap:6px 12px}
+#story .story-tools dt{font-size:clamp(12px,.9vw,15px)}
+#story .story-tools .production-icon{width:clamp(28px,2.1vw,37px);height:clamp(28px,2.1vw,37px)}
+#story .story-tools .production-icon img{position:static;inset:auto;width:72%;height:72%;padding:0;object-fit:contain}
+@media(max-width:760px){
+ #story .story-tools{margin-top:10px}
+ #story .story-tools>div{gap:5px 8px}
+ #story .story-tools dd{gap:4px}
+ #story .story-tools .production-icon{width:28px;height:28px}
 }
