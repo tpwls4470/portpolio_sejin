@@ -47,12 +47,12 @@ for(const [selector,design] of productionSections){
   if(!heading||heading.closest('section')?.querySelector('.production-tools'))continue;
   const note=productionNote([['AI 사진 생성',[['openai','ChatGPT'],['nanobanana','Nano Banana 3']]],['직접 디자인·편집',design]]);
   const showroom=heading.closest('#details')?.querySelector('.showroom');
+  const detailStrip=heading.closest('#detail')?.querySelector('.strip');
   if(showroom){
-    const head=document.createElement('div');head.className='detailSectionHead';
-    const copy=document.createElement('div');
-    const eyebrow=heading.previousElementSibling;
-    if(eyebrow?.tagName==='SMALL')copy.append(eyebrow);
-    copy.append(heading);head.append(copy,note);showroom.before(head);
+    const foot=document.createElement('div');foot.className='detailSectionFoot';
+    foot.append(note);showroom.after(foot);
+  }else if(detailStrip){
+    note.classList.add('detail-footer-tools');detailStrip.after(note);
   }else{
     heading.after(note);
   }
@@ -63,14 +63,12 @@ if(bomnalMeta&&!bomnalMeta.querySelector('.production-tools')){
     ['nanobanana','Nano Banana 3'],['gemini','Gemini'],['openai','ChatGPT'],['muse','뮤즈AI']
   ]]],'bomnal-tools'));
 }
-const storyBar=document.querySelector('#channelMetrics .bar');
-const storyMetricTitle=document.querySelector('#story #metrics h3');
-if(storyBar||storyMetricTitle){
+const storyCaption=document.querySelector('#story .words article:first-child .storyCaption, #story .book article:first-child .storyCaption');
+if(storyCaption&&!storyCaption.parentElement.querySelector('.story-tools')){
   const storyNote=productionNote([['콘텐츠 제작 도구',[
     ['premierepro','Premiere Pro'],['flow','Google Flow'],['newtake','Newtake AI'],['kling','Kling AI'],
     ['openai','ChatGPT'],['claude','Claude'],['muse','뮤즈AI'],['antigravity','구글에이전트 (Antigravity)']
   ]]],'story-tools');
-  if(storyBar&&!storyBar.querySelector('.production-tools'))storyBar.append(storyNote);
-  else if(storyMetricTitle&&!storyMetricTitle.parentElement.querySelector('.production-tools'))storyMetricTitle.after(storyNote);
+  storyCaption.after(storyNote);
 }
 })();
