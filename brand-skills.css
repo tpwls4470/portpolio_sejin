@@ -93,3 +93,30 @@ body :is(.planMeta,.appMeta,.gameMeta,.remakeInner .brief dl) .note-tool-icons .
 @media(max-width:760px){
  [data-brand-skills] .brand-skill-list[aria-label="AI"]{grid-template-columns:repeat(5,minmax(0,32px))}
 }
+
+/* Consistent breathing room in project metadata and brand-credit rows. */
+body .visualPlans .planMeta:has(.note-tool-icons),
+body .appSpread .appMeta:has(.note-tool-icons),
+body .remakeInner .brief dl:has(.note-tool-icons){
+ row-gap:clamp(12px,1.05vw,18px);
+ column-gap:clamp(13px,1.15vw,20px);
+ align-items:center;
+}
+body .visualPlans .planMeta:has(.note-tool-icons),
+body .appSpread .appMeta:has(.note-tool-icons){padding-top:clamp(14px,1vw,18px)}
+body :is(.planMeta,.appMeta,.remakeInner .brief dl) .note-tool-icons,
+body .gameMeta .note-tool-icons{gap:8px}
+body .gameMemo .gameMeta{gap:9px 12px;align-items:center}
+body .production-tools dd{gap:8px}
+body .production-tools>div{column-gap:12px}
+body #story .story-tools dd{gap:8px}
+body :is(.visualPlans,.pageNote,.gameMemo) .fixList{gap:clamp(9px,.85vw,14px)}
+#contact .signOff h2,#finish .closing h2,#top .coverMessage p{word-break:keep-all;text-wrap:balance}
+@media(max-width:760px){
+ body .visualPlans .planMeta:has(.note-tool-icons),
+ body .appSpread .appMeta:has(.note-tool-icons),
+ body .remakeInner .brief dl:has(.note-tool-icons){row-gap:10px;column-gap:12px}
+ body :is(.planMeta,.appMeta,.remakeInner .brief dl) .note-tool-icons,
+ body .gameMeta .note-tool-icons{gap:6px}
+ body .production-tools dd,body #story .story-tools dd{gap:6px}
+}
