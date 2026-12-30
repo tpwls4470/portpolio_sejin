@@ -87,6 +87,9 @@ body :is(.planMeta,.appMeta,.gameMeta,.remakeInner .brief dl) .note-tool-icons .
  #archive .banner-footer-tools,#news .news-footer-tools{margin-top:28px}
 }
 
-/* Explicitly identify this portfolio's own animation and deployment tools. */
-[data-brand-skills] .portfolio-build-tools{margin:12px 0 0;padding-top:10px;border-top:1px solid #6180a340;gap:6px}
-[data-brand-skills] .portfolio-build-tools .production-icon{width:clamp(26px,2vw,34px);height:clamp(26px,2vw,34px)}
+/* Keep the nine AI skills in two aligned rows: five, then four. */
+[data-brand-skills] .brand-skill-list[aria-label="AI"]{display:grid;grid-template-columns:repeat(5,minmax(0,clamp(30px,3vw,44px)));justify-content:start;justify-items:stretch;align-items:start}
+[data-brand-skills] .brand-skill-list[aria-label="AI"] .brand-skill-icon{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1}
+@media(max-width:760px){
+ [data-brand-skills] .brand-skill-list[aria-label="AI"]{grid-template-columns:repeat(5,minmax(0,32px))}
+}
