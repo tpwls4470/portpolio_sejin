@@ -20,21 +20,34 @@ for(const host of document.querySelectorAll('[data-brand-skills]')){
   }
 }
 
-/* Explain precisely where AI was used; keep the artist's design work separate. */
+/* Tool icons make the workflow recognizable without listing long names. */
 const productionSections=[
-  ['#banners .coverPin h2, #archive .pin h2','Photoshop'],
-  ['#details .showroom h2, #detail .wrap h2','Figma · Photoshop'],
-  ['#news .wrap h2','Photoshop']
+  ['#banners .coverPin h2, #archive .pin h2',[['photoshop','Photoshop']]],
+  ['#details .showroom h2, #detail .wrap h2',[['figma','Figma'],['photoshop','Photoshop']]],
+  ['#news .wrap h2',[['photoshop','Photoshop']]]
 ];
+function productionIcon(id,name){
+  const icon=document.createElement('span');icon.className='production-icon';icon.title=name;icon.tabIndex=0;icon.setAttribute('aria-label',name);icon.setAttribute('role','img');
+  const img=document.createElement('img');img.src=marks[id];img.alt='';img.width=28;img.height=28;img.decoding='async';
+  img.addEventListener('error',()=>{img.remove();icon.classList.add('production-icon-fallback');icon.textContent=name},{once:true});
+  icon.append(img);return icon;
+}
 for(const [selector,design] of productionSections){
   const heading=document.querySelector(selector);
-  if(!heading||heading.nextElementSibling?.classList.contains('production-tools'))continue;
+  if(!heading||heading.closest('section')?.querySelector('.production-tools'))continue;
   const note=document.createElement('dl');note.className='production-tools';note.setAttribute('aria-label','활용 도구와 제작 과정');
-  for(const [label,value] of [['AI 사진 생성','ChatGPT · Nano Banana 3'],['직접 디자인·편집',design]]){
+  for(const [label,items] of [['AI 사진 생성',[['openai','ChatGPT'],['nanobanana','Nano Banana 3']]],['직접 디자인·편집',design]]){
     const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
-    dt.textContent=label;dd.textContent=value;item.append(dt,dd);note.append(item);
+    dt.textContent=label;
+    for(const [id,name] of items)dd.append(productionIcon(id,name));
+    item.append(dt,dd);note.append(item);
   }
-  heading.after(note);
+  const detailPreview=heading.closest('#details')?.querySelector('.showroom > .single');
+  if(detailPreview){
+    const area=document.createElement('div');area.className='detailPreviewArea';
+    detailPreview.before(area);area.append(note,detailPreview);
+  }else{
+    heading.after(note);
+  }
 }
 })();
-
